@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
   }
   let commissionResult;
   try {
-    commissionResult = await calculateCommission(senderBranchId, amountSent, commissionMode);
+    commissionResult = await calculateCommission(senderBranchId, receiverBranchId, amountSent, commissionMode);
   } catch (err) {
     return NextResponse.json({ error: (err as Error).message }, { status: 400 });
   }

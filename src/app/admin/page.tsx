@@ -2,22 +2,23 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/client-auth";
-import SummaryCards from "@/components/SummaryCards";
-import QuickStats from "@/components/QuickStats";
-import StatusDonutChart from "@/components/StatusDonutChart";
 import VolumeTrendChart from "@/components/VolumeTrendChart";
 import RecentTransactions from "@/components/RecentTransactions";
 import { useLanguage } from "@/context/LanguageContext";
 
+type Figure = { count: number; amount: number };
+
 type Summary = {
-  totalSent: { count: number; amount: number };
-  totalReceived: { count: number; amount: number };
-  pending: { count: number; amount: number };
-  completed: { count: number; amount: number };
-  refunded: { count: number; amount: number };
+  totalSent: Figure;
+  totalReceived: Figure;
+  pending: Figure;
+  completed: Figure;
+  refunded: Figure;
 };
 
 type TrendDay = { label: string; sent: number; completed: number };
+
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 export default function AdminDashboardPage() {
   const [summary, setSummary] = useState<Summary | null>(null);
@@ -38,58 +39,103 @@ export default function AdminDashboardPage() {
           apiFetch("/api/branches"),
         ]);
 
-        if (summaryRes.ok) setSummary((await summaryRes.json()));
+        if (!summaryRes.ok) {
+          setError(t("dashLoadFailed"));
+          return;
+        }
+        setSummary(await summaryRes.json());
         if (trendRes.ok) setTrend((await trendRes.json()).days);
         if (txRes.ok) setTransactions((await txRes.json()).transactions);
         if (branchesRes.ok) {
           const data = await branchesRes.json();
           setBranchCount(data.branches?.length ?? null);
         }
-      } catch (err) {
-        setError((err as Error).message);
+      } catch {
+        setError(t("dashLoadFailed"));
       } finally {
         setLoading(false);
       }
     }
     load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (loading) return <p className="text-sm text-slate-500 p-4">Loading dashboard...</p>;
-  if (error) return <p className="text-sm text-red-600 p-4">{error}</p>;
+  if (loading) return <p className="p-4 text-sm text-slate-500">{t("dashLoading")}</p>;
+  if (error) return <p className="p-4 text-sm text-red-600">{error}</p>;
   if (!summary) return null;
 
-  const cards = [
-    { label: t("totalSent"), count: summary.totalSent.count, amount: summary.totalSent.amount, gradient: "from-rose-400 to-pink-500", icon: "fa-paper-plane" },
-    { label: t("totalReceived"), count: summary.totalReceived.count, amount: summary.totalReceived.amount, gradient: "from-blue-500 to-indigo-600", icon: "fa-hand-holding-dollar" },
-    { label: t("pending"), count: summary.pending.count, amount: summary.pending.amount, gradient: "from-amber-400 to-orange-500", icon: "fa-clock" },
-    { label: t("completed"), count: summary.completed.count, amount: summary.completed.amount, gradient: "from-teal-500 to-emerald-600", icon: "fa-check-double" },
-    { label: t("refunded"), count: summary.refunded.count, amount: summary.refunded.amount, gradient: "from-slate-500 to-slate-700", icon: "fa-rotate-left" },
-  ];
-
-  const quickStats = [
-    { icon: "fa-solid fa-building-columns", label: t("branches"), value: String(branchCount ?? "—"), color: "text-blue-500", bg: "bg-blue-50 dark:bg-blue-900/30" },
-    { icon: "fa-solid fa-hourglass-half", label: t("pending"), value: String(summary.pending.count), color: "text-amber-500", bg: "bg-amber-50 dark:bg-amber-900/30" },
-    { icon: "fa-solid fa-check", label: t("completed"), value: String(summary.completed.count), color: "text-green-500", bg: "bg-green-50 dark:bg-green-900/30" },
-    { icon: "fa-solid fa-rotate-left", label: t("refunded"), value: String(summary.refunded.count), color: "text-slate-500", bg: "bg-slate-100 dark:bg-slate-700" },
+    const rows = [
+    { label: t("dashSent"), dot: "bg-slate-400", ...summary.totalSent },
+    { label: t("dashReceived"), dot: "bg-slate-400", ...summary.totalReceived },
+    { label: t("dashWaiting"), dot: "bg-amber-500", ...summary.pending },
+    { label: t("dashPaidOut"), dot: "bg-emerald-600", ...summary.completed },
+    { label: t("dashRefunded"), dot: "bg-red-500", ...summary.refunded },
   ];
 
   return (
     <div>
-      <div className="mb-6">
-        <h1 className="text-xl font-semibold text-slate-900 dark:text-white">{t("dashboard")}</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{t("systemWideActivityToday")}</p>
+      <div className="mb-4">
+        <h1 className="text-xl text-slate-900 dark:text-white">{t("dashboard")}</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">{t("dashSubtitle")}</p>
       </div>
 
-      <SummaryCards metrics={cards} />
-      <QuickStats stats={quickStats} />
+      <section className="mb-5 rounded-xl bg-brand px-6 py-5 text-white">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+          <div>
+            <p className="text-sm text-white/70">{t("dashWaiting")}</p>
+            <p className="mt-1 text-3xl font-semibold tracking-tight">
+              {money.format(summary.pending.amount)}
+            </p>
+            <p className="mt-1 text-sm text-white/70">
+              {summary.pending.count} {t("dashColTransfers").toLowerCase()}
+            </p>
+          </div>
+          <dl className="flex gap-10 text-sm">
+            <div>
+              <dt className="text-white/70">{t("dashPaidOut")}</dt>
+              <dd className="mt-1 text-lg">{money.format(summary.completed.amount)}</dd>
+            </div>
+            <div>
+              <dt className="text-white/70">{t("branches")}</dt>
+              <dd className="mt-1 text-lg">{branchCount ?? "—"}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5 mb-6">
-        <VolumeTrendChart days={trend} />
-        <StatusDonutChart
-          completed={summary.completed.count}
-          pending={summary.pending.count}
-          refunded={summary.refunded.count}
-        />
+      <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <VolumeTrendChart days={trend} />
+        </div>
+
+        <section className="self-start rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+          <h2 className="border-b border-slate-200 px-4 py-3 text-sm dark:border-slate-700">
+            {t("dashLedgerTitle")}
+          </h2>
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                <th className="px-4 py-2 text-left font-normal">{t("dashColStatus")}</th>
+                <th className="px-2 py-2 text-right font-normal">{t("dashColTransfers")}</th>
+                <th className="px-4 py-2 text-right font-normal">{t("dashColAmount")}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
+              {rows.map((r) => (
+                <tr key={r.label}>
+                  <td className="px-4 py-2.5">
+                    <span className={`mr-2.5 inline-block h-2 w-2 rounded-full ${r.dot}`} />
+                    {r.label}
+                  </td>
+                  <td className="px-2 py-2.5 text-right">{r.count}</td>
+                  <td className="px-4 py-2.5 text-right text-slate-900 dark:text-white">
+                    {money.format(r.amount)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
       </div>
 
       <RecentTransactions transactions={transactions} />

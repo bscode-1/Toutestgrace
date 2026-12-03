@@ -3112,6 +3112,7 @@ export namespace Prisma {
    */
 
   export type BranchCountOutputType = {
+    commissionTiersAsReceiver: number
     distributions: number
     users: number
     commissionTiers: number
@@ -3125,6 +3126,7 @@ export namespace Prisma {
   }
 
   export type BranchCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    commissionTiersAsReceiver?: boolean | BranchCountOutputTypeCountCommissionTiersAsReceiverArgs
     distributions?: boolean | BranchCountOutputTypeCountDistributionsArgs
     users?: boolean | BranchCountOutputTypeCountUsersArgs
     commissionTiers?: boolean | BranchCountOutputTypeCountCommissionTiersArgs
@@ -3146,6 +3148,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the BranchCountOutputType
      */
     select?: BranchCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * BranchCountOutputType without action
+   */
+  export type BranchCountOutputTypeCountCommissionTiersAsReceiverArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommissionTierWhereInput
   }
 
   /**
@@ -8555,6 +8564,7 @@ export namespace Prisma {
     updatedAt?: boolean
     manager?: boolean | Branch$managerArgs<ExtArgs>
     currency?: boolean | Branch$currencyArgs<ExtArgs>
+    commissionTiersAsReceiver?: boolean | Branch$commissionTiersAsReceiverArgs<ExtArgs>
     createdBySuperAdmin?: boolean | Branch$createdBySuperAdminArgs<ExtArgs>
     createdByUser?: boolean | Branch$createdByUserArgs<ExtArgs>
     distributions?: boolean | Branch$distributionsArgs<ExtArgs>
@@ -8633,6 +8643,7 @@ export namespace Prisma {
   export type BranchInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     manager?: boolean | Branch$managerArgs<ExtArgs>
     currency?: boolean | Branch$currencyArgs<ExtArgs>
+    commissionTiersAsReceiver?: boolean | Branch$commissionTiersAsReceiverArgs<ExtArgs>
     createdBySuperAdmin?: boolean | Branch$createdBySuperAdminArgs<ExtArgs>
     createdByUser?: boolean | Branch$createdByUserArgs<ExtArgs>
     distributions?: boolean | Branch$distributionsArgs<ExtArgs>
@@ -8665,6 +8676,7 @@ export namespace Prisma {
     objects: {
       manager: Prisma.$AppUserPayload<ExtArgs> | null
       currency: Prisma.$CurrencyPayload<ExtArgs> | null
+      commissionTiersAsReceiver: Prisma.$CommissionTierPayload<ExtArgs>[]
       createdBySuperAdmin: Prisma.$SuperAdminPayload<ExtArgs> | null
       createdByUser: Prisma.$AppUserPayload<ExtArgs> | null
       distributions: Prisma.$PartnerDistributionPayload<ExtArgs>[]
@@ -9089,6 +9101,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     manager<T extends Branch$managerArgs<ExtArgs> = {}>(args?: Subset<T, Branch$managerArgs<ExtArgs>>): Prisma__AppUserClient<$Result.GetResult<Prisma.$AppUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     currency<T extends Branch$currencyArgs<ExtArgs> = {}>(args?: Subset<T, Branch$currencyArgs<ExtArgs>>): Prisma__CurrencyClient<$Result.GetResult<Prisma.$CurrencyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    commissionTiersAsReceiver<T extends Branch$commissionTiersAsReceiverArgs<ExtArgs> = {}>(args?: Subset<T, Branch$commissionTiersAsReceiverArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommissionTierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     createdBySuperAdmin<T extends Branch$createdBySuperAdminArgs<ExtArgs> = {}>(args?: Subset<T, Branch$createdBySuperAdminArgs<ExtArgs>>): Prisma__SuperAdminClient<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     createdByUser<T extends Branch$createdByUserArgs<ExtArgs> = {}>(args?: Subset<T, Branch$createdByUserArgs<ExtArgs>>): Prisma__AppUserClient<$Result.GetResult<Prisma.$AppUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     distributions<T extends Branch$distributionsArgs<ExtArgs> = {}>(args?: Subset<T, Branch$distributionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PartnerDistributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -9580,6 +9593,30 @@ export namespace Prisma {
      */
     include?: CurrencyInclude<ExtArgs> | null
     where?: CurrencyWhereInput
+  }
+
+  /**
+   * Branch.commissionTiersAsReceiver
+   */
+  export type Branch$commissionTiersAsReceiverArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionTier
+     */
+    select?: CommissionTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommissionTier
+     */
+    omit?: CommissionTierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionTierInclude<ExtArgs> | null
+    where?: CommissionTierWhereInput
+    orderBy?: CommissionTierOrderByWithRelationInput | CommissionTierOrderByWithRelationInput[]
+    cursor?: CommissionTierWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommissionTierScalarFieldEnum | CommissionTierScalarFieldEnum[]
   }
 
   /**
@@ -12715,6 +12752,7 @@ export namespace Prisma {
   export type CommissionTierMinAggregateOutputType = {
     id: string | null
     branchId: string | null
+    receiverBranchId: string | null
     minAmount: Decimal | null
     maxAmount: Decimal | null
     commissionType: string | null
@@ -12728,6 +12766,7 @@ export namespace Prisma {
   export type CommissionTierMaxAggregateOutputType = {
     id: string | null
     branchId: string | null
+    receiverBranchId: string | null
     minAmount: Decimal | null
     maxAmount: Decimal | null
     commissionType: string | null
@@ -12741,6 +12780,7 @@ export namespace Prisma {
   export type CommissionTierCountAggregateOutputType = {
     id: number
     branchId: number
+    receiverBranchId: number
     minAmount: number
     maxAmount: number
     commissionType: number
@@ -12770,6 +12810,7 @@ export namespace Prisma {
   export type CommissionTierMinAggregateInputType = {
     id?: true
     branchId?: true
+    receiverBranchId?: true
     minAmount?: true
     maxAmount?: true
     commissionType?: true
@@ -12783,6 +12824,7 @@ export namespace Prisma {
   export type CommissionTierMaxAggregateInputType = {
     id?: true
     branchId?: true
+    receiverBranchId?: true
     minAmount?: true
     maxAmount?: true
     commissionType?: true
@@ -12796,6 +12838,7 @@ export namespace Prisma {
   export type CommissionTierCountAggregateInputType = {
     id?: true
     branchId?: true
+    receiverBranchId?: true
     minAmount?: true
     maxAmount?: true
     commissionType?: true
@@ -12896,6 +12939,7 @@ export namespace Prisma {
   export type CommissionTierGroupByOutputType = {
     id: string
     branchId: string
+    receiverBranchId: string
     minAmount: Decimal
     maxAmount: Decimal
     commissionType: string
@@ -12928,6 +12972,7 @@ export namespace Prisma {
   export type CommissionTierSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     branchId?: boolean
+    receiverBranchId?: boolean
     minAmount?: boolean
     maxAmount?: boolean
     commissionType?: boolean
@@ -12937,6 +12982,7 @@ export namespace Prisma {
     activeTo?: boolean
     createdAt?: boolean
     branch?: boolean | BranchDefaultArgs<ExtArgs>
+    receiverBranch?: boolean | BranchDefaultArgs<ExtArgs>
     transactions?: boolean | CommissionTier$transactionsArgs<ExtArgs>
     _count?: boolean | CommissionTierCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["commissionTier"]>
@@ -12944,6 +12990,7 @@ export namespace Prisma {
   export type CommissionTierSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     branchId?: boolean
+    receiverBranchId?: boolean
     minAmount?: boolean
     maxAmount?: boolean
     commissionType?: boolean
@@ -12953,11 +13000,13 @@ export namespace Prisma {
     activeTo?: boolean
     createdAt?: boolean
     branch?: boolean | BranchDefaultArgs<ExtArgs>
+    receiverBranch?: boolean | BranchDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["commissionTier"]>
 
   export type CommissionTierSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     branchId?: boolean
+    receiverBranchId?: boolean
     minAmount?: boolean
     maxAmount?: boolean
     commissionType?: boolean
@@ -12967,11 +13016,13 @@ export namespace Prisma {
     activeTo?: boolean
     createdAt?: boolean
     branch?: boolean | BranchDefaultArgs<ExtArgs>
+    receiverBranch?: boolean | BranchDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["commissionTier"]>
 
   export type CommissionTierSelectScalar = {
     id?: boolean
     branchId?: boolean
+    receiverBranchId?: boolean
     minAmount?: boolean
     maxAmount?: boolean
     commissionType?: boolean
@@ -12982,28 +13033,33 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type CommissionTierOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "branchId" | "minAmount" | "maxAmount" | "commissionType" | "commissionPercent" | "commissionFlatAmount" | "activeFrom" | "activeTo" | "createdAt", ExtArgs["result"]["commissionTier"]>
+  export type CommissionTierOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "branchId" | "receiverBranchId" | "minAmount" | "maxAmount" | "commissionType" | "commissionPercent" | "commissionFlatAmount" | "activeFrom" | "activeTo" | "createdAt", ExtArgs["result"]["commissionTier"]>
   export type CommissionTierInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | BranchDefaultArgs<ExtArgs>
+    receiverBranch?: boolean | BranchDefaultArgs<ExtArgs>
     transactions?: boolean | CommissionTier$transactionsArgs<ExtArgs>
     _count?: boolean | CommissionTierCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CommissionTierIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | BranchDefaultArgs<ExtArgs>
+    receiverBranch?: boolean | BranchDefaultArgs<ExtArgs>
   }
   export type CommissionTierIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | BranchDefaultArgs<ExtArgs>
+    receiverBranch?: boolean | BranchDefaultArgs<ExtArgs>
   }
 
   export type $CommissionTierPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "CommissionTier"
     objects: {
       branch: Prisma.$BranchPayload<ExtArgs>
+      receiverBranch: Prisma.$BranchPayload<ExtArgs>
       transactions: Prisma.$TransactionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       branchId: string
+      receiverBranchId: string
       minAmount: Prisma.Decimal
       maxAmount: Prisma.Decimal
       commissionType: string
@@ -13407,6 +13463,7 @@ export namespace Prisma {
   export interface Prisma__CommissionTierClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     branch<T extends BranchDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BranchDefaultArgs<ExtArgs>>): Prisma__BranchClient<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    receiverBranch<T extends BranchDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BranchDefaultArgs<ExtArgs>>): Prisma__BranchClient<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     transactions<T extends CommissionTier$transactionsArgs<ExtArgs> = {}>(args?: Subset<T, CommissionTier$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -13439,6 +13496,7 @@ export namespace Prisma {
   interface CommissionTierFieldRefs {
     readonly id: FieldRef<"CommissionTier", 'String'>
     readonly branchId: FieldRef<"CommissionTier", 'String'>
+    readonly receiverBranchId: FieldRef<"CommissionTier", 'String'>
     readonly minAmount: FieldRef<"CommissionTier", 'Decimal'>
     readonly maxAmount: FieldRef<"CommissionTier", 'Decimal'>
     readonly commissionType: FieldRef<"CommissionTier", 'String'>
@@ -31670,6 +31728,7 @@ export namespace Prisma {
   export const CommissionTierScalarFieldEnum: {
     id: 'id',
     branchId: 'branchId',
+    receiverBranchId: 'receiverBranchId',
     minAmount: 'minAmount',
     maxAmount: 'maxAmount',
     commissionType: 'commissionType',
@@ -32369,6 +32428,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Branch"> | Date | string
     manager?: XOR<AppUserNullableScalarRelationFilter, AppUserWhereInput> | null
     currency?: XOR<CurrencyNullableScalarRelationFilter, CurrencyWhereInput> | null
+    commissionTiersAsReceiver?: CommissionTierListRelationFilter
     createdBySuperAdmin?: XOR<SuperAdminNullableScalarRelationFilter, SuperAdminWhereInput> | null
     createdByUser?: XOR<AppUserNullableScalarRelationFilter, AppUserWhereInput> | null
     distributions?: PartnerDistributionListRelationFilter
@@ -32400,6 +32460,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     manager?: AppUserOrderByWithRelationInput
     currency?: CurrencyOrderByWithRelationInput
+    commissionTiersAsReceiver?: CommissionTierOrderByRelationAggregateInput
     createdBySuperAdmin?: SuperAdminOrderByWithRelationInput
     createdByUser?: AppUserOrderByWithRelationInput
     distributions?: PartnerDistributionOrderByRelationAggregateInput
@@ -32434,6 +32495,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Branch"> | Date | string
     manager?: XOR<AppUserNullableScalarRelationFilter, AppUserWhereInput> | null
     currency?: XOR<CurrencyNullableScalarRelationFilter, CurrencyWhereInput> | null
+    commissionTiersAsReceiver?: CommissionTierListRelationFilter
     createdBySuperAdmin?: XOR<SuperAdminNullableScalarRelationFilter, SuperAdminWhereInput> | null
     createdByUser?: XOR<AppUserNullableScalarRelationFilter, AppUserWhereInput> | null
     distributions?: PartnerDistributionListRelationFilter
@@ -32704,6 +32766,7 @@ export namespace Prisma {
     NOT?: CommissionTierWhereInput | CommissionTierWhereInput[]
     id?: StringFilter<"CommissionTier"> | string
     branchId?: StringFilter<"CommissionTier"> | string
+    receiverBranchId?: StringFilter<"CommissionTier"> | string
     minAmount?: DecimalFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string
     maxAmount?: DecimalFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string
     commissionType?: StringFilter<"CommissionTier"> | string
@@ -32713,12 +32776,14 @@ export namespace Prisma {
     activeTo?: DateTimeNullableFilter<"CommissionTier"> | Date | string | null
     createdAt?: DateTimeFilter<"CommissionTier"> | Date | string
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
+    receiverBranch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
     transactions?: TransactionListRelationFilter
   }
 
   export type CommissionTierOrderByWithRelationInput = {
     id?: SortOrder
     branchId?: SortOrder
+    receiverBranchId?: SortOrder
     minAmount?: SortOrder
     maxAmount?: SortOrder
     commissionType?: SortOrder
@@ -32728,6 +32793,7 @@ export namespace Prisma {
     activeTo?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     branch?: BranchOrderByWithRelationInput
+    receiverBranch?: BranchOrderByWithRelationInput
     transactions?: TransactionOrderByRelationAggregateInput
   }
 
@@ -32737,6 +32803,7 @@ export namespace Prisma {
     OR?: CommissionTierWhereInput[]
     NOT?: CommissionTierWhereInput | CommissionTierWhereInput[]
     branchId?: StringFilter<"CommissionTier"> | string
+    receiverBranchId?: StringFilter<"CommissionTier"> | string
     minAmount?: DecimalFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string
     maxAmount?: DecimalFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string
     commissionType?: StringFilter<"CommissionTier"> | string
@@ -32746,12 +32813,14 @@ export namespace Prisma {
     activeTo?: DateTimeNullableFilter<"CommissionTier"> | Date | string | null
     createdAt?: DateTimeFilter<"CommissionTier"> | Date | string
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
+    receiverBranch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
     transactions?: TransactionListRelationFilter
   }, "id">
 
   export type CommissionTierOrderByWithAggregationInput = {
     id?: SortOrder
     branchId?: SortOrder
+    receiverBranchId?: SortOrder
     minAmount?: SortOrder
     maxAmount?: SortOrder
     commissionType?: SortOrder
@@ -32773,6 +32842,7 @@ export namespace Prisma {
     NOT?: CommissionTierScalarWhereWithAggregatesInput | CommissionTierScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"CommissionTier"> | string
     branchId?: StringWithAggregatesFilter<"CommissionTier"> | string
+    receiverBranchId?: StringWithAggregatesFilter<"CommissionTier"> | string
     minAmount?: DecimalWithAggregatesFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string
     maxAmount?: DecimalWithAggregatesFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string
     commissionType?: StringWithAggregatesFilter<"CommissionTier"> | string
@@ -34302,6 +34372,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
@@ -34331,6 +34402,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
@@ -34356,6 +34428,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
@@ -34385,6 +34458,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
@@ -34696,12 +34770,14 @@ export namespace Prisma {
     activeTo?: Date | string | null
     createdAt?: Date | string
     branch: BranchCreateNestedOneWithoutCommissionTiersInput
+    receiverBranch: BranchCreateNestedOneWithoutCommissionTiersAsReceiverInput
     transactions?: TransactionCreateNestedManyWithoutCommissionTierInput
   }
 
   export type CommissionTierUncheckedCreateInput = {
     id?: string
     branchId: string
+    receiverBranchId: string
     minAmount: Decimal | DecimalJsLike | number | string
     maxAmount: Decimal | DecimalJsLike | number | string
     commissionType?: string
@@ -34724,12 +34800,14 @@ export namespace Prisma {
     activeTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branch?: BranchUpdateOneRequiredWithoutCommissionTiersNestedInput
+    receiverBranch?: BranchUpdateOneRequiredWithoutCommissionTiersAsReceiverNestedInput
     transactions?: TransactionUpdateManyWithoutCommissionTierNestedInput
   }
 
   export type CommissionTierUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     branchId?: StringFieldUpdateOperationsInput | string
+    receiverBranchId?: StringFieldUpdateOperationsInput | string
     minAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     maxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commissionType?: StringFieldUpdateOperationsInput | string
@@ -34744,6 +34822,7 @@ export namespace Prisma {
   export type CommissionTierCreateManyInput = {
     id?: string
     branchId: string
+    receiverBranchId: string
     minAmount: Decimal | DecimalJsLike | number | string
     maxAmount: Decimal | DecimalJsLike | number | string
     commissionType?: string
@@ -34769,6 +34848,7 @@ export namespace Prisma {
   export type CommissionTierUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     branchId?: StringFieldUpdateOperationsInput | string
+    receiverBranchId?: StringFieldUpdateOperationsInput | string
     minAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     maxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commissionType?: StringFieldUpdateOperationsInput | string
@@ -36397,6 +36477,12 @@ export namespace Prisma {
     isNot?: AppUserWhereInput | null
   }
 
+  export type CommissionTierListRelationFilter = {
+    every?: CommissionTierWhereInput
+    some?: CommissionTierWhereInput
+    none?: CommissionTierWhereInput
+  }
+
   export type SuperAdminNullableScalarRelationFilter = {
     is?: SuperAdminWhereInput | null
     isNot?: SuperAdminWhereInput | null
@@ -36406,12 +36492,6 @@ export namespace Prisma {
     every?: AppUserWhereInput
     some?: AppUserWhereInput
     none?: AppUserWhereInput
-  }
-
-  export type CommissionTierListRelationFilter = {
-    every?: CommissionTierWhereInput
-    some?: CommissionTierWhereInput
-    none?: CommissionTierWhereInput
   }
 
   export type SubLedgerEntryListRelationFilter = {
@@ -36432,11 +36512,11 @@ export namespace Prisma {
     none?: BranchCapitalReturnWhereInput
   }
 
-  export type AppUserOrderByRelationAggregateInput = {
+  export type CommissionTierOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
-  export type CommissionTierOrderByRelationAggregateInput = {
+  export type AppUserOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -36630,6 +36710,7 @@ export namespace Prisma {
   export type CommissionTierCountOrderByAggregateInput = {
     id?: SortOrder
     branchId?: SortOrder
+    receiverBranchId?: SortOrder
     minAmount?: SortOrder
     maxAmount?: SortOrder
     commissionType?: SortOrder
@@ -36650,6 +36731,7 @@ export namespace Prisma {
   export type CommissionTierMaxOrderByAggregateInput = {
     id?: SortOrder
     branchId?: SortOrder
+    receiverBranchId?: SortOrder
     minAmount?: SortOrder
     maxAmount?: SortOrder
     commissionType?: SortOrder
@@ -36663,6 +36745,7 @@ export namespace Prisma {
   export type CommissionTierMinOrderByAggregateInput = {
     id?: SortOrder
     branchId?: SortOrder
+    receiverBranchId?: SortOrder
     minAmount?: SortOrder
     maxAmount?: SortOrder
     commissionType?: SortOrder
@@ -38130,6 +38213,13 @@ export namespace Prisma {
     connect?: CurrencyWhereUniqueInput
   }
 
+  export type CommissionTierCreateNestedManyWithoutReceiverBranchInput = {
+    create?: XOR<CommissionTierCreateWithoutReceiverBranchInput, CommissionTierUncheckedCreateWithoutReceiverBranchInput> | CommissionTierCreateWithoutReceiverBranchInput[] | CommissionTierUncheckedCreateWithoutReceiverBranchInput[]
+    connectOrCreate?: CommissionTierCreateOrConnectWithoutReceiverBranchInput | CommissionTierCreateOrConnectWithoutReceiverBranchInput[]
+    createMany?: CommissionTierCreateManyReceiverBranchInputEnvelope
+    connect?: CommissionTierWhereUniqueInput | CommissionTierWhereUniqueInput[]
+  }
+
   export type SuperAdminCreateNestedOneWithoutBranchesCreatedInput = {
     create?: XOR<SuperAdminCreateWithoutBranchesCreatedInput, SuperAdminUncheckedCreateWithoutBranchesCreatedInput>
     connectOrCreate?: SuperAdminCreateOrConnectWithoutBranchesCreatedInput
@@ -38210,6 +38300,13 @@ export namespace Prisma {
     connectOrCreate?: BranchCapitalReturnCreateOrConnectWithoutBranchInput | BranchCapitalReturnCreateOrConnectWithoutBranchInput[]
     createMany?: BranchCapitalReturnCreateManyBranchInputEnvelope
     connect?: BranchCapitalReturnWhereUniqueInput | BranchCapitalReturnWhereUniqueInput[]
+  }
+
+  export type CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput = {
+    create?: XOR<CommissionTierCreateWithoutReceiverBranchInput, CommissionTierUncheckedCreateWithoutReceiverBranchInput> | CommissionTierCreateWithoutReceiverBranchInput[] | CommissionTierUncheckedCreateWithoutReceiverBranchInput[]
+    connectOrCreate?: CommissionTierCreateOrConnectWithoutReceiverBranchInput | CommissionTierCreateOrConnectWithoutReceiverBranchInput[]
+    createMany?: CommissionTierCreateManyReceiverBranchInputEnvelope
+    connect?: CommissionTierWhereUniqueInput | CommissionTierWhereUniqueInput[]
   }
 
   export type PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput = {
@@ -38300,6 +38397,20 @@ export namespace Prisma {
     delete?: CurrencyWhereInput | boolean
     connect?: CurrencyWhereUniqueInput
     update?: XOR<XOR<CurrencyUpdateToOneWithWhereWithoutBranchesInput, CurrencyUpdateWithoutBranchesInput>, CurrencyUncheckedUpdateWithoutBranchesInput>
+  }
+
+  export type CommissionTierUpdateManyWithoutReceiverBranchNestedInput = {
+    create?: XOR<CommissionTierCreateWithoutReceiverBranchInput, CommissionTierUncheckedCreateWithoutReceiverBranchInput> | CommissionTierCreateWithoutReceiverBranchInput[] | CommissionTierUncheckedCreateWithoutReceiverBranchInput[]
+    connectOrCreate?: CommissionTierCreateOrConnectWithoutReceiverBranchInput | CommissionTierCreateOrConnectWithoutReceiverBranchInput[]
+    upsert?: CommissionTierUpsertWithWhereUniqueWithoutReceiverBranchInput | CommissionTierUpsertWithWhereUniqueWithoutReceiverBranchInput[]
+    createMany?: CommissionTierCreateManyReceiverBranchInputEnvelope
+    set?: CommissionTierWhereUniqueInput | CommissionTierWhereUniqueInput[]
+    disconnect?: CommissionTierWhereUniqueInput | CommissionTierWhereUniqueInput[]
+    delete?: CommissionTierWhereUniqueInput | CommissionTierWhereUniqueInput[]
+    connect?: CommissionTierWhereUniqueInput | CommissionTierWhereUniqueInput[]
+    update?: CommissionTierUpdateWithWhereUniqueWithoutReceiverBranchInput | CommissionTierUpdateWithWhereUniqueWithoutReceiverBranchInput[]
+    updateMany?: CommissionTierUpdateManyWithWhereWithoutReceiverBranchInput | CommissionTierUpdateManyWithWhereWithoutReceiverBranchInput[]
+    deleteMany?: CommissionTierScalarWhereInput | CommissionTierScalarWhereInput[]
   }
 
   export type SuperAdminUpdateOneWithoutBranchesCreatedNestedInput = {
@@ -38460,6 +38571,20 @@ export namespace Prisma {
     update?: BranchCapitalReturnUpdateWithWhereUniqueWithoutBranchInput | BranchCapitalReturnUpdateWithWhereUniqueWithoutBranchInput[]
     updateMany?: BranchCapitalReturnUpdateManyWithWhereWithoutBranchInput | BranchCapitalReturnUpdateManyWithWhereWithoutBranchInput[]
     deleteMany?: BranchCapitalReturnScalarWhereInput | BranchCapitalReturnScalarWhereInput[]
+  }
+
+  export type CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput = {
+    create?: XOR<CommissionTierCreateWithoutReceiverBranchInput, CommissionTierUncheckedCreateWithoutReceiverBranchInput> | CommissionTierCreateWithoutReceiverBranchInput[] | CommissionTierUncheckedCreateWithoutReceiverBranchInput[]
+    connectOrCreate?: CommissionTierCreateOrConnectWithoutReceiverBranchInput | CommissionTierCreateOrConnectWithoutReceiverBranchInput[]
+    upsert?: CommissionTierUpsertWithWhereUniqueWithoutReceiverBranchInput | CommissionTierUpsertWithWhereUniqueWithoutReceiverBranchInput[]
+    createMany?: CommissionTierCreateManyReceiverBranchInputEnvelope
+    set?: CommissionTierWhereUniqueInput | CommissionTierWhereUniqueInput[]
+    disconnect?: CommissionTierWhereUniqueInput | CommissionTierWhereUniqueInput[]
+    delete?: CommissionTierWhereUniqueInput | CommissionTierWhereUniqueInput[]
+    connect?: CommissionTierWhereUniqueInput | CommissionTierWhereUniqueInput[]
+    update?: CommissionTierUpdateWithWhereUniqueWithoutReceiverBranchInput | CommissionTierUpdateWithWhereUniqueWithoutReceiverBranchInput[]
+    updateMany?: CommissionTierUpdateManyWithWhereWithoutReceiverBranchInput | CommissionTierUpdateManyWithWhereWithoutReceiverBranchInput[]
+    deleteMany?: CommissionTierScalarWhereInput | CommissionTierScalarWhereInput[]
   }
 
   export type PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput = {
@@ -39442,6 +39567,12 @@ export namespace Prisma {
     connect?: BranchWhereUniqueInput
   }
 
+  export type BranchCreateNestedOneWithoutCommissionTiersAsReceiverInput = {
+    create?: XOR<BranchCreateWithoutCommissionTiersAsReceiverInput, BranchUncheckedCreateWithoutCommissionTiersAsReceiverInput>
+    connectOrCreate?: BranchCreateOrConnectWithoutCommissionTiersAsReceiverInput
+    connect?: BranchWhereUniqueInput
+  }
+
   export type TransactionCreateNestedManyWithoutCommissionTierInput = {
     create?: XOR<TransactionCreateWithoutCommissionTierInput, TransactionUncheckedCreateWithoutCommissionTierInput> | TransactionCreateWithoutCommissionTierInput[] | TransactionUncheckedCreateWithoutCommissionTierInput[]
     connectOrCreate?: TransactionCreateOrConnectWithoutCommissionTierInput | TransactionCreateOrConnectWithoutCommissionTierInput[]
@@ -39474,6 +39605,14 @@ export namespace Prisma {
     upsert?: BranchUpsertWithoutCommissionTiersInput
     connect?: BranchWhereUniqueInput
     update?: XOR<XOR<BranchUpdateToOneWithWhereWithoutCommissionTiersInput, BranchUpdateWithoutCommissionTiersInput>, BranchUncheckedUpdateWithoutCommissionTiersInput>
+  }
+
+  export type BranchUpdateOneRequiredWithoutCommissionTiersAsReceiverNestedInput = {
+    create?: XOR<BranchCreateWithoutCommissionTiersAsReceiverInput, BranchUncheckedCreateWithoutCommissionTiersAsReceiverInput>
+    connectOrCreate?: BranchCreateOrConnectWithoutCommissionTiersAsReceiverInput
+    upsert?: BranchUpsertWithoutCommissionTiersAsReceiverInput
+    connect?: BranchWhereUniqueInput
+    update?: XOR<XOR<BranchUpdateToOneWithWhereWithoutCommissionTiersAsReceiverInput, BranchUpdateWithoutCommissionTiersAsReceiverInput>, BranchUncheckedUpdateWithoutCommissionTiersAsReceiverInput>
   }
 
   export type TransactionUpdateManyWithoutCommissionTierNestedInput = {
@@ -40711,6 +40850,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
@@ -40739,6 +40879,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
@@ -41392,6 +41533,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
     users?: AppUserCreateNestedManyWithoutBranchInput
@@ -41419,6 +41561,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
@@ -41889,6 +42032,44 @@ export namespace Prisma {
     create: XOR<CurrencyCreateWithoutBranchesInput, CurrencyUncheckedCreateWithoutBranchesInput>
   }
 
+  export type CommissionTierCreateWithoutReceiverBranchInput = {
+    id?: string
+    minAmount: Decimal | DecimalJsLike | number | string
+    maxAmount: Decimal | DecimalJsLike | number | string
+    commissionType?: string
+    commissionPercent?: Decimal | DecimalJsLike | number | string | null
+    commissionFlatAmount?: Decimal | DecimalJsLike | number | string | null
+    activeFrom?: Date | string
+    activeTo?: Date | string | null
+    createdAt?: Date | string
+    branch: BranchCreateNestedOneWithoutCommissionTiersInput
+    transactions?: TransactionCreateNestedManyWithoutCommissionTierInput
+  }
+
+  export type CommissionTierUncheckedCreateWithoutReceiverBranchInput = {
+    id?: string
+    branchId: string
+    minAmount: Decimal | DecimalJsLike | number | string
+    maxAmount: Decimal | DecimalJsLike | number | string
+    commissionType?: string
+    commissionPercent?: Decimal | DecimalJsLike | number | string | null
+    commissionFlatAmount?: Decimal | DecimalJsLike | number | string | null
+    activeFrom?: Date | string
+    activeTo?: Date | string | null
+    createdAt?: Date | string
+    transactions?: TransactionUncheckedCreateNestedManyWithoutCommissionTierInput
+  }
+
+  export type CommissionTierCreateOrConnectWithoutReceiverBranchInput = {
+    where: CommissionTierWhereUniqueInput
+    create: XOR<CommissionTierCreateWithoutReceiverBranchInput, CommissionTierUncheckedCreateWithoutReceiverBranchInput>
+  }
+
+  export type CommissionTierCreateManyReceiverBranchInputEnvelope = {
+    data: CommissionTierCreateManyReceiverBranchInput | CommissionTierCreateManyReceiverBranchInput[]
+    skipDuplicates?: boolean
+  }
+
   export type SuperAdminCreateWithoutBranchesCreatedInput = {
     id?: string
     name: string
@@ -42105,11 +42286,13 @@ export namespace Prisma {
     activeFrom?: Date | string
     activeTo?: Date | string | null
     createdAt?: Date | string
+    receiverBranch: BranchCreateNestedOneWithoutCommissionTiersAsReceiverInput
     transactions?: TransactionCreateNestedManyWithoutCommissionTierInput
   }
 
   export type CommissionTierUncheckedCreateWithoutBranchInput = {
     id?: string
+    receiverBranchId: string
     minAmount: Decimal | DecimalJsLike | number | string
     maxAmount: Decimal | DecimalJsLike | number | string
     commissionType?: string
@@ -42531,6 +42714,39 @@ export namespace Prisma {
     ratesTo?: ExchangeRateUncheckedUpdateManyWithoutToCurrencyNestedInput
   }
 
+  export type CommissionTierUpsertWithWhereUniqueWithoutReceiverBranchInput = {
+    where: CommissionTierWhereUniqueInput
+    update: XOR<CommissionTierUpdateWithoutReceiverBranchInput, CommissionTierUncheckedUpdateWithoutReceiverBranchInput>
+    create: XOR<CommissionTierCreateWithoutReceiverBranchInput, CommissionTierUncheckedCreateWithoutReceiverBranchInput>
+  }
+
+  export type CommissionTierUpdateWithWhereUniqueWithoutReceiverBranchInput = {
+    where: CommissionTierWhereUniqueInput
+    data: XOR<CommissionTierUpdateWithoutReceiverBranchInput, CommissionTierUncheckedUpdateWithoutReceiverBranchInput>
+  }
+
+  export type CommissionTierUpdateManyWithWhereWithoutReceiverBranchInput = {
+    where: CommissionTierScalarWhereInput
+    data: XOR<CommissionTierUpdateManyMutationInput, CommissionTierUncheckedUpdateManyWithoutReceiverBranchInput>
+  }
+
+  export type CommissionTierScalarWhereInput = {
+    AND?: CommissionTierScalarWhereInput | CommissionTierScalarWhereInput[]
+    OR?: CommissionTierScalarWhereInput[]
+    NOT?: CommissionTierScalarWhereInput | CommissionTierScalarWhereInput[]
+    id?: StringFilter<"CommissionTier"> | string
+    branchId?: StringFilter<"CommissionTier"> | string
+    receiverBranchId?: StringFilter<"CommissionTier"> | string
+    minAmount?: DecimalFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string
+    maxAmount?: DecimalFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string
+    commissionType?: StringFilter<"CommissionTier"> | string
+    commissionPercent?: DecimalNullableFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string | null
+    commissionFlatAmount?: DecimalNullableFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string | null
+    activeFrom?: DateTimeFilter<"CommissionTier"> | Date | string
+    activeTo?: DateTimeNullableFilter<"CommissionTier"> | Date | string | null
+    createdAt?: DateTimeFilter<"CommissionTier"> | Date | string
+  }
+
   export type SuperAdminUpsertWithoutBranchesCreatedInput = {
     update: XOR<SuperAdminUpdateWithoutBranchesCreatedInput, SuperAdminUncheckedUpdateWithoutBranchesCreatedInput>
     create: XOR<SuperAdminCreateWithoutBranchesCreatedInput, SuperAdminUncheckedCreateWithoutBranchesCreatedInput>
@@ -42710,22 +42926,6 @@ export namespace Prisma {
     data: XOR<CommissionTierUpdateManyMutationInput, CommissionTierUncheckedUpdateManyWithoutBranchInput>
   }
 
-  export type CommissionTierScalarWhereInput = {
-    AND?: CommissionTierScalarWhereInput | CommissionTierScalarWhereInput[]
-    OR?: CommissionTierScalarWhereInput[]
-    NOT?: CommissionTierScalarWhereInput | CommissionTierScalarWhereInput[]
-    id?: StringFilter<"CommissionTier"> | string
-    branchId?: StringFilter<"CommissionTier"> | string
-    minAmount?: DecimalFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string
-    maxAmount?: DecimalFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string
-    commissionType?: StringFilter<"CommissionTier"> | string
-    commissionPercent?: DecimalNullableFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string | null
-    commissionFlatAmount?: DecimalNullableFilter<"CommissionTier"> | Decimal | DecimalJsLike | number | string | null
-    activeFrom?: DateTimeFilter<"CommissionTier"> | Date | string
-    activeTo?: DateTimeNullableFilter<"CommissionTier"> | Date | string | null
-    createdAt?: DateTimeFilter<"CommissionTier"> | Date | string
-  }
-
   export type TransactionUpsertWithWhereUniqueWithoutSenderBranchInput = {
     where: TransactionWhereUniqueInput
     update: XOR<TransactionUpdateWithoutSenderBranchInput, TransactionUncheckedUpdateWithoutSenderBranchInput>
@@ -42888,6 +43088,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
@@ -42916,6 +43117,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
     sentTransactions?: TransactionUncheckedCreateNestedManyWithoutSenderBranchInput
@@ -42944,6 +43146,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
@@ -42972,6 +43175,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
@@ -43372,6 +43576,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
     users?: AppUserCreateNestedManyWithoutBranchInput
@@ -43399,6 +43604,7 @@ export namespace Prisma {
     createdBySuperAdminId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
@@ -43657,6 +43863,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
@@ -43685,6 +43892,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
     sentTransactions?: TransactionUncheckedUpdateManyWithoutSenderBranchNestedInput
@@ -43719,6 +43927,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
@@ -43747,6 +43956,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
@@ -44400,6 +44610,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
@@ -44428,6 +44639,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     sentTransactions?: TransactionUncheckedCreateNestedManyWithoutSenderBranchInput
@@ -44442,6 +44654,65 @@ export namespace Prisma {
   export type BranchCreateOrConnectWithoutCommissionTiersInput = {
     where: BranchWhereUniqueInput
     create: XOR<BranchCreateWithoutCommissionTiersInput, BranchUncheckedCreateWithoutCommissionTiersInput>
+  }
+
+  export type BranchCreateWithoutCommissionTiersAsReceiverInput = {
+    id?: string
+    name: string
+    location?: string | null
+    address?: string | null
+    phone?: string | null
+    branchCode?: string | null
+    status?: string
+    defaultLanguage?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    manager?: AppUserCreateNestedOneWithoutManagesBranchInput
+    currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
+    createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
+    distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
+    users?: AppUserCreateNestedManyWithoutBranchInput
+    commissionTiers?: CommissionTierCreateNestedManyWithoutBranchInput
+    sentTransactions?: TransactionCreateNestedManyWithoutSenderBranchInput
+    receivedTransactions?: TransactionCreateNestedManyWithoutReceiverBranchInput
+    subLedgerEntries?: SubLedgerEntryCreateNestedManyWithoutBranchInput
+    generalLedgerEntries?: GeneralLedgerEntryCreateNestedManyWithoutBranchInput
+    topups?: TopupCreateNestedManyWithoutBranchInput
+    expenses?: ExpenseCreateNestedManyWithoutBranchInput
+    capitalReturns?: BranchCapitalReturnCreateNestedManyWithoutBranchInput
+  }
+
+  export type BranchUncheckedCreateWithoutCommissionTiersAsReceiverInput = {
+    id?: string
+    name: string
+    location?: string | null
+    address?: string | null
+    phone?: string | null
+    branchCode?: string | null
+    status?: string
+    managerId?: string | null
+    currencyId?: string | null
+    defaultLanguage?: string
+    createdBySuperAdminId?: string | null
+    createdByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
+    users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
+    commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
+    sentTransactions?: TransactionUncheckedCreateNestedManyWithoutSenderBranchInput
+    receivedTransactions?: TransactionUncheckedCreateNestedManyWithoutReceiverBranchInput
+    subLedgerEntries?: SubLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
+    generalLedgerEntries?: GeneralLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
+    topups?: TopupUncheckedCreateNestedManyWithoutBranchInput
+    expenses?: ExpenseUncheckedCreateNestedManyWithoutBranchInput
+    capitalReturns?: BranchCapitalReturnUncheckedCreateNestedManyWithoutBranchInput
+  }
+
+  export type BranchCreateOrConnectWithoutCommissionTiersAsReceiverInput = {
+    where: BranchWhereUniqueInput
+    create: XOR<BranchCreateWithoutCommissionTiersAsReceiverInput, BranchUncheckedCreateWithoutCommissionTiersAsReceiverInput>
   }
 
   export type TransactionCreateWithoutCommissionTierInput = {
@@ -44538,6 +44809,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
@@ -44566,8 +44838,74 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
+    sentTransactions?: TransactionUncheckedUpdateManyWithoutSenderBranchNestedInput
+    receivedTransactions?: TransactionUncheckedUpdateManyWithoutReceiverBranchNestedInput
+    subLedgerEntries?: SubLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
+    generalLedgerEntries?: GeneralLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
+    topups?: TopupUncheckedUpdateManyWithoutBranchNestedInput
+    expenses?: ExpenseUncheckedUpdateManyWithoutBranchNestedInput
+    capitalReturns?: BranchCapitalReturnUncheckedUpdateManyWithoutBranchNestedInput
+  }
+
+  export type BranchUpsertWithoutCommissionTiersAsReceiverInput = {
+    update: XOR<BranchUpdateWithoutCommissionTiersAsReceiverInput, BranchUncheckedUpdateWithoutCommissionTiersAsReceiverInput>
+    create: XOR<BranchCreateWithoutCommissionTiersAsReceiverInput, BranchUncheckedCreateWithoutCommissionTiersAsReceiverInput>
+    where?: BranchWhereInput
+  }
+
+  export type BranchUpdateToOneWithWhereWithoutCommissionTiersAsReceiverInput = {
+    where?: BranchWhereInput
+    data: XOR<BranchUpdateWithoutCommissionTiersAsReceiverInput, BranchUncheckedUpdateWithoutCommissionTiersAsReceiverInput>
+  }
+
+  export type BranchUpdateWithoutCommissionTiersAsReceiverInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    branchCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    defaultLanguage?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
+    currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
+    createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
+    distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
+    users?: AppUserUpdateManyWithoutBranchNestedInput
+    commissionTiers?: CommissionTierUpdateManyWithoutBranchNestedInput
+    sentTransactions?: TransactionUpdateManyWithoutSenderBranchNestedInput
+    receivedTransactions?: TransactionUpdateManyWithoutReceiverBranchNestedInput
+    subLedgerEntries?: SubLedgerEntryUpdateManyWithoutBranchNestedInput
+    generalLedgerEntries?: GeneralLedgerEntryUpdateManyWithoutBranchNestedInput
+    topups?: TopupUpdateManyWithoutBranchNestedInput
+    expenses?: ExpenseUpdateManyWithoutBranchNestedInput
+    capitalReturns?: BranchCapitalReturnUpdateManyWithoutBranchNestedInput
+  }
+
+  export type BranchUncheckedUpdateWithoutCommissionTiersAsReceiverInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    branchCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    managerId?: NullableStringFieldUpdateOperationsInput | string | null
+    currencyId?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultLanguage?: StringFieldUpdateOperationsInput | string
+    createdBySuperAdminId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
+    users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
+    commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
     sentTransactions?: TransactionUncheckedUpdateManyWithoutSenderBranchNestedInput
     receivedTransactions?: TransactionUncheckedUpdateManyWithoutReceiverBranchNestedInput
     subLedgerEntries?: SubLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -44606,6 +44944,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
@@ -44634,6 +44973,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
@@ -44663,6 +45003,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
@@ -44691,6 +45032,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
@@ -44749,11 +45091,13 @@ export namespace Prisma {
     activeTo?: Date | string | null
     createdAt?: Date | string
     branch: BranchCreateNestedOneWithoutCommissionTiersInput
+    receiverBranch: BranchCreateNestedOneWithoutCommissionTiersAsReceiverInput
   }
 
   export type CommissionTierUncheckedCreateWithoutTransactionsInput = {
     id?: string
     branchId: string
+    receiverBranchId: string
     minAmount: Decimal | DecimalJsLike | number | string
     maxAmount: Decimal | DecimalJsLike | number | string
     commissionType?: string
@@ -45062,6 +45406,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
@@ -45090,6 +45435,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
@@ -45125,6 +45471,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
@@ -45153,6 +45500,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
@@ -45223,11 +45571,13 @@ export namespace Prisma {
     activeTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     branch?: BranchUpdateOneRequiredWithoutCommissionTiersNestedInput
+    receiverBranch?: BranchUpdateOneRequiredWithoutCommissionTiersAsReceiverNestedInput
   }
 
   export type CommissionTierUncheckedUpdateWithoutTransactionsInput = {
     id?: StringFieldUpdateOperationsInput | string
     branchId?: StringFieldUpdateOperationsInput | string
+    receiverBranchId?: StringFieldUpdateOperationsInput | string
     minAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     maxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commissionType?: StringFieldUpdateOperationsInput | string
@@ -45506,6 +45856,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
@@ -45534,6 +45885,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
@@ -45639,6 +45991,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
@@ -45667,6 +46020,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
@@ -45762,6 +46116,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
@@ -45790,6 +46145,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
@@ -45932,6 +46288,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
@@ -45960,6 +46317,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
@@ -46098,6 +46456,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
@@ -46126,6 +46485,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
@@ -46421,6 +46781,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
@@ -46449,6 +46810,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
@@ -47230,6 +47592,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
@@ -47258,6 +47621,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
@@ -47400,6 +47764,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
@@ -47428,6 +47793,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
@@ -48275,6 +48641,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     users?: AppUserCreateNestedManyWithoutBranchInput
@@ -48303,6 +48670,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
     sentTransactions?: TransactionUncheckedCreateNestedManyWithoutSenderBranchInput
@@ -48548,6 +48916,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     users?: AppUserUpdateManyWithoutBranchNestedInput
@@ -48576,6 +48945,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
     sentTransactions?: TransactionUncheckedUpdateManyWithoutSenderBranchNestedInput
@@ -48926,6 +49296,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     manager?: AppUserCreateNestedOneWithoutManagesBranchInput
     currency?: CurrencyCreateNestedOneWithoutBranchesInput
+    commissionTiersAsReceiver?: CommissionTierCreateNestedManyWithoutReceiverBranchInput
     createdBySuperAdmin?: SuperAdminCreateNestedOneWithoutBranchesCreatedInput
     createdByUser?: AppUserCreateNestedOneWithoutBranchesCreatedInput
     distributions?: PartnerDistributionCreateNestedManyWithoutBranchInput
@@ -48954,6 +49325,7 @@ export namespace Prisma {
     createdByUserId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedCreateNestedManyWithoutReceiverBranchInput
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutBranchInput
     users?: AppUserUncheckedCreateNestedManyWithoutBranchInput
     commissionTiers?: CommissionTierUncheckedCreateNestedManyWithoutBranchInput
@@ -49023,6 +49395,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
@@ -49051,6 +49424,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
@@ -49189,6 +49563,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
@@ -49217,6 +49592,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
@@ -49666,6 +50042,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdByUser?: AppUserUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
     users?: AppUserUpdateManyWithoutBranchNestedInput
@@ -49693,6 +50070,7 @@ export namespace Prisma {
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput
@@ -49863,6 +50241,19 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CommissionTierCreateManyReceiverBranchInput = {
+    id?: string
+    branchId: string
+    minAmount: Decimal | DecimalJsLike | number | string
+    maxAmount: Decimal | DecimalJsLike | number | string
+    commissionType?: string
+    commissionPercent?: Decimal | DecimalJsLike | number | string | null
+    commissionFlatAmount?: Decimal | DecimalJsLike | number | string | null
+    activeFrom?: Date | string
+    activeTo?: Date | string | null
+    createdAt?: Date | string
+  }
+
   export type PartnerDistributionCreateManyBranchInput = {
     id?: string
     partnerId: string
@@ -49891,6 +50282,7 @@ export namespace Prisma {
 
   export type CommissionTierCreateManyBranchInput = {
     id?: string
+    receiverBranchId: string
     minAmount: Decimal | DecimalJsLike | number | string
     maxAmount: Decimal | DecimalJsLike | number | string
     commissionType?: string
@@ -50003,6 +50395,47 @@ export namespace Prisma {
     amount: Decimal | DecimalJsLike | number | string
     recordedById: string
     recordedAt?: Date | string
+  }
+
+  export type CommissionTierUpdateWithoutReceiverBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    minAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    maxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commissionType?: StringFieldUpdateOperationsInput | string
+    commissionPercent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    commissionFlatAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    activeFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    activeTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: BranchUpdateOneRequiredWithoutCommissionTiersNestedInput
+    transactions?: TransactionUpdateManyWithoutCommissionTierNestedInput
+  }
+
+  export type CommissionTierUncheckedUpdateWithoutReceiverBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    branchId?: StringFieldUpdateOperationsInput | string
+    minAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    maxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commissionType?: StringFieldUpdateOperationsInput | string
+    commissionPercent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    commissionFlatAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    activeFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    activeTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    transactions?: TransactionUncheckedUpdateManyWithoutCommissionTierNestedInput
+  }
+
+  export type CommissionTierUncheckedUpdateManyWithoutReceiverBranchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    branchId?: StringFieldUpdateOperationsInput | string
+    minAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    maxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commissionType?: StringFieldUpdateOperationsInput | string
+    commissionPercent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    commissionFlatAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    activeFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    activeTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PartnerDistributionUpdateWithoutBranchInput = {
@@ -50125,11 +50558,13 @@ export namespace Prisma {
     activeFrom?: DateTimeFieldUpdateOperationsInput | Date | string
     activeTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    receiverBranch?: BranchUpdateOneRequiredWithoutCommissionTiersAsReceiverNestedInput
     transactions?: TransactionUpdateManyWithoutCommissionTierNestedInput
   }
 
   export type CommissionTierUncheckedUpdateWithoutBranchInput = {
     id?: StringFieldUpdateOperationsInput | string
+    receiverBranchId?: StringFieldUpdateOperationsInput | string
     minAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     maxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commissionType?: StringFieldUpdateOperationsInput | string
@@ -50143,6 +50578,7 @@ export namespace Prisma {
 
   export type CommissionTierUncheckedUpdateManyWithoutBranchInput = {
     id?: StringFieldUpdateOperationsInput | string
+    receiverBranchId?: StringFieldUpdateOperationsInput | string
     minAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     maxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commissionType?: StringFieldUpdateOperationsInput | string
@@ -51138,6 +51574,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manager?: AppUserUpdateOneWithoutManagesBranchNestedInput
     currency?: CurrencyUpdateOneWithoutBranchesNestedInput
+    commissionTiersAsReceiver?: CommissionTierUpdateManyWithoutReceiverBranchNestedInput
     createdBySuperAdmin?: SuperAdminUpdateOneWithoutBranchesCreatedNestedInput
     distributions?: PartnerDistributionUpdateManyWithoutBranchNestedInput
     users?: AppUserUpdateManyWithoutBranchNestedInput
@@ -51165,6 +51602,7 @@ export namespace Prisma {
     createdBySuperAdminId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionTiersAsReceiver?: CommissionTierUncheckedUpdateManyWithoutReceiverBranchNestedInput
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutBranchNestedInput
     users?: AppUserUncheckedUpdateManyWithoutBranchNestedInput
     commissionTiers?: CommissionTierUncheckedUpdateManyWithoutBranchNestedInput

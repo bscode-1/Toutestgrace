@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { requirePermission } from "@/lib/require-permission";
+import { requireTierAccess, auditActor } from "@/lib/tier-access";
+import { findOverlappingTier } from "@/lib/tier-overlap";
 
 const updateTierSchema = z
   .object({
@@ -18,21 +19,17 @@ const updateTierSchema = z
     { message: "commissionPercent is required for PERCENTAGE type, commissionFlatAmount for FLAT type" }
   );
 
-// PATCH /api/branches/:branchId/commission-tiers/:tierId — versioned edit:
-// closes the old tier (activeTo = now) and creates a brand new one with the
-// updated numbers, so historical transactions still point at the tier that
-// was actually in effect when they were created.
+// PATCH — versioned edit: closes the old tier and creates a new one on the SAME route
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ branchId: string; tierId: string }> }
 ) {
-  const auth = await requirePermission(req, "VIEW_ROLES");
-  if (auth instanceof NextResponse) return auth;
-
   const { branchId, tierId } = await params;
+  const actor = await requireTierAccess(req, branchId, "VIEW_ROLES");
+  if (actor instanceof NextResponse) return actor;
+
   const body = await req.json();
   const parsed = updateTierSchema.safeParse(body);
-
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
   }
@@ -51,16 +48,28 @@ export async function PATCH(
     return NextResponse.json({ error: "maxAmount must be greater than minAmount" }, { status: 400 });
   }
 
+  const overlap = await findOverlappingTier({
+    branchId,
+    receiverBranchId: existing.receiverBranchId,
+    min: minAmount,
+    max: maxAmount,
+    excludeTierId: tierId,
+  });
+  if (overlap) {
+    return NextResponse.json(
+      { error: `Range overlaps an existing tier (${overlap.minAmount} – ${overlap.maxAmount}) on this route` },
+      { status: 400 }
+    );
+  }
+
   const now = new Date();
 
   const [, newTier] = await prisma.$transaction([
-    prisma.commissionTier.update({
-      where: { id: tierId },
-      data: { activeTo: now },
-    }),
+    prisma.commissionTier.update({ where: { id: tierId }, data: { activeTo: now } }),
     prisma.commissionTier.create({
       data: {
         branchId,
+        receiverBranchId: existing.receiverBranchId,
         minAmount,
         maxAmount,
         commissionType,
@@ -75,24 +84,30 @@ export async function PATCH(
       entityType: "COMMISSION_TIER",
       entityId: newTier.id,
       action: "REVISED",
-      performedByAdminId: auth.id,
-      metadata: { replacedTierId: tierId, minAmount, maxAmount, commissionType, commissionPercent, commissionFlatAmount },
+      ...auditActor(actor),
+      metadata: {
+        replacedTierId: tierId,
+        receiverBranchId: existing.receiverBranchId,
+        minAmount,
+        maxAmount,
+        commissionType,
+        commissionPercent,
+        commissionFlatAmount,
+      },
     },
   });
 
   return NextResponse.json({ tier: newTier });
 }
 
-// DELETE /api/branches/:branchId/commission-tiers/:tierId — retire a tier
-// (never a hard delete — past transactions still reference it by ID)
+// DELETE — retire a tier (never a hard delete)
 export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ branchId: string; tierId: string }> }
 ) {
-  const auth = await requirePermission(req, "MANAGE_PERMISSIONS");
-  if (auth instanceof NextResponse) return auth;
-
   const { branchId, tierId } = await params;
+  const actor = await requireTierAccess(req, branchId, "MANAGE_PERMISSIONS");
+  if (actor instanceof NextResponse) return actor;
 
   const existing = await prisma.commissionTier.findUnique({ where: { id: tierId } });
   if (!existing || existing.branchId !== branchId) {
@@ -112,8 +127,8 @@ export async function DELETE(
       entityType: "COMMISSION_TIER",
       entityId: tierId,
       action: "RETIRED",
-      performedByAdminId: auth.id,
-      metadata: {},
+      ...auditActor(actor),
+      metadata: { receiverBranchId: existing.receiverBranchId },
     },
   });
 

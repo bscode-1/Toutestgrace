@@ -1,19 +1,16 @@
 "use client";
 
-import CapitalActivity from "@/components/branch/CapitalActivity";
+import { useEffect, useState } from "react";
+import { getUser } from "@/lib/client-auth";
+import CommissionTiersManager from "@/components/CommissionTiersManager";
 
-export default function CommissionPage() {
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">
-          Commission & Partner Transactions
-        </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          Commission earned on transactions, and cash received from or returned to partners.
-        </p>
-      </div>
-      <CapitalActivity />
-    </div>
-  );
+export default function ManagerCommissionPage() {
+  const [branchId, setBranchId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setBranchId(getUser()?.branchId ?? null);
+  }, []);
+
+  if (!branchId) return null;
+  return <CommissionTiersManager branchId={branchId} mode="manager" />;
 }

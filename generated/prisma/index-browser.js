@@ -199,6 +199,7 @@ exports.Prisma.PartnerScalarFieldEnum = {
 exports.Prisma.CommissionTierScalarFieldEnum = {
   id: 'id',
   branchId: 'branchId',
+  receiverBranchId: 'receiverBranchId',
   minAmount: 'minAmount',
   maxAmount: 'maxAmount',
   commissionType: 'commissionType',

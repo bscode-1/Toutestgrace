@@ -8,6 +8,18 @@ type BranchOption = { id: string; name: string; location: string | null };
 
 type CommissionMode = "DEDUCTED" | "PAID_BY_SENDER";
 
+type RouteTariff = {
+  destination: { id: string; name: string };
+  tiers: {
+    id: string;
+    minAmount: string | number;
+    maxAmount: string | number;
+    commissionType: "PERCENTAGE" | "FLAT";
+    commissionPercent: string | number | null;
+    commissionFlatAmount: string | number | null;
+  }[];
+};
+
 type CreatedTransaction = {
   id: string;
   pickupCode: string;
@@ -21,8 +33,11 @@ type CreatedTransaction = {
   qrCodeData: string;
 };
 
+
+
 export default function NewTransferPage() {
   const { t, language, setLanguage } = useLanguage();
+  const [routes, setRoutes] = useState<RouteTariff[]>([]);
   const [branches, setBranches] = useState<BranchOption[]>([]);
   const [receiverBranchId, setReceiverBranchId] = useState("");
   const [senderName, setSenderName] = useState("");
@@ -53,32 +68,37 @@ export default function NewTransferPage() {
   }, []);
 
   useEffect(() => {
-    const amount = Number(amountSent);
-    if (!amount || amount <= 0) {
-      setPreview(null);
-      setPreviewError(null);
-      return;
-    }
-    const timeout = setTimeout(async () => {
-      try {
-        const res = await apiFetch(
-          `/api/branch/me/commission-preview?amount=${amount}&commissionMode=${commissionMode}`
-        );
-        const data = await res.json();
-        if (!res.ok) {
-          setPreview(null);
-          setPreviewError(data.error || "No commission tier for this amount");
-        } else {
-          setPreview(data);
-          setPreviewError(null);
-        }
-      } catch {
+  apiFetch("/api/branch/me/tariffs")
+    .then((res) => (res.ok ? res.json() : { routes: [] }))
+    .then((data) => setRoutes(data.routes || []));
+}, []);
+
+useEffect(() => {
+  const amount = Number(amountSent);
+  if (!receiverBranchId || !amount || amount <= 0) {
+    setPreview(null);
+    setPreviewError(null);
+    return;
+  }
+  const timeout = setTimeout(async () => {
+    try {
+      const res = await apiFetch(
+        `/api/branch/me/commission-preview?amount=${amount}&receiverBranchId=${receiverBranchId}&commissionMode=${commissionMode}`
+      );
+      const data = await res.json();
+      if (!res.ok) {
         setPreview(null);
+        setPreviewError(data.error || "No commission tier for this amount");
+      } else {
+        setPreview(data);
+        setPreviewError(null);
       }
-    }, 350);
-    return () => clearTimeout(timeout);
-    // re-run whenever the sender toggles who bears the commission
-  }, [amountSent, commissionMode]);
+    } catch {
+      setPreview(null);
+    }
+  }, 350);
+  return () => clearTimeout(timeout);
+}, [amountSent, commissionMode, receiverBranchId]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -242,6 +262,39 @@ export default function NewTransferPage() {
               </option>
             ))}
           </select>
+
+            {receiverBranchId && (() => {
+  const route = routes.find((r) => r.destination.id === receiverBranchId);
+  const tiers = route?.tiers ?? [];
+  return (
+    <div className="mt-2 rounded-xl border border-slate-200 dark:border-slate-600 px-3.5 py-3">
+      {tiers.length === 0 ? (
+        <p className="text-xs text-red-600 dark:text-red-400">
+          No tariff configured for this destination. Ask the admin to set it before sending.
+        </p>
+      ) : (
+        <>
+          <p className="text-xs text-slate-400 mb-1.5">Tariff to this branch</p>
+          <ul className="space-y-1">
+            {tiers.map((tier) => (
+              <li key={tier.id} className="flex justify-between text-xs text-slate-700 dark:text-slate-300">
+                <span className="tabular-nums">
+                  ${Number(tier.minAmount).toLocaleString()} – ${Number(tier.maxAmount).toLocaleString()}
+                </span>
+                <span className="font-medium tabular-nums">
+                  {tier.commissionType === "FLAT"
+                    ? `$${Number(tier.commissionFlatAmount)}`
+                    : `${Number(tier.commissionPercent)}%`}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+})()}
+
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

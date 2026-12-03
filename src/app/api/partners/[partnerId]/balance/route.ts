@@ -124,18 +124,6 @@ export async function GET(
     bucket.remaining -= Number(d.amount);
   }
 
- for (const d of distributions) {
-  const bucket = buckets.get(d.fundSourceId ?? "RETURNED");
-  if (!bucket) continue;
-  bucket.allocations.push({
-    branchName: d.branch.name,
-    amount: Number(d.amount),
-    distributedAt: d.distributedAt.toISOString(),
-    note: d.note,
-  });
-  bucket.remaining -= Number(d.amount);
-}
-
   // --- Merge into one chronological ledger with a running balance ---
   type RawEvent =
     | {

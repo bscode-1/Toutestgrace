@@ -7,47 +7,45 @@ import {
   LinearScale,
   PointElement,
   LineElement,
-  Filler,
   Tooltip,
   Legend,
   TooltipItem,
 } from "chart.js";
 import { Line } from "react-chartjs-2";
+import { useLanguage } from "@/context/LanguageContext";
 
-ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend);
 
 type Day = { label: string; sent: number; completed: number };
 
+const FONT = "IBM Plex Sans";
+
 export default function VolumeTrendChart({ days }: { days: Day[] }) {
+  const { t } = useLanguage();
+
   const chartData = {
     labels: days.map((d) => d.label),
     datasets: [
       {
-        label: "Sent",
+        label: t("dashSent"),
         data: days.map((d) => d.sent),
-        borderColor: "#3b82f6",
-        backgroundColor: "rgba(59,130,246,0.08)",
-        fill: true,
-        tension: 0.4,
-        pointBackgroundColor: "#3b82f6",
-        pointBorderColor: "#fff",
-        pointBorderWidth: 2,
-        pointRadius: 5,
-        pointHoverRadius: 7,
+        borderColor: "#1f7a66",
+        backgroundColor: "#1f7a66",
+        borderWidth: 2,
+        tension: 0.25,
+        pointRadius: 3,
+        pointHoverRadius: 5,
       },
       {
-        label: "Completed",
+        label: t("dashPaidOut"),
         data: days.map((d) => d.completed),
-        borderColor: "#14b8a6",
-        backgroundColor: "rgba(20,184,166,0.05)",
-        fill: true,
-        tension: 0.4,
-        borderDash: [5, 5] as number[],
-        pointBackgroundColor: "#14b8a6",
-        pointBorderColor: "#fff",
-        pointBorderWidth: 2,
-        pointRadius: 4,
-        pointHoverRadius: 6,
+        borderColor: "#939b96",
+        backgroundColor: "#939b96",
+        borderWidth: 2,
+        borderDash: [4, 4] as number[],
+        tension: 0.25,
+        pointRadius: 3,
+        pointHoverRadius: 5,
       },
     ],
   };
@@ -58,14 +56,20 @@ export default function VolumeTrendChart({ days }: { days: Day[] }) {
     plugins: {
       legend: {
         position: "top" as const,
-        labels: { usePointStyle: true, padding: 20, font: { size: 12, family: "Inter" } },
+        align: "end" as const,
+        labels: {
+          usePointStyle: true,
+          pointStyle: "line" as const,
+          padding: 16,
+          font: { size: 12, family: FONT },
+        },
       },
       tooltip: {
-        backgroundColor: "#1e293b",
-        titleFont: { size: 13, family: "Inter" },
-        bodyFont: { size: 12, family: "Inter" },
-        padding: 12,
-        cornerRadius: 10,
+        backgroundColor: "#171c19",
+        titleFont: { size: 12, family: FONT },
+        bodyFont: { size: 12, family: FONT },
+        padding: 10,
+        cornerRadius: 4,
         callbacks: {
           label: (ctx: TooltipItem<"line">) =>
             `${ctx.dataset.label || ""}: $${(ctx.parsed.y ?? 0).toLocaleString()}`,
@@ -75,26 +79,30 @@ export default function VolumeTrendChart({ days }: { days: Day[] }) {
     scales: {
       y: {
         beginAtZero: true,
-        grid: { color: "rgba(148,163,184,0.1)" },
+        grid: { color: "rgba(148,163,184,0.15)" },
+        border: { display: false },
         ticks: {
           callback: (val: string | number) => "$" + Number(val).toLocaleString(),
-          font: { size: 11, family: "Inter" },
+          font: { size: 11, family: FONT },
         },
       },
-      x: { grid: { display: false }, ticks: { font: { size: 11, family: "Inter" } } },
+      x: {
+        grid: { display: false },
+        ticks: { font: { size: 11, family: FONT } },
+      },
     },
     interaction: { intersect: false, mode: "index" as const },
   };
 
   return (
-    <div className="lg:col-span-2 bg-white dark:bg-slate-800 rounded-2xl p-4 lg:p-5 shadow-sm card-hover">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-base font-semibold">Transaction Volume</h3>
-        <span className="text-xs text-slate-400">Last 7 days</span>
+    <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+      <div className="flex items-baseline justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+        <h2 className="text-sm">{t("chartTitle")}</h2>
+        <span className="text-xs text-slate-500 dark:text-slate-400">{t("chartRange")}</span>
       </div>
-      <div className="h-48 lg:h-56">
+      <div className="h-52 p-4 lg:h-60">
         <Line data={chartData} options={options} />
       </div>
-    </div>
+    </section>
   );
 }

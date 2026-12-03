@@ -104,10 +104,11 @@ model Branch {
   currency        Currency? @relation(fields: [currencyId], references: [id])
   defaultLanguage String    @default("en") @map("default_language")
 
-  createdBySuperAdminId String?     @map("created_by_super_admin_id")
-  createdBySuperAdmin   SuperAdmin? @relation(fields: [createdBySuperAdminId], references: [id])
-  createdByUserId       String?     @map("created_by_user_id")
-  createdByUser         AppUser?    @relation("BranchCreatedByUser", fields: [createdByUserId], references: [id])
+  commissionTiersAsReceiver CommissionTier[] @relation("CommissionReceiver")
+  createdBySuperAdminId     String?          @map("created_by_super_admin_id")
+  createdBySuperAdmin       SuperAdmin?      @relation(fields: [createdBySuperAdminId], references: [id])
+  createdByUserId           String?          @map("created_by_user_id")
+  createdByUser             AppUser?         @relation("BranchCreatedByUser", fields: [createdByUserId], references: [id])
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -197,6 +198,8 @@ model CommissionTier {
   id                   String    @id @default(uuid())
   branchId             String    @map("branch_id")
   branch               Branch    @relation(fields: [branchId], references: [id])
+  receiverBranchId     String    @map("receiver_branch_id")
+  receiverBranch       Branch    @relation("CommissionReceiver", fields: [receiverBranchId], references: [id])
   minAmount            Decimal   @map("min_amount") @db.Decimal(18, 2)
   maxAmount            Decimal   @map("max_amount") @db.Decimal(18, 2)
   commissionType       String    @default("PERCENTAGE") @map("commission_type") // PERCENTAGE | FLAT
@@ -208,6 +211,7 @@ model CommissionTier {
 
   transactions Transaction[]
 
+  @@index([branchId, receiverBranchId, activeTo])
   @@index([branchId, activeFrom, activeTo])
   @@map("commission_tier")
 }
@@ -464,7 +468,7 @@ model PartnerDistribution {
   topupId String? @unique @map("topup_id")
   topup   Topup?  @relation(fields: [topupId], references: [id])
 
-  fundSourceId String?
+  fundSourceId String?     @map("fund_source_id")
   fundSource   FundSource? @relation(fields: [fundSourceId], references: [id])
 
   recordedById     String?     @map("recorded_by")

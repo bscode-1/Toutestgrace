@@ -3,20 +3,20 @@ import { prisma } from "@/lib/prisma";
 export type CommissionMode = "DEDUCTED" | "PAID_BY_SENDER";
 
 /**
- * Finds the active commission tier for a given branch and amount,
- * then calculates the commission, the amount payable to the receiver,
- * and the total the sender must pay at the counter — depending on
- * whether the commission is deducted from the sent amount or paid
- * separately by the sender.
+ * Finds the active tier for the route (sender branch -> receiver branch)
+ * and amount, then calculates commission, receiver payable and total charged.
+ * No default exists: a route with no matching tier cannot transfer.
  */
 export async function calculateCommission(
   branchId: string,
+  receiverBranchId: string,
   amountSent: number,
   commissionMode: CommissionMode = "DEDUCTED"
 ) {
   const tier = await prisma.commissionTier.findFirst({
     where: {
       branchId,
+      receiverBranchId,
       minAmount: { lte: amountSent },
       maxAmount: { gte: amountSent },
       activeTo: null,
@@ -24,9 +24,7 @@ export async function calculateCommission(
   });
 
   if (!tier) {
-    throw new Error(
-      `No active commission tier found for branch ${branchId} at amount ${amountSent}`
-    );
+    throw new Error("No commission is configured for this route and amount. Ask the admin to set the tariff.");
   }
 
   let commissionAmount: number;

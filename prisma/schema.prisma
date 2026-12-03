@@ -104,6 +104,7 @@ model Branch {
   currency        Currency? @relation(fields: [currencyId], references: [id])
   defaultLanguage String    @default("en") @map("default_language")
 
+  commissionTiersAsReceiver CommissionTier[] @relation("CommissionReceiver")
   createdBySuperAdminId String?     @map("created_by_super_admin_id")
   createdBySuperAdmin   SuperAdmin? @relation(fields: [createdBySuperAdminId], references: [id])
   createdByUserId       String?     @map("created_by_user_id")
@@ -197,6 +198,8 @@ model CommissionTier {
   id                   String    @id @default(uuid())
   branchId             String    @map("branch_id")
   branch               Branch    @relation(fields: [branchId], references: [id])
+  receiverBranchId     String    @map("receiver_branch_id")
+  receiverBranch       Branch    @relation("CommissionReceiver", fields: [receiverBranchId], references: [id])
   minAmount            Decimal   @map("min_amount") @db.Decimal(18, 2)
   maxAmount            Decimal   @map("max_amount") @db.Decimal(18, 2)
   commissionType       String    @default("PERCENTAGE") @map("commission_type") // PERCENTAGE | FLAT
@@ -208,6 +211,7 @@ model CommissionTier {
 
   transactions Transaction[]
 
+  @@index([branchId, receiverBranchId, activeTo])
   @@index([branchId, activeFrom, activeTo])
   @@map("commission_tier")
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 type Tx = {
   id: string;
@@ -13,53 +14,92 @@ type Tx = {
   createdAt: string;
 };
 
-const statusStyle: Record<string, { bg: string; color: string; icon: string }> = {
-  COMPLETED: { bg: "bg-green-100 dark:bg-green-900/30", color: "text-green-500", icon: "fa-solid fa-check" },
-  PENDING: { bg: "bg-amber-100 dark:bg-amber-900/30", color: "text-amber-500", icon: "fa-solid fa-clock" },
-  REFUNDED: { bg: "bg-slate-100 dark:bg-slate-700", color: "text-slate-500", icon: "fa-solid fa-rotate-left" },
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+const statusDot: Record<string, string> = {
+  PENDING: "bg-amber-500",
+  PARTIAL: "bg-sky-500",
+  COMPLETED: "bg-emerald-600",
+  REFUNDED: "bg-red-500",
 };
 
 export default function RecentTransactions({ transactions }: { transactions: Tx[] }) {
+  const { t, language } = useLanguage();
+  const locale = language === "fr" ? "fr-FR" : "en-US";
+
+  const statusLabel = (status: string) => {
+    switch (status) {
+      case "COMPLETED":
+        return t("dashPaidOut");
+      case "PARTIAL":
+        return t("statusPartial");
+      case "REFUNDED":
+        return t("dashRefunded");
+      default:
+        return t("dashWaiting");
+    }
+  };
+
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-2xl p-4 lg:p-5 shadow-sm card-hover">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-base font-semibold">Recent Transactions</h3>
-        <a href="/admin/transactions" className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">
-          See All
+    <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+      <div className="flex items-baseline justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+        <h2 className="text-sm">{t("recentTitle")}</h2>
+        <a
+          href="/admin/transactions"
+          className="text-sm text-brand hover:underline dark:text-emerald-400"
+        >
+          {t("recentViewAll")}
         </a>
       </div>
-      <div className="space-y-1">
-        {transactions.length === 0 && (
-          <p className="text-sm text-slate-400 py-4 text-center">No transactions yet</p>
-        )}
-        {transactions.map((tx) => {
-          const style = statusStyle[tx.status] || statusStyle.PENDING;
-          return (
-            <div
-              key={tx.id}
-              className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700/60 transition"
-            >
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${style.bg}`}>
-                <i className={`${style.icon} ${style.color} text-sm`} />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium truncate">
-                  {tx.senderName} → {tx.receiverName}
-                </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                  {tx.senderBranch.name} → {tx.receiverBranch.name}
-                </p>
-              </div>
-              <div className="text-right shrink-0">
-                <p className="text-sm font-semibold">
-                  ${Number(tx.amountSent).toLocaleString("en-US", { minimumFractionDigits: 2 })}
-                </p>
-                <p className="text-xs text-slate-400">{tx.status}</p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
+
+      {transactions.length === 0 ? (
+        <p className="px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+          {t("recentEmpty")}
+        </p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                <th className="px-4 py-2 text-left font-normal">{t("recentDate")}</th>
+                <th className="px-4 py-2 text-left font-normal">{t("recentSender")}</th>
+                <th className="px-4 py-2 text-left font-normal">{t("recentReceiver")}</th>
+                <th className="px-4 py-2 text-right font-normal">{t("dashColAmount")}</th>
+                <th className="px-4 py-2 text-left font-normal">{t("dashColStatus")}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
+              {transactions.map((tx) => (
+                <tr key={tx.id}>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-slate-500 dark:text-slate-400">
+                    {new Date(tx.createdAt).toLocaleDateString(locale, {
+                      day: "numeric",
+                      month: "short",
+                    })}
+                  </td>
+                  <td className="px-4 py-2.5">
+                    <p>{tx.senderName}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{tx.senderBranch.name}</p>
+                  </td>
+                  <td className="px-4 py-2.5">
+                    <p>{tx.receiverName}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{tx.receiverBranch.name}</p>
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-right text-slate-900 dark:text-white">
+                    {money.format(Number(tx.amountSent))}
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-2.5">
+                    <span
+                      className={`mr-2.5 inline-block h-2 w-2 rounded-full ${statusDot[tx.status] ?? statusDot.PENDING}`}
+                    />
+                    {statusLabel(tx.status)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 }
