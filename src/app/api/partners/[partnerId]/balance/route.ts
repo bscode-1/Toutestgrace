@@ -5,6 +5,7 @@ import { verifyToken } from "@/lib/auth";
 type Allocation = {
   branchName: string;
   amount: number;
+  charge: number;
   distributedAt: string;
   note: string | null;
 };
@@ -25,7 +26,12 @@ type LedgerEntry = {
   allocations?: Allocation[];
   // CASH_OUT only:
   branchName?: string;
+  branchId?: string;
+  fundSourceId?: string | null;
   note?: string;
+  charge?: number;
+  chargeType?: string;
+  chargeValue?: number | null;
   // both:
   recordedByName?: string;
 };
@@ -96,11 +102,12 @@ export async function GET(
   const totalReturned = capitalReturns.reduce((sum, r) => sum + Number(r.amount), 0);
   const totalCashIn = totalFundSources + totalReturned;
   const totalCashOut = distributions.reduce((sum, d) => sum + Number(d.amount), 0);
-  const balance = totalCashIn - totalCashOut;
+  const totalCharges = distributions.reduce((sum, d) => sum + Number(d.chargeAmount), 0);
+  const balance = totalCashIn - totalCashOut - totalCharges;
 
-   const returnedUsed = distributions
+  const returnedUsed = distributions
     .filter((d) => !d.fundSourceId)
-    .reduce((sum, d) => sum + Number(d.amount), 0);
+    .reduce((sum, d) => sum + Number(d.amount) + Number(d.chargeAmount), 0);
   const returnedAvailable = totalReturned - returnedUsed;
 
   // --- Direct allocation: each distribution targets one specific fund source ---
@@ -118,10 +125,11 @@ export async function GET(
     bucket.allocations.push({
       branchName: d.branch.name,
       amount: Number(d.amount),
+      charge: Number(d.chargeAmount),
       distributedAt: d.distributedAt.toISOString(),
       note: d.note,
     });
-    bucket.remaining -= Number(d.amount);
+    bucket.remaining -= Number(d.amount) + Number(d.chargeAmount);
   }
 
   // --- Merge into one chronological ledger with a running balance ---
@@ -149,6 +157,11 @@ export async function GET(
         date: Date;
         id: string;
         amount: number;
+        charge: number;
+        chargeType: string;
+        chargeValue: number | null;
+        branchId: string;
+        fundSourceId: string | null;
         branchName: string;
         note: string | null;
         recordedByName: string;
@@ -183,6 +196,11 @@ export async function GET(
         date: d.distributedAt,
         id: d.id,
         amount: Number(d.amount),
+        charge: Number(d.chargeAmount),
+        chargeType: d.chargeType,
+        chargeValue: d.chargeValue !== null ? Number(d.chargeValue) : null,
+        branchId: d.branchId,
+        fundSourceId: d.fundSourceId,
         branchName: d.branch.name,
         note: d.note,
         recordedByName: d.recordedBy?.name ?? d.recordedByUser?.name ?? "—",
@@ -229,7 +247,7 @@ export async function GET(
         allocations: [],
       };
     }
-    running -= ev.amount;
+    running -= ev.amount + ev.charge;
     return {
       id: ev.id,
       type: "CASH_OUT",
@@ -238,14 +256,19 @@ export async function GET(
       cashOut: ev.amount,
       runningBalance: running,
       branchName: ev.branchName,
+      branchId: ev.branchId,
+      fundSourceId: ev.fundSourceId,
       note: ev.note ?? undefined,
+      charge: ev.charge,
+      chargeType: ev.chargeType,
+      chargeValue: ev.chargeValue,
       recordedByName: ev.recordedByName,
     };
   });
 
   const ledger = [...ledgerAsc].reverse(); // newest first for display
 
-    const availableSources = [
+  const availableSources = [
     ...fundSources
       .map((fs) => ({
         id: fs.id,
@@ -271,6 +294,7 @@ export async function GET(
     balance,
     totalCashIn,
     totalCashOut,
+    totalCharges,
     totalReturned,
     ledger,
     availableSources,

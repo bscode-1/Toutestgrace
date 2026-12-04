@@ -361,7 +361,10 @@ exports.Prisma.PartnerDistributionScalarFieldEnum = {
   recordedById: 'recordedById',
   recordedByUserId: 'recordedByUserId',
   distributedAt: 'distributedAt',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  chargeType: 'chargeType',
+  chargeValue: 'chargeValue',
+  chargeAmount: 'chargeAmount'
 };
 
 exports.Prisma.TellerLedgerEntryScalarFieldEnum = {

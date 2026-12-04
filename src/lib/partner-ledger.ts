@@ -9,6 +9,7 @@ export type PartnerLedgerRow = {
   branchName?: string | null;
   code?: string | null;
   notes?: string | null;
+  charge?: number;
 };
 
 export async function buildPartnerLedger(partnerId: string) {
@@ -33,6 +34,7 @@ export async function buildPartnerLedger(partnerId: string) {
       amount: Number(f.cashValue),
       code: f.code,
       notes: f.commodityName,
+      
     })),
     ...returns.map((r) => ({
       id: r.id,
@@ -48,13 +50,14 @@ export async function buildPartnerLedger(partnerId: string) {
       source: "DISTRIBUTION" as const,
       date: d.createdAt ?? (d as any).recordedAt,
       amount: Number(d.amount),
+      charge: Number(d.chargeAmount),
       branchName: d.branch?.name ?? null,
       code: d.fundSource?.code ?? null,
     })),
   ].sort((a, b) => +new Date(b.date) - +new Date(a.date)); // newest first
 
   const totalIn = rows.filter((r) => r.type === "CASH_IN").reduce((s, r) => s + r.amount, 0);
-  const totalOut = rows.filter((r) => r.type === "CASH_OUT").reduce((s, r) => s + r.amount, 0);
+  const totalOut = rows.filter((r) => r.type === "CASH_OUT").reduce((s, r) => s + r.amount + (r.charge ?? 0), 0);
 
   return { rows, totalIn, totalOut, balance: totalIn - totalOut };
 }

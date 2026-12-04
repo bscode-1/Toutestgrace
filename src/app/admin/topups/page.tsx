@@ -1,9 +1,10 @@
 "use client";
 
+import { useLanguage } from "@/context/LanguageContext";
+import PartnersSummary from "@/components/PartnersSummary";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/client-auth";
 import Pagination from "@/components/Pagination";
-import { useLanguage } from "@/context/LanguageContext";
 
 type Topup = {
   id: string;
@@ -187,6 +188,9 @@ export default function TopupsPage() {
           </div>
         </form>
       )}
+
+      
+      <PartnersSummary />
 
       {loading && <p className="text-sm text-slate-500">Loading topups...</p>}
       {error && (

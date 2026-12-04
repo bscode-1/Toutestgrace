@@ -28083,10 +28083,14 @@ export namespace Prisma {
 
   export type PartnerDistributionAvgAggregateOutputType = {
     amount: Decimal | null
+    chargeValue: Decimal | null
+    chargeAmount: Decimal | null
   }
 
   export type PartnerDistributionSumAggregateOutputType = {
     amount: Decimal | null
+    chargeValue: Decimal | null
+    chargeAmount: Decimal | null
   }
 
   export type PartnerDistributionMinAggregateOutputType = {
@@ -28101,6 +28105,9 @@ export namespace Prisma {
     recordedByUserId: string | null
     distributedAt: Date | null
     createdAt: Date | null
+    chargeType: string | null
+    chargeValue: Decimal | null
+    chargeAmount: Decimal | null
   }
 
   export type PartnerDistributionMaxAggregateOutputType = {
@@ -28115,6 +28122,9 @@ export namespace Prisma {
     recordedByUserId: string | null
     distributedAt: Date | null
     createdAt: Date | null
+    chargeType: string | null
+    chargeValue: Decimal | null
+    chargeAmount: Decimal | null
   }
 
   export type PartnerDistributionCountAggregateOutputType = {
@@ -28129,16 +28139,23 @@ export namespace Prisma {
     recordedByUserId: number
     distributedAt: number
     createdAt: number
+    chargeType: number
+    chargeValue: number
+    chargeAmount: number
     _all: number
   }
 
 
   export type PartnerDistributionAvgAggregateInputType = {
     amount?: true
+    chargeValue?: true
+    chargeAmount?: true
   }
 
   export type PartnerDistributionSumAggregateInputType = {
     amount?: true
+    chargeValue?: true
+    chargeAmount?: true
   }
 
   export type PartnerDistributionMinAggregateInputType = {
@@ -28153,6 +28170,9 @@ export namespace Prisma {
     recordedByUserId?: true
     distributedAt?: true
     createdAt?: true
+    chargeType?: true
+    chargeValue?: true
+    chargeAmount?: true
   }
 
   export type PartnerDistributionMaxAggregateInputType = {
@@ -28167,6 +28187,9 @@ export namespace Prisma {
     recordedByUserId?: true
     distributedAt?: true
     createdAt?: true
+    chargeType?: true
+    chargeValue?: true
+    chargeAmount?: true
   }
 
   export type PartnerDistributionCountAggregateInputType = {
@@ -28181,6 +28204,9 @@ export namespace Prisma {
     recordedByUserId?: true
     distributedAt?: true
     createdAt?: true
+    chargeType?: true
+    chargeValue?: true
+    chargeAmount?: true
     _all?: true
   }
 
@@ -28282,6 +28308,9 @@ export namespace Prisma {
     recordedByUserId: string | null
     distributedAt: Date
     createdAt: Date
+    chargeType: string
+    chargeValue: Decimal | null
+    chargeAmount: Decimal
     _count: PartnerDistributionCountAggregateOutputType | null
     _avg: PartnerDistributionAvgAggregateOutputType | null
     _sum: PartnerDistributionSumAggregateOutputType | null
@@ -28315,6 +28344,9 @@ export namespace Prisma {
     recordedByUserId?: boolean
     distributedAt?: boolean
     createdAt?: boolean
+    chargeType?: boolean
+    chargeValue?: boolean
+    chargeAmount?: boolean
     partner?: boolean | PartnerDefaultArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
     topup?: boolean | PartnerDistribution$topupArgs<ExtArgs>
@@ -28335,6 +28367,9 @@ export namespace Prisma {
     recordedByUserId?: boolean
     distributedAt?: boolean
     createdAt?: boolean
+    chargeType?: boolean
+    chargeValue?: boolean
+    chargeAmount?: boolean
     partner?: boolean | PartnerDefaultArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
     topup?: boolean | PartnerDistribution$topupArgs<ExtArgs>
@@ -28355,6 +28390,9 @@ export namespace Prisma {
     recordedByUserId?: boolean
     distributedAt?: boolean
     createdAt?: boolean
+    chargeType?: boolean
+    chargeValue?: boolean
+    chargeAmount?: boolean
     partner?: boolean | PartnerDefaultArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
     topup?: boolean | PartnerDistribution$topupArgs<ExtArgs>
@@ -28375,9 +28413,12 @@ export namespace Prisma {
     recordedByUserId?: boolean
     distributedAt?: boolean
     createdAt?: boolean
+    chargeType?: boolean
+    chargeValue?: boolean
+    chargeAmount?: boolean
   }
 
-  export type PartnerDistributionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "partnerId" | "branchId" | "amount" | "note" | "topupId" | "fundSourceId" | "recordedById" | "recordedByUserId" | "distributedAt" | "createdAt", ExtArgs["result"]["partnerDistribution"]>
+  export type PartnerDistributionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "partnerId" | "branchId" | "amount" | "note" | "topupId" | "fundSourceId" | "recordedById" | "recordedByUserId" | "distributedAt" | "createdAt" | "chargeType" | "chargeValue" | "chargeAmount", ExtArgs["result"]["partnerDistribution"]>
   export type PartnerDistributionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     partner?: boolean | PartnerDefaultArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
@@ -28425,6 +28466,9 @@ export namespace Prisma {
       recordedByUserId: string | null
       distributedAt: Date
       createdAt: Date
+      chargeType: string
+      chargeValue: Prisma.Decimal | null
+      chargeAmount: Prisma.Decimal
     }, ExtArgs["result"]["partnerDistribution"]>
     composites: {}
   }
@@ -28865,6 +28909,9 @@ export namespace Prisma {
     readonly recordedByUserId: FieldRef<"PartnerDistribution", 'String'>
     readonly distributedAt: FieldRef<"PartnerDistribution", 'DateTime'>
     readonly createdAt: FieldRef<"PartnerDistribution", 'DateTime'>
+    readonly chargeType: FieldRef<"PartnerDistribution", 'String'>
+    readonly chargeValue: FieldRef<"PartnerDistribution", 'Decimal'>
+    readonly chargeAmount: FieldRef<"PartnerDistribution", 'Decimal'>
   }
     
 
@@ -31929,7 +31976,10 @@ export namespace Prisma {
     recordedById: 'recordedById',
     recordedByUserId: 'recordedByUserId',
     distributedAt: 'distributedAt',
-    createdAt: 'createdAt'
+    createdAt: 'createdAt',
+    chargeType: 'chargeType',
+    chargeValue: 'chargeValue',
+    chargeAmount: 'chargeAmount'
   };
 
   export type PartnerDistributionScalarFieldEnum = (typeof PartnerDistributionScalarFieldEnum)[keyof typeof PartnerDistributionScalarFieldEnum]
@@ -33837,6 +33887,9 @@ export namespace Prisma {
     recordedByUserId?: StringNullableFilter<"PartnerDistribution"> | string | null
     distributedAt?: DateTimeFilter<"PartnerDistribution"> | Date | string
     createdAt?: DateTimeFilter<"PartnerDistribution"> | Date | string
+    chargeType?: StringFilter<"PartnerDistribution"> | string
+    chargeValue?: DecimalNullableFilter<"PartnerDistribution"> | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFilter<"PartnerDistribution"> | Decimal | DecimalJsLike | number | string
     partner?: XOR<PartnerScalarRelationFilter, PartnerWhereInput>
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
     topup?: XOR<TopupNullableScalarRelationFilter, TopupWhereInput> | null
@@ -33857,6 +33910,9 @@ export namespace Prisma {
     recordedByUserId?: SortOrderInput | SortOrder
     distributedAt?: SortOrder
     createdAt?: SortOrder
+    chargeType?: SortOrder
+    chargeValue?: SortOrderInput | SortOrder
+    chargeAmount?: SortOrder
     partner?: PartnerOrderByWithRelationInput
     branch?: BranchOrderByWithRelationInput
     topup?: TopupOrderByWithRelationInput
@@ -33880,6 +33936,9 @@ export namespace Prisma {
     recordedByUserId?: StringNullableFilter<"PartnerDistribution"> | string | null
     distributedAt?: DateTimeFilter<"PartnerDistribution"> | Date | string
     createdAt?: DateTimeFilter<"PartnerDistribution"> | Date | string
+    chargeType?: StringFilter<"PartnerDistribution"> | string
+    chargeValue?: DecimalNullableFilter<"PartnerDistribution"> | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFilter<"PartnerDistribution"> | Decimal | DecimalJsLike | number | string
     partner?: XOR<PartnerScalarRelationFilter, PartnerWhereInput>
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
     topup?: XOR<TopupNullableScalarRelationFilter, TopupWhereInput> | null
@@ -33900,6 +33959,9 @@ export namespace Prisma {
     recordedByUserId?: SortOrderInput | SortOrder
     distributedAt?: SortOrder
     createdAt?: SortOrder
+    chargeType?: SortOrder
+    chargeValue?: SortOrderInput | SortOrder
+    chargeAmount?: SortOrder
     _count?: PartnerDistributionCountOrderByAggregateInput
     _avg?: PartnerDistributionAvgOrderByAggregateInput
     _max?: PartnerDistributionMaxOrderByAggregateInput
@@ -33922,6 +33984,9 @@ export namespace Prisma {
     recordedByUserId?: StringNullableWithAggregatesFilter<"PartnerDistribution"> | string | null
     distributedAt?: DateTimeWithAggregatesFilter<"PartnerDistribution"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"PartnerDistribution"> | Date | string
+    chargeType?: StringWithAggregatesFilter<"PartnerDistribution"> | string
+    chargeValue?: DecimalNullableWithAggregatesFilter<"PartnerDistribution"> | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalWithAggregatesFilter<"PartnerDistribution"> | Decimal | DecimalJsLike | number | string
   }
 
   export type TellerLedgerEntryWhereInput = {
@@ -35839,6 +35904,9 @@ export namespace Prisma {
     note?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
     partner: PartnerCreateNestedOneWithoutDistributionsInput
     branch: BranchCreateNestedOneWithoutDistributionsInput
     topup?: TopupCreateNestedOneWithoutDistributionInput
@@ -35859,6 +35927,9 @@ export namespace Prisma {
     recordedByUserId?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionUpdateInput = {
@@ -35867,6 +35938,9 @@ export namespace Prisma {
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     partner?: PartnerUpdateOneRequiredWithoutDistributionsNestedInput
     branch?: BranchUpdateOneRequiredWithoutDistributionsNestedInput
     topup?: TopupUpdateOneWithoutDistributionNestedInput
@@ -35887,6 +35961,9 @@ export namespace Prisma {
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionCreateManyInput = {
@@ -35901,6 +35978,9 @@ export namespace Prisma {
     recordedByUserId?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionUpdateManyMutationInput = {
@@ -35909,6 +35989,9 @@ export namespace Prisma {
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionUncheckedUpdateManyInput = {
@@ -35923,6 +36006,9 @@ export namespace Prisma {
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type TellerLedgerEntryCreateInput = {
@@ -37406,10 +37492,15 @@ export namespace Prisma {
     recordedByUserId?: SortOrder
     distributedAt?: SortOrder
     createdAt?: SortOrder
+    chargeType?: SortOrder
+    chargeValue?: SortOrder
+    chargeAmount?: SortOrder
   }
 
   export type PartnerDistributionAvgOrderByAggregateInput = {
     amount?: SortOrder
+    chargeValue?: SortOrder
+    chargeAmount?: SortOrder
   }
 
   export type PartnerDistributionMaxOrderByAggregateInput = {
@@ -37424,6 +37515,9 @@ export namespace Prisma {
     recordedByUserId?: SortOrder
     distributedAt?: SortOrder
     createdAt?: SortOrder
+    chargeType?: SortOrder
+    chargeValue?: SortOrder
+    chargeAmount?: SortOrder
   }
 
   export type PartnerDistributionMinOrderByAggregateInput = {
@@ -37438,10 +37532,15 @@ export namespace Prisma {
     recordedByUserId?: SortOrder
     distributedAt?: SortOrder
     createdAt?: SortOrder
+    chargeType?: SortOrder
+    chargeValue?: SortOrder
+    chargeAmount?: SortOrder
   }
 
   export type PartnerDistributionSumOrderByAggregateInput = {
     amount?: SortOrder
+    chargeValue?: SortOrder
+    chargeAmount?: SortOrder
   }
 
   export type EnumTellerLedgerTypeFilter<$PrismaModel = never> = {
@@ -41490,6 +41589,9 @@ export namespace Prisma {
     note?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
     partner: PartnerCreateNestedOneWithoutDistributionsInput
     branch: BranchCreateNestedOneWithoutDistributionsInput
     topup?: TopupCreateNestedOneWithoutDistributionInput
@@ -41508,6 +41610,9 @@ export namespace Prisma {
     recordedByUserId?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionCreateOrConnectWithoutRecordedByInput = {
@@ -41812,6 +41917,9 @@ export namespace Prisma {
     recordedByUserId?: StringNullableFilter<"PartnerDistribution"> | string | null
     distributedAt?: DateTimeFilter<"PartnerDistribution"> | Date | string
     createdAt?: DateTimeFilter<"PartnerDistribution"> | Date | string
+    chargeType?: StringFilter<"PartnerDistribution"> | string
+    chargeValue?: DecimalNullableFilter<"PartnerDistribution"> | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFilter<"PartnerDistribution"> | Decimal | DecimalJsLike | number | string
   }
 
   export type BranchUpsertWithWhereUniqueWithoutCreatedBySuperAdminInput = {
@@ -42178,6 +42286,9 @@ export namespace Prisma {
     note?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
     partner: PartnerCreateNestedOneWithoutDistributionsInput
     topup?: TopupCreateNestedOneWithoutDistributionInput
     fundSource?: FundSourceCreateNestedOneWithoutDistributionsInput
@@ -42196,6 +42307,9 @@ export namespace Prisma {
     recordedByUserId?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionCreateOrConnectWithoutBranchInput = {
@@ -43775,6 +43889,9 @@ export namespace Prisma {
     note?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
     partner: PartnerCreateNestedOneWithoutDistributionsInput
     branch: BranchCreateNestedOneWithoutDistributionsInput
     topup?: TopupCreateNestedOneWithoutDistributionInput
@@ -43793,6 +43910,9 @@ export namespace Prisma {
     recordedById?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionCreateOrConnectWithoutRecordedByUserInput = {
@@ -44379,6 +44499,9 @@ export namespace Prisma {
     note?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
     branch: BranchCreateNestedOneWithoutDistributionsInput
     topup?: TopupCreateNestedOneWithoutDistributionInput
     fundSource?: FundSourceCreateNestedOneWithoutDistributionsInput
@@ -44397,6 +44520,9 @@ export namespace Prisma {
     recordedByUserId?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionCreateOrConnectWithoutPartnerInput = {
@@ -46704,6 +46830,9 @@ export namespace Prisma {
     note?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
     partner: PartnerCreateNestedOneWithoutDistributionsInput
     branch: BranchCreateNestedOneWithoutDistributionsInput
     fundSource?: FundSourceCreateNestedOneWithoutDistributionsInput
@@ -46722,6 +46851,9 @@ export namespace Prisma {
     recordedByUserId?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionCreateOrConnectWithoutTopupInput = {
@@ -47059,6 +47191,9 @@ export namespace Prisma {
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     partner?: PartnerUpdateOneRequiredWithoutDistributionsNestedInput
     branch?: BranchUpdateOneRequiredWithoutDistributionsNestedInput
     fundSource?: FundSourceUpdateOneWithoutDistributionsNestedInput
@@ -47077,6 +47212,9 @@ export namespace Prisma {
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type GeneralLedgerEntryUpsertWithWhereUniqueWithoutTopupInput = {
@@ -48302,6 +48440,9 @@ export namespace Prisma {
     note?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
     partner: PartnerCreateNestedOneWithoutDistributionsInput
     branch: BranchCreateNestedOneWithoutDistributionsInput
     topup?: TopupCreateNestedOneWithoutDistributionInput
@@ -48320,6 +48461,9 @@ export namespace Prisma {
     recordedByUserId?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionCreateOrConnectWithoutFundSourceInput = {
@@ -49855,6 +49999,9 @@ export namespace Prisma {
     recordedByUserId?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type BranchCreateManyCreatedBySuperAdminInput = {
@@ -49996,6 +50143,9 @@ export namespace Prisma {
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     partner?: PartnerUpdateOneRequiredWithoutDistributionsNestedInput
     branch?: BranchUpdateOneRequiredWithoutDistributionsNestedInput
     topup?: TopupUpdateOneWithoutDistributionNestedInput
@@ -50014,6 +50164,9 @@ export namespace Prisma {
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionUncheckedUpdateManyWithoutRecordedByInput = {
@@ -50027,6 +50180,9 @@ export namespace Prisma {
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type BranchUpdateWithoutCreatedBySuperAdminInput = {
@@ -50265,6 +50421,9 @@ export namespace Prisma {
     recordedByUserId?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type AppUserCreateManyBranchInput = {
@@ -50444,6 +50603,9 @@ export namespace Prisma {
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     partner?: PartnerUpdateOneRequiredWithoutDistributionsNestedInput
     topup?: TopupUpdateOneWithoutDistributionNestedInput
     fundSource?: FundSourceUpdateOneWithoutDistributionsNestedInput
@@ -50462,6 +50624,9 @@ export namespace Prisma {
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionUncheckedUpdateManyWithoutBranchInput = {
@@ -50475,6 +50640,9 @@ export namespace Prisma {
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type AppUserUpdateWithoutBranchInput = {
@@ -51126,6 +51294,9 @@ export namespace Prisma {
     recordedById?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerCreateManyCreatedByUserInput = {
@@ -51787,6 +51958,9 @@ export namespace Prisma {
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     partner?: PartnerUpdateOneRequiredWithoutDistributionsNestedInput
     branch?: BranchUpdateOneRequiredWithoutDistributionsNestedInput
     topup?: TopupUpdateOneWithoutDistributionNestedInput
@@ -51805,6 +51979,9 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserInput = {
@@ -51818,6 +51995,9 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerUpdateWithoutCreatedByUserInput = {
@@ -51876,6 +52056,9 @@ export namespace Prisma {
     recordedByUserId?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type BranchCapitalReturnCreateManyPartnerInput = {
@@ -51930,6 +52113,9 @@ export namespace Prisma {
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     branch?: BranchUpdateOneRequiredWithoutDistributionsNestedInput
     topup?: TopupUpdateOneWithoutDistributionNestedInput
     fundSource?: FundSourceUpdateOneWithoutDistributionsNestedInput
@@ -51948,6 +52134,9 @@ export namespace Prisma {
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionUncheckedUpdateManyWithoutPartnerInput = {
@@ -51961,6 +52150,9 @@ export namespace Prisma {
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type BranchCapitalReturnUpdateWithoutPartnerInput = {
@@ -52248,6 +52440,9 @@ export namespace Prisma {
     recordedByUserId?: string | null
     distributedAt?: Date | string
     createdAt?: Date | string
+    chargeType?: string
+    chargeValue?: Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionUpdateWithoutFundSourceInput = {
@@ -52256,6 +52451,9 @@ export namespace Prisma {
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     partner?: PartnerUpdateOneRequiredWithoutDistributionsNestedInput
     branch?: BranchUpdateOneRequiredWithoutDistributionsNestedInput
     topup?: TopupUpdateOneWithoutDistributionNestedInput
@@ -52274,6 +52472,9 @@ export namespace Prisma {
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type PartnerDistributionUncheckedUpdateManyWithoutFundSourceInput = {
@@ -52287,6 +52488,9 @@ export namespace Prisma {
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chargeType?: StringFieldUpdateOperationsInput | string
+    chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    chargeAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
 

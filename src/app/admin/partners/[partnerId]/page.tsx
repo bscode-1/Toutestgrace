@@ -9,7 +9,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { EditRecordModal, HistoryModal, FieldConfig } from "@/components/partners/EditRecordModals";
 
-type Allocation = { branchName: string; amount: number; distributedAt: string; note: string | null };
+type Allocation = { branchName: string; amount: number; charge?: number; distributedAt: string; note: string | null };
 
 type LedgerEntry = {
   id: string;
@@ -30,6 +30,9 @@ type LedgerEntry = {
   source?: string;
   branchId?: string;
   fundSourceId?: string;
+  charge?: number;
+  chargeType?: string;
+  chargeValue?: number | null;
 };
 
 type AvailableSource = { id: string; code: string; commodityName: string; remaining: number };
@@ -41,6 +44,7 @@ type PartnerBalance = {
   totalCashOut: number;
   ledger: LedgerEntry[];
   availableSources: AvailableSource[];
+  totalCharges?: number;
 };
 
 type BranchOption = { id: string; name: string };
@@ -76,6 +80,9 @@ export default function PartnerDetailPage() {
   const [branchId, setBranchId] = useState("");
   const [distAmount, setDistAmount] = useState("");
   const [distNote, setDistNote] = useState("");
+
+  const [chargeType, setChargeType] = useState<"NONE" | "PERCENTAGE" | "FLAT">("NONE");
+  const [chargeValue, setChargeValue] = useState("");
   const [distSubmitting, setDistSubmitting] = useState(false);
   const [distError, setDistError] = useState<string | null>(null);
 
@@ -168,8 +175,9 @@ export default function PartnerDetailPage() {
       setDistError("Select which cash-in this distribution comes from.");
       return;
     }
-    if (Number(distAmount) > source.remaining) {
-      setDistError(`Amount exceeds the remaining balance of ${source.code} (${fmt(source.remaining)}).`);
+    const totalTaken = Number(distAmount) + chargeFor(Number(distAmount));
+    if (totalTaken > source.remaining + 0.005) {
+      setDistError(`Amount plus charge (${fmt(totalTaken)}) exceeds the remaining balance of ${source.code} (${fmt(source.remaining)}).`);
       return;
     }
 
@@ -177,11 +185,16 @@ export default function PartnerDetailPage() {
     try {
       const res = await apiFetch("/api/partner-distributions", {
         method: "POST",
-        body: JSON.stringify({ partnerId, fundSourceId, branchId, amount: Number(distAmount), note: distNote || undefined }),
+
+        body: JSON.stringify({
+          partnerId, fundSourceId, branchId, amount: Number(distAmount), note: distNote || undefined,
+          chargeType,
+          chargeValue: chargeType === "NONE" ? undefined : Number(chargeValue),
+        }),
       });
       const d = await res.json();
       if (!res.ok) throw new Error(d.error?.formErrors?.[0] || d.error || "Failed to record distribution");
-      setFundSourceId(""); setBranchId(""); setDistAmount(""); setDistNote("");
+      setFundSourceId(""); setBranchId(""); setDistAmount(""); setDistNote(""); setChargeType("NONE"); setChargeValue("");
       setShowDistForm(false);
       await load();
     } catch (err) {
@@ -194,6 +207,13 @@ export default function PartnerDetailPage() {
   function fmt(n: number) {
     return `$${Number(n).toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
   }
+
+  function chargeFor(amount: number) {
+  const v = Number(chargeValue);
+  if (chargeType === "NONE" || !v || v < 0) return 0;
+  if (chargeType === "PERCENTAGE") return Math.round(amount * (Math.min(v, 100) / 100) * 100) / 100;
+  return Math.round(v * 100) / 100;
+}
 
   function fmtDate(d: string) {
     return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -237,6 +257,10 @@ export default function PartnerDetailPage() {
     () => filteredCashOut.reduce((sum, e) => sum + (e.cashOut || 0), 0),
     [filteredCashOut]
   );
+  const filteredCharges = useMemo(
+  () => filteredCashOut.reduce((sum, e) => sum + (e.charge || 0), 0),
+  [filteredCashOut]
+);
 
   function exportExcel() {
     if (!data) return;
@@ -245,6 +269,7 @@ export default function PartnerDetailPage() {
       Date: fmtDate(e.date),
       "Cash In": e.cashIn || "",
       "Cash Out": e.distributed || "",
+      Charge: e.charge ?? 0,
       Balance: e.remaining,
       Detail: e.commodityName,
       Status: e.complete ? "Completed" : "Pending",
@@ -351,6 +376,13 @@ export default function PartnerDetailPage() {
       options: partnerCashIns.map((f) => ({ value: f.id, label: f.code ?? f.id })) },
     { key: "notes", label: "Notes", type: "text" },
     { key: "recordedAt", label: "Date", type: "date" },
+    { key: "chargeType", label: "Charge type", type: "select",
+  options: [
+    { value: "NONE", label: "No charge" },
+    { value: "PERCENTAGE", label: "Percentage" },
+    { value: "FLAT", label: "Flat amount" },
+  ] },
+{ key: "chargeValue", label: "Charge value", type: "number" },
   ];
 
   // NEW: reusable actions cell
@@ -401,6 +433,9 @@ export default function PartnerDetailPage() {
         <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-5 text-white shadow-lg">
           <p className="text-xs text-white/70 uppercase tracking-wide mb-2">{t("currentBalance")}</p>
           <p className="text-2xl font-bold">{fmt(data.balance)}</p>
+          {!!data.totalCharges && (
+          <p className="text-xs text-slate-400 mt-1">+ {fmt(data.totalCharges)} charges</p>
+        )}
         </div>
         <div className="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm card-hover">
           <p className="text-xs text-slate-400 uppercase tracking-wide mb-2">{t("totalCashIn")}</p>
@@ -472,6 +507,57 @@ export default function PartnerDetailPage() {
               <input type="text" value={distNote} onChange={(e) => setDistNote(e.target.value)} placeholder="e.g. Weekly operating cash" className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+  <div>
+    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Charge</label>
+    <select
+      value={chargeType}
+      onChange={(e) => setChargeType(e.target.value as "NONE" | "PERCENTAGE" | "FLAT")}
+      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+    >
+      <option value="NONE">No charge</option>
+      <option value="PERCENTAGE">Percentage of amount</option>
+      <option value="FLAT">Flat amount</option>
+    </select>
+  </div>
+  {chargeType !== "NONE" && (
+    <div>
+      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+        {chargeType === "PERCENTAGE" ? "Charge (%)" : "Charge ($)"}
+      </label>
+      <input
+        type="number"
+        required
+        min="0"
+        max={chargeType === "PERCENTAGE" ? 100 : undefined}
+        step="0.01"
+        value={chargeValue}
+        onChange={(e) => setChargeValue(e.target.value)}
+        placeholder={chargeType === "PERCENTAGE" ? "e.g. 2.5" : "e.g. 10"}
+        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+    </div>
+  )}
+  {chargeType !== "NONE" && Number(distAmount) > 0 && (
+    <div className="sm:col-span-2 grid grid-cols-3 gap-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 p-3">
+      <div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Charge</p>
+        <p className="text-sm font-semibold text-slate-900 dark:text-white">{fmt(chargeFor(Number(distAmount)))}</p>
+      </div>
+      <div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Branch receives</p>
+        <p className="text-sm font-semibold text-green-600 dark:text-green-400">{fmt(Number(distAmount))}</p>
+      </div>
+      <div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Taken from partner</p>
+        <p className="text-sm font-semibold text-slate-900 dark:text-white">
+          {fmt(Number(distAmount) + chargeFor(Number(distAmount)))}
+        </p>
+      </div>
+    </div>
+  )}
+</div>
           <div className="flex gap-3">
             <button type="submit" disabled={distSubmitting} className="bg-rose-600 text-white text-sm font-medium rounded-xl px-5 py-2.5 hover:opacity-90 transition-opacity disabled:opacity-50">{distSubmitting ? t("saving") : t("distributeCash")}</button>
             <button type="button" onClick={() => setShowDistForm(false)} className="text-sm font-medium text-slate-500 dark:text-slate-400 px-5 py-2.5 hover:text-slate-700 dark:hover:text-slate-200">{t("cancel")}</button>
@@ -538,6 +624,7 @@ export default function PartnerDetailPage() {
                     <th className="px-4 py-2.5 font-medium">{t("branch")}</th>
                     <th className="px-4 py-2.5 font-medium">{t("issuedBy")}</th>
                     <th className="px-4 py-2.5 font-medium">{t("amount")}</th>
+                    <th className="px-4 py-2.5 font-medium">Charge</th>
                     {/* NEW */}
                     <th className="px-4 py-2.5 font-medium text-center">{t("actions")}</th>
                   </tr>
@@ -549,6 +636,7 @@ export default function PartnerDetailPage() {
                       <td className="px-4 py-3 font-medium text-slate-700 dark:text-slate-200">{e.branchName ?? "—"}</td>
                       <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{e.recordedByName ?? "—"}</td>
                       <td className="px-4 py-3 font-semibold text-rose-600 dark:text-rose-400">{fmt(e.cashOut)}</td>
+                      <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{e.charge ? fmt(e.charge) : "—"}</td>
                       {/* NEW */}
                       <td className="px-4 py-3">{renderActions(e)}</td>
                     </tr>
@@ -558,6 +646,7 @@ export default function PartnerDetailPage() {
                   <tr className="bg-slate-50 dark:bg-slate-900/30">
                     <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200" colSpan={3}>{t("total")}</td>
                     <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{fmt(filteredTotal)}</td>
+                    <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{fmt(filteredCharges)}</td>
                     <td />
                   </tr>
                 </tfoot>
@@ -683,6 +772,8 @@ export default function PartnerDetailPage() {
                   branchId: editRow.branchId,
                   fundSourceId: editRow.fundSourceId,
                   notes: editRow.note,
+                  chargeType: editRow.chargeType ?? "NONE",
+                  chargeValue: editRow.chargeValue ?? undefined,
                 }),
             recordedAt: toDateInput(editRow.date),
           }}
