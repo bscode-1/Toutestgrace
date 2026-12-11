@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { apiFetch } from "@/lib/client-auth";
 import { useLanguage } from "@/context/LanguageContext";
 import * as XLSX from "xlsx";
 import jsPDF from "jspdf";
+import { todayLocal } from "@/lib/entry-date";
 import autoTable from "jspdf-autotable";
 import { EditRecordModal, HistoryModal, FieldConfig } from "@/components/partners/EditRecordModals";
 
@@ -26,7 +27,6 @@ type LedgerEntry = {
   allocations?: Allocation[];
   branchName?: string;
   note?: string;
-  // NEW
   source?: string;
   branchId?: string;
   fundSourceId?: string;
@@ -49,7 +49,7 @@ type PartnerBalance = {
 
 type BranchOption = { id: string; name: string };
 
-// NEW: reads role/permissions from the JWT-independent /api/permissions/me + token role
+// reads role from the token (SUPER_ADMIN bypasses the permission check)
 function getTokenRole(): string | null {
   try {
     const token = localStorage.getItem("token");
@@ -59,6 +59,52 @@ function getTokenRole(): string | null {
   } catch {
     return null;
   }
+}
+
+const labelCls = "block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5";
+const inputCls =
+  "w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500";
+
+// Right-hand side panel used for the Cash In / Cash Out forms
+function Drawer({
+  open,
+  title,
+  onClose,
+  children,
+}: {
+  open: boolean;
+  title: string;
+  onClose: () => void;
+  children: React.ReactNode;
+}) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50">
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <aside className="absolute right-0 top-0 h-full w-full max-w-md bg-white dark:bg-slate-800 shadow-xl overflow-y-auto p-6">
+        <div className="flex items-center justify-between mb-5">
+          <h3 className="text-base font-semibold text-slate-900 dark:text-white">{title}</h3>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+          >
+            <i className="fa-solid fa-xmark" />
+          </button>
+        </div>
+        {children}
+      </aside>
+    </div>
+  );
 }
 
 export default function PartnerDetailPage() {
@@ -74,12 +120,14 @@ export default function PartnerDetailPage() {
   const [fundDescription, setFundDescription] = useState("");
   const [fundSubmitting, setFundSubmitting] = useState(false);
   const [fundError, setFundError] = useState<string | null>(null);
+  const [fundDate, setFundDate] = useState(todayLocal());
 
   const [showDistForm, setShowDistForm] = useState(false);
   const [fundSourceId, setFundSourceId] = useState("");
   const [branchId, setBranchId] = useState("");
   const [distAmount, setDistAmount] = useState("");
   const [distNote, setDistNote] = useState("");
+  const [distDate, setDistDate] = useState(todayLocal());
 
   const [chargeType, setChargeType] = useState<"NONE" | "PERCENTAGE" | "FLAT">("NONE");
   const [chargeValue, setChargeValue] = useState("");
@@ -88,22 +136,24 @@ export default function PartnerDetailPage() {
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  // NEW: edit / history state
   const [editRow, setEditRow] = useState<LedgerEntry | null>(null);
   const [historyRow, setHistoryRow] = useState<LedgerEntry | null>(null);
   const [canManage, setCanManage] = useState(false);
 
-  // All Branch Transactions view
+  // false = Cash-in history tab, true = Branch transactions tab
   const [showAllTx, setShowAllTx] = useState(false);
   const [txBranchFilter, setTxBranchFilter] = useState("");
   const [txFrom, setTxFrom] = useState("");
   const [txTo, setTxTo] = useState("");
 
-  
-
   const { t } = useLanguage();
 
-  // NEW: MANAGE_PARTNERS check (SUPER_ADMIN bypasses)
+  // translation with a fallback, so new keys don't break before they're added to translations.ts
+  const tr = (key: string, fallback: string) => {
+    const v = (t as any)(key);
+    return v && v !== key ? (v as string) : fallback;
+  };
+
   useEffect(() => {
     async function checkPermission() {
       if (getTokenRole() === "SUPER_ADMIN") {
@@ -152,11 +202,17 @@ export default function PartnerDetailPage() {
     try {
       const res = await apiFetch("/api/fund-sources", {
         method: "POST",
-        body: JSON.stringify({ partnerId, commodityName, cashValue: Number(cashValue), description: fundDescription || undefined }),
+        body: JSON.stringify({
+          partnerId,
+          commodityName,
+          cashValue: Number(cashValue),
+          description: fundDescription || undefined,
+          entryDate: fundDate,
+        }),
       });
       const d = await res.json();
       if (!res.ok) throw new Error(d.error?.formErrors?.[0] || d.error || "Failed to record fund source");
-      setCommodityName(""); setCashValue(""); setFundDescription("");
+      setCommodityName(""); setCashValue(""); setFundDescription(""); setFundDate(todayLocal());
       setShowFundForm(false);
       await load();
     } catch (err) {
@@ -185,16 +241,21 @@ export default function PartnerDetailPage() {
     try {
       const res = await apiFetch("/api/partner-distributions", {
         method: "POST",
-
         body: JSON.stringify({
-          partnerId, fundSourceId, branchId, amount: Number(distAmount), note: distNote || undefined,
+          partnerId,
+          entryDate: distDate,
+          fundSourceId,
+          branchId,
+          amount: Number(distAmount),
+          note: distNote || undefined,
           chargeType,
           chargeValue: chargeType === "NONE" ? undefined : Number(chargeValue),
         }),
       });
       const d = await res.json();
       if (!res.ok) throw new Error(d.error?.formErrors?.[0] || d.error || "Failed to record distribution");
-      setFundSourceId(""); setBranchId(""); setDistAmount(""); setDistNote(""); setChargeType("NONE"); setChargeValue("");
+      setFundSourceId(""); setBranchId(""); setDistAmount(""); setDistNote("");
+      setChargeType("NONE"); setChargeValue(""); setDistDate(todayLocal());
       setShowDistForm(false);
       await load();
     } catch (err) {
@@ -209,17 +270,16 @@ export default function PartnerDetailPage() {
   }
 
   function chargeFor(amount: number) {
-  const v = Number(chargeValue);
-  if (chargeType === "NONE" || !v || v < 0) return 0;
-  if (chargeType === "PERCENTAGE") return Math.round(amount * (Math.min(v, 100) / 100) * 100) / 100;
-  return Math.round(v * 100) / 100;
-}
+    const v = Number(chargeValue);
+    if (chargeType === "NONE" || !v || v < 0) return 0;
+    if (chargeType === "PERCENTAGE") return Math.round(amount * (Math.min(v, 100) / 100) * 100) / 100;
+    return Math.round(v * 100) / 100;
+  }
 
   function fmtDate(d: string) {
     return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
 
-  // NEW helpers
   const isFund = (r: LedgerEntry) => r.type === "CASH_IN";
   const toDateInput = (d: string) => new Date(d).toISOString().slice(0, 10);
   const isEditable = (r: LedgerEntry) => r.source !== "CAPITAL_RETURN";
@@ -258,9 +318,9 @@ export default function PartnerDetailPage() {
     [filteredCashOut]
   );
   const filteredCharges = useMemo(
-  () => filteredCashOut.reduce((sum, e) => sum + (e.charge || 0), 0),
-  [filteredCashOut]
-);
+    () => filteredCashOut.reduce((sum, e) => sum + (e.charge || 0), 0),
+    [filteredCashOut]
+  );
 
   function exportExcel() {
     if (!data) return;
@@ -356,36 +416,35 @@ export default function PartnerDetailPage() {
   if (error) return <p className="text-sm text-red-600">{error}</p>;
   if (!data) return null;
 
-  const selected = data.ledger.find((e) => e.id === selectedId && e.type === "CASH_IN");
   const selectedSource = data.availableSources.find((s) => s.id === fundSourceId);
 
-  // NEW: modal field configs (defined here because they depend on loaded data)
+  // modal field configs (depend on loaded data)
   const partnerCashIns = data.ledger.filter((e) => e.type === "CASH_IN" && isEditable(e));
 
-  const fundFields: FieldConfig[] = [
-    { key: "commodityName", label: "Commodity", type: "text" },
-    { key: "cashValue", label: "Cash value", type: "number" },
-    { key: "recordedAt", label: "Date", type: "date" },
-  ];
+const fundFields: FieldConfig[] = [
+  { key: "commodityName", label: "Commodity", type: "text", full: true },
+  { key: "cashValue", label: "Cash value", type: "number", prefix: "$" },
+  { key: "entryDate", label: "Date", type: "date" },
+];
 
-  const distFields: FieldConfig[] = [
-    { key: "amount", label: "Amount", type: "number" },
-    { key: "branchId", label: "Branch", type: "select",
-      options: branches.map((b) => ({ value: b.id, label: b.name })) },
-    { key: "fundSourceId", label: "Cash-in source", type: "select",
-      options: partnerCashIns.map((f) => ({ value: f.id, label: f.code ?? f.id })) },
-    { key: "notes", label: "Notes", type: "text" },
-    { key: "recordedAt", label: "Date", type: "date" },
-    { key: "chargeType", label: "Charge type", type: "select",
-  options: [
-    { value: "NONE", label: "No charge" },
-    { value: "PERCENTAGE", label: "Percentage" },
-    { value: "FLAT", label: "Flat amount" },
-  ] },
-{ key: "chargeValue", label: "Charge value", type: "number" },
-  ];
+const distFields: FieldConfig[] = [
+  { key: "amount", label: "Amount", type: "number", prefix: "$" },
+  { key: "entryDate", label: "Date", type: "date" },
+  { key: "branchId", label: "Branch", type: "select",
+    options: branches.map((b) => ({ value: b.id, label: b.name })) },
+  { key: "fundSourceId", label: "Cash-in source", type: "select",
+    options: partnerCashIns.map((f) => ({ value: f.id, label: f.code ?? f.id })) },
+  { key: "chargeType", label: "Charge type", type: "select",
+    options: [
+      { value: "NONE", label: "No charge" },
+      { value: "PERCENTAGE", label: "Percentage" },
+      { value: "FLAT", label: "Flat amount" },
+    ] },
+  { key: "chargeValue", label: "Charge value", type: "number",
+    showIf: (f) => !!f.chargeType && f.chargeType !== "NONE" },
+  { key: "notes", label: "Notes", type: "text", full: true },
+];
 
-  // NEW: reusable actions cell
   const renderActions = (row: LedgerEntry) => {
     if (!isEditable(row)) return null;
     return (
@@ -402,9 +461,12 @@ export default function PartnerDetailPage() {
     );
   };
 
+  const exportBtnCls =
+    "flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-600 rounded-lg px-3 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors";
+
   return (
     <div>
-      {/* Header */}
+      {/* Breadcrumb + header */}
       <div className="flex items-center gap-2 text-xs text-slate-400 mb-2">
         <a href="/admin/partners" className="hover:underline">{t("partners")}</a>
         <i className="fa-solid fa-chevron-right text-[10px]" />
@@ -417,200 +479,89 @@ export default function PartnerDetailPage() {
           <p className="text-sm text-slate-500 dark:text-slate-400">{data.partner.email}</p>
         </div>
         <div className="flex gap-2">
-          <button onClick={() => { setShowFundForm(!showFundForm); setShowDistForm(false); }} className="flex items-center gap-2 bg-green-600 text-white text-sm font-medium rounded-xl px-4 py-2.5 hover:opacity-90 transition-opacity">
+          <button
+            onClick={() => { setShowFundForm(true); setShowDistForm(false); }}
+            className="flex items-center gap-2 bg-green-600 text-white text-sm font-medium rounded-xl px-4 py-2.5 hover:opacity-90 transition-opacity"
+          >
             <i className="fa-solid fa-arrow-down text-xs" />
             {t("cashIn")}
           </button>
-          <button onClick={() => { setShowDistForm(!showDistForm); setShowFundForm(false); }} className="flex items-center gap-2 bg-rose-600 text-white text-sm font-medium rounded-xl px-4 py-2.5 hover:opacity-90 transition-opacity">
+          <button
+            onClick={() => { setShowDistForm(true); setShowFundForm(false); }}
+            className="flex items-center gap-2 bg-rose-600 text-white text-sm font-medium rounded-xl px-4 py-2.5 hover:opacity-90 transition-opacity"
+          >
             <i className="fa-solid fa-arrow-up text-xs" />
             {t("cashOut")}
           </button>
         </div>
       </div>
 
-      {/* Balance cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-        <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-5 text-white shadow-lg">
+      {/* Summary strip */}
+      <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr_1fr] rounded-2xl overflow-hidden shadow-sm bg-white dark:bg-slate-800 mb-8">
+        <div className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-6">
           <p className="text-xs text-white/70 uppercase tracking-wide mb-2">{t("currentBalance")}</p>
-          <p className="text-2xl font-bold">{fmt(data.balance)}</p>
-          {!!data.totalCharges && (
-          <p className="text-xs text-slate-400 mt-1">+ {fmt(data.totalCharges)} charges</p>
-        )}
+          <p className="text-3xl font-bold tabular-nums">{fmt(data.balance)}</p>
         </div>
-        <div className="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm card-hover">
+        <div className="p-6 border-t md:border-t-0 md:border-l border-slate-100 dark:border-slate-700">
           <p className="text-xs text-slate-400 uppercase tracking-wide mb-2">{t("totalCashIn")}</p>
-          <p className="text-xl font-bold text-green-600 dark:text-green-400">{fmt(data.totalCashIn)}</p>
+          <p className="text-xl font-bold text-green-600 dark:text-green-400 tabular-nums">{fmt(data.totalCashIn)}</p>
         </div>
-        <div className="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm card-hover">
+        <div className="p-6 border-t md:border-t-0 md:border-l border-slate-100 dark:border-slate-700">
           <p className="text-xs text-slate-400 uppercase tracking-wide mb-2">{t("totalDistributed")}</p>
-          <p className="text-xl font-bold text-rose-600 dark:text-rose-400">{fmt(data.totalCashOut)}</p>
+          <p className="text-xl font-bold text-rose-600 dark:text-rose-400 tabular-nums">{fmt(data.totalCashOut)}</p>
+        </div>
+        <div className="p-6 border-t md:border-t-0 md:border-l border-slate-100 dark:border-slate-700">
+          <p className="text-xs text-slate-400 uppercase tracking-wide mb-2">{tr("totalCharges", "Total charges")}</p>
+          <p className="text-xl font-bold text-slate-900 dark:text-white tabular-nums">{fmt(data.totalCharges ?? 0)}</p>
         </div>
       </div>
 
-      {/* Cash In form */}
-      {showFundForm && (
-        <form onSubmit={handleFundSource} className="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm mb-6 space-y-4 card-hover">
-          <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">{t("recordCashInTitle")}</h3>
-          {fundError && <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{fundError}</div>}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{t("commodity")}</label>
-              <input type="text" required value={commodityName} onChange={(e) => setCommodityName(e.target.value)} placeholder="e.g. Gold, Oil, USD" className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{t("cashValue")}</label>
-              <input type="number" required min="0.01" step="0.01" value={cashValue} onChange={(e) => setCashValue(e.target.value)} placeholder="e.g. 20000" className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{t("descriptionOptional")}</label>
-              <input type="text" value={fundDescription} onChange={(e) => setFundDescription(e.target.value)} placeholder="e.g. 10kg gold at $2000/kg" className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-          </div>
-          <div className="flex gap-3">
-            <button type="submit" disabled={fundSubmitting} className="bg-green-600 text-white text-sm font-medium rounded-xl px-5 py-2.5 hover:opacity-90 transition-opacity disabled:opacity-50">{fundSubmitting ? t("saving") : t("recordCashIn")}</button>
-            <button type="button" onClick={() => setShowFundForm(false)} className="text-sm font-medium text-slate-500 dark:text-slate-400 px-5 py-2.5 hover:text-slate-700 dark:hover:text-slate-200">{t("cancel")}</button>
-          </div>
-        </form>
-      )}
-
-      {/* Cash Out / Distribution form */}
-      {showDistForm && (
-        <form onSubmit={handleDistribution} className="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm mb-6 space-y-4 card-hover">
-          <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">{t("recordCashOutTitle")}</h3>
-          {distError && <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{distError}</div>}
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{t("cashInSource")}</label>
-              <select required value={fundSourceId} onChange={(e) => setFundSourceId(e.target.value)} className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">{t("selectCashIn")}</option>
-                {data.availableSources.map((s) => (
-                  <option key={s.id} value={s.id}>{s.code} · {s.commodityName} · {fmt(s.remaining)} left</option>
-                ))}
-              </select>
-              {selectedSource && (
-                <p className="text-xs text-slate-400 mt-1">{t("remainingLabel")}: {fmt(selectedSource.remaining)}</p>
-              )}
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{t("branch")}</label>
-              <select required value={branchId} onChange={(e) => setBranchId(e.target.value)} className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">{t("selectBranch")}</option>
-                {branches.map((b) => (<option key={b.id} value={b.id}>{b.name}</option>))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{t("amountDollar")} </label>
-              <input type="number" required min="0.01" step="0.01" max={selectedSource?.remaining} value={distAmount} onChange={(e) => setDistAmount(e.target.value)} placeholder="e.g. 5000" className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{t("noteOptionalShort")}</label>
-              <input type="text" value={distNote} onChange={(e) => setDistNote(e.target.value)} placeholder="e.g. Weekly operating cash" className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-  <div>
-    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Charge</label>
-    <select
-      value={chargeType}
-      onChange={(e) => setChargeType(e.target.value as "NONE" | "PERCENTAGE" | "FLAT")}
-      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-    >
-      <option value="NONE">No charge</option>
-      <option value="PERCENTAGE">Percentage of amount</option>
-      <option value="FLAT">Flat amount</option>
-    </select>
-  </div>
-  {chargeType !== "NONE" && (
-    <div>
-      <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-        {chargeType === "PERCENTAGE" ? "Charge (%)" : "Charge ($)"}
-      </label>
-      <input
-        type="number"
-        required
-        min="0"
-        max={chargeType === "PERCENTAGE" ? 100 : undefined}
-        step="0.01"
-        value={chargeValue}
-        onChange={(e) => setChargeValue(e.target.value)}
-        placeholder={chargeType === "PERCENTAGE" ? "e.g. 2.5" : "e.g. 10"}
-        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-    </div>
-  )}
-  {chargeType !== "NONE" && Number(distAmount) > 0 && (
-    <div className="sm:col-span-2 grid grid-cols-3 gap-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 p-3">
-      <div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">Charge</p>
-        <p className="text-sm font-semibold text-slate-900 dark:text-white">{fmt(chargeFor(Number(distAmount)))}</p>
-      </div>
-      <div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">Branch receives</p>
-        <p className="text-sm font-semibold text-green-600 dark:text-green-400">{fmt(Number(distAmount))}</p>
-      </div>
-      <div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">Taken from partner</p>
-        <p className="text-sm font-semibold text-slate-900 dark:text-white">
-          {fmt(Number(distAmount) + chargeFor(Number(distAmount)))}
-        </p>
-      </div>
-    </div>
-  )}
-</div>
-          <div className="flex gap-3">
-            <button type="submit" disabled={distSubmitting} className="bg-rose-600 text-white text-sm font-medium rounded-xl px-5 py-2.5 hover:opacity-90 transition-opacity disabled:opacity-50">{distSubmitting ? t("saving") : t("distributeCash")}</button>
-            <button type="button" onClick={() => setShowDistForm(false)} className="text-sm font-medium text-slate-500 dark:text-slate-400 px-5 py-2.5 hover:text-slate-700 dark:hover:text-slate-200">{t("cancel")}</button>
-          </div>
-        </form>
-      )}
-
-      {/* Export + All Branch Transactions buttons */}
-      <div className="flex justify-end gap-2 mb-4">
-        <button onClick={() => setShowAllTx(!showAllTx)} className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
-          <i className="fa-solid fa-table-list text-blue-600" />
-          {showAllTx ? t("hide") : t("view")} {t("allBranchTransactions")}
-        </button>
-        <button onClick={exportExcel} className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
-          <i className="fa-solid fa-file-excel text-green-600" />
-          {t("exportExcel")}
-        </button>
-        <button onClick={exportPdf} className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
-          <i className="fa-solid fa-file-pdf text-red-600" />
-          {t("exportPdf")}
-        </button>
+      {/* Tabs + exports for the open tab */}
+      <div className="flex items-end justify-between border-b border-slate-200 dark:border-slate-700 mb-4">
+        <div className="flex gap-6">
+          {[
+            { value: false, label: t("cashInHistory") },
+            { value: true, label: t("allBranchTransactions") },
+          ].map((tab) => (
+            <button
+              key={String(tab.value)}
+              onClick={() => setShowAllTx(tab.value)}
+              className={`pb-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
+                showAllTx === tab.value
+                  ? "border-blue-600 text-slate-900 dark:text-white"
+                  : "border-transparent text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-2 pb-2">
+          <button onClick={showAllTx ? exportAllTxExcel : exportExcel} className={exportBtnCls}>
+            <i className="fa-solid fa-file-excel text-green-600" /> Excel
+          </button>
+          <button onClick={showAllTx ? exportAllTxPdf : exportPdf} className={exportBtnCls}>
+            <i className="fa-solid fa-file-pdf text-red-600" /> PDF
+          </button>
+        </div>
       </div>
 
-      {/* All Branch Transactions panel */}
-      {showAllTx && (
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm overflow-hidden card-hover mb-6">
-          <div className="p-4 border-b border-slate-100 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">{t("allBranchTransactions")}</h3>
-              <p className="text-xs text-slate-400 mt-0.5">{t("everyDistributionMade")}</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <select value={txBranchFilter} onChange={(e) => setTxBranchFilter(e.target.value)} className="text-sm rounded-lg border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-slate-700 dark:text-white px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">{t("allBranchesLower")}</option>
-                {branches.map((b) => (<option key={b.id} value={b.name}>{b.name}</option>))}
-              </select>
-              <input type="date" value={txFrom} onChange={(e) => setTxFrom(e.target.value)} className="text-sm rounded-lg border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-slate-700 dark:text-white px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              <span className="text-xs text-slate-400">to</span>
-              <input type="date" value={txTo} onChange={(e) => setTxTo(e.target.value)} className="text-sm rounded-lg border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-slate-700 dark:text-white px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              {(txBranchFilter || txFrom || txTo) && (
-                <button onClick={() => { setTxBranchFilter(""); setTxFrom(""); setTxTo(""); }} className="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-2">
-                  {t("clear")}
-                </button>
-              )}
-              <button onClick={exportAllTxExcel} className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-lg px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
-                <i className="fa-solid fa-file-excel text-green-600" />
-                {/* Excel */}
+      {showAllTx ? (
+        /* ---- Branch transactions tab ---- */
+        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm overflow-hidden">
+          <div className="p-4 border-b border-slate-100 dark:border-slate-700 flex flex-wrap items-center gap-2">
+            <select value={txBranchFilter} onChange={(e) => setTxBranchFilter(e.target.value)} className="text-sm rounded-lg border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-slate-700 dark:text-white px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="">{t("allBranchesLower")}</option>
+              {branches.map((b) => (<option key={b.id} value={b.name}>{b.name}</option>))}
+            </select>
+            <input type="date" value={txFrom} onChange={(e) => setTxFrom(e.target.value)} className="text-sm rounded-lg border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-slate-700 dark:text-white px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <span className="text-xs text-slate-400">to</span>
+            <input type="date" value={txTo} onChange={(e) => setTxTo(e.target.value)} className="text-sm rounded-lg border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-slate-700 dark:text-white px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            {(txBranchFilter || txFrom || txTo) && (
+              <button onClick={() => { setTxBranchFilter(""); setTxFrom(""); setTxTo(""); }} className="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-2">
+                {t("clear")}
               </button>
-              <button onClick={exportAllTxPdf} className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-lg px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
-                <i className="fa-solid fa-file-pdf text-red-600" />
-                {/* PDF */}
-              </button>
-            </div>
+            )}
           </div>
 
           {filteredCashOut.length === 0 ? (
@@ -623,9 +574,8 @@ export default function PartnerDetailPage() {
                     <th className="px-4 py-2.5 font-medium">{t("date")}</th>
                     <th className="px-4 py-2.5 font-medium">{t("branch")}</th>
                     <th className="px-4 py-2.5 font-medium">{t("issuedBy")}</th>
-                    <th className="px-4 py-2.5 font-medium">{t("amount")}</th>
-                    <th className="px-4 py-2.5 font-medium">Charge</th>
-                    {/* NEW */}
+                    <th className="px-4 py-2.5 font-medium text-right">{t("amount")}</th>
+                    <th className="px-4 py-2.5 font-medium text-right">{tr("charge", "Charge")}</th>
                     <th className="px-4 py-2.5 font-medium text-center">{t("actions")}</th>
                   </tr>
                 </thead>
@@ -635,9 +585,8 @@ export default function PartnerDetailPage() {
                       <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{fmtDate(e.date)}</td>
                       <td className="px-4 py-3 font-medium text-slate-700 dark:text-slate-200">{e.branchName ?? "—"}</td>
                       <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{e.recordedByName ?? "—"}</td>
-                      <td className="px-4 py-3 font-semibold text-rose-600 dark:text-rose-400">{fmt(e.cashOut)}</td>
-                      <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{e.charge ? fmt(e.charge) : "—"}</td>
-                      {/* NEW */}
+                      <td className="px-4 py-3 text-right font-semibold text-rose-600 dark:text-rose-400 tabular-nums">{fmt(e.cashOut)}</td>
+                      <td className="px-4 py-3 text-right text-slate-500 dark:text-slate-400 tabular-nums">{e.charge ? fmt(e.charge) : "—"}</td>
                       <td className="px-4 py-3">{renderActions(e)}</td>
                     </tr>
                   ))}
@@ -645,8 +594,8 @@ export default function PartnerDetailPage() {
                 <tfoot>
                   <tr className="bg-slate-50 dark:bg-slate-900/30">
                     <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200" colSpan={3}>{t("total")}</td>
-                    <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{fmt(filteredTotal)}</td>
-                    <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{fmt(filteredCharges)}</td>
+                    <td className="px-4 py-3 text-right font-bold text-slate-900 dark:text-white tabular-nums">{fmt(filteredTotal)}</td>
+                    <td className="px-4 py-3 text-right font-bold text-slate-900 dark:text-white tabular-nums">{fmt(filteredCharges)}</td>
                     <td />
                   </tr>
                 </tfoot>
@@ -654,16 +603,9 @@ export default function PartnerDetailPage() {
             </div>
           )}
         </div>
-      )}
-
-      {/* Ledger + Distribution drill-down */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Cycle-based Cash In History table */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm overflow-hidden card-hover">
-          <div className="p-4 border-b border-slate-100 dark:border-slate-700">
-            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">{t("cashInHistory")}</h3>
-            <p className="text-xs text-slate-400 mt-0.5">{t("clickRowToSeeDistribution")}</p>
-          </div>
+      ) : (
+        /* ---- Cash-in history tab: full width, selected row opens its cash-outs inline ---- */
+        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm overflow-hidden">
           {cycles.length === 0 ? (
             <p className="text-sm text-slate-400 p-4">{t("noActivityRecorded")}</p>
           ) : (
@@ -673,11 +615,10 @@ export default function PartnerDetailPage() {
                   <tr className="border-b border-slate-100 dark:border-slate-700 text-left text-xs text-slate-400 uppercase tracking-wide">
                     <th className="px-4 py-2.5 font-medium">{t("code")}</th>
                     <th className="px-4 py-2.5 font-medium">{t("date")}</th>
-                    <th className="px-4 py-2.5 font-medium">{t("cashInCol")}</th>
-                    <th className="px-4 py-2.5 font-medium">{t("cashOutCol")}</th>
-                    <th className="px-4 py-2.5 font-medium">{t("balance")}</th>
+                    <th className="px-4 py-2.5 font-medium text-right">{t("cashInCol")}</th>
+                    <th className="px-4 py-2.5 font-medium text-right">{t("cashOutCol")}</th>
+                    <th className="px-4 py-2.5 font-medium text-right">{t("balance")}</th>
                     <th className="px-4 py-2.5 font-medium text-center">{t("cycle")}</th>
-                    {/* NEW */}
                     <th className="px-4 py-2.5 font-medium text-center">{t("actions")}</th>
                   </tr>
                 </thead>
@@ -685,30 +626,60 @@ export default function PartnerDetailPage() {
                   {cycles.map((e) => {
                     const isSelected = e.id === selectedId;
                     return (
-                      <tr
-                        key={e.id}
-                        onClick={() => setSelectedId(e.id)}
-                        className={`border-b border-slate-50 dark:border-slate-700/50 last:border-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/40 ${isSelected ? "bg-blue-50 dark:bg-blue-900/20" : ""}`}
-                      >
-                        <td className="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">{e.code}</td>
-                        <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{fmtDate(e.date)}</td>
-                        <td className="px-4 py-3 font-medium text-green-600 dark:text-green-400">
-                          {e.cashIn ? `+${fmt(e.cashIn)}` : "—"}
-                        </td>
-                        <td className="px-4 py-3 font-medium text-rose-600 dark:text-rose-400">
-                          {e.distributed ? `-${fmt(e.distributed)}` : "—"}
-                        </td>
-                        <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">{fmt(e.remaining)}</td>
-                        <td className="px-4 py-3 text-center">
-                          {e.complete ? (
-                            <i className="fa-solid fa-circle-check text-green-500" title={t("cycleComplete")} />
-                          ) : (
-                            <i className="fa-regular fa-clock text-slate-300 dark:text-slate-500" title={t("cycleInProgress")} />
-                          )}
-                        </td>
-                        {/* NEW */}
-                        <td className="px-4 py-3">{renderActions(e)}</td>
-                      </tr>
+                      <Fragment key={e.id}>
+                        <tr
+                          onClick={() => setSelectedId(isSelected ? null : e.id)}
+                          className={`border-b border-slate-50 dark:border-slate-700/50 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/40 ${isSelected ? "bg-blue-50 dark:bg-blue-900/20" : ""}`}
+                        >
+                          <td className="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">{e.code}</td>
+                          <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{fmtDate(e.date)}</td>
+                          <td className="px-4 py-3 text-right font-medium text-green-600 dark:text-green-400 tabular-nums">
+                            {e.cashIn ? `+${fmt(e.cashIn)}` : "—"}
+                          </td>
+                          <td className="px-4 py-3 text-right font-medium text-rose-600 dark:text-rose-400 tabular-nums">
+                            {e.distributed ? `-${fmt(e.distributed)}` : "—"}
+                          </td>
+                          <td className="px-4 py-3 text-right font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                            {fmt(e.remaining)}
+                          </td>
+                          <td className="px-4 py-3 text-center">
+                            {e.complete ? (
+                              <i className="fa-solid fa-circle-check text-green-500" title={t("cycleComplete")} />
+                            ) : (
+                              <i className="fa-regular fa-clock text-slate-300 dark:text-slate-500" title={t("cycleInProgress")} />
+                            )}
+                          </td>
+                          <td className="px-4 py-3">{renderActions(e)}</td>
+                        </tr>
+
+                        {isSelected && (
+                          <tr className="bg-slate-50 dark:bg-slate-900/30 border-b border-slate-50 dark:border-slate-700/50">
+                            <td colSpan={7} className="px-4 py-3">
+                              {e.allocations && e.allocations.length > 0 ? (
+                                <div className="max-w-xl divide-y divide-slate-100 dark:divide-slate-700/50">
+                                  {e.allocations.map((a, i) => (
+                                    <div key={i} className="flex items-center justify-between py-2">
+                                      <div>
+                                        <p className="text-sm font-medium text-slate-900 dark:text-white">{a.branchName}</p>
+                                        <p className="text-xs text-slate-400">{a.note || fmtDate(a.distributedAt)}</p>
+                                      </div>
+                                      <p className="text-sm font-semibold text-rose-600 dark:text-rose-400 tabular-nums">-{fmt(a.amount)}</p>
+                                    </div>
+                                  ))}
+                                  {e.remaining > 0 && (
+                                    <div className="flex items-center justify-between py-2">
+                                      <p className="text-sm text-slate-500 dark:text-slate-400">{t("undistributed")}</p>
+                                      <p className="text-sm font-semibold text-slate-500 dark:text-slate-400 tabular-nums">{fmt(e.remaining)}</p>
+                                    </div>
+                                  )}
+                                </div>
+                              ) : (
+                                <p className="text-sm text-slate-400">{t("noneDistributedYet")} {fmt(e.remaining)}</p>
+                              )}
+                            </td>
+                          </tr>
+                        )}
+                      </Fragment>
                     );
                   })}
                 </tbody>
@@ -716,50 +687,136 @@ export default function PartnerDetailPage() {
             </div>
           )}
         </div>
+      )}
 
-        {/* Distribution History — drill-down for the selected cycle */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm overflow-hidden card-hover">
-          <div className="p-4 border-b border-slate-100 dark:border-slate-700">
-            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">{t("distributionHistory")}</h3>
-            {selected && (
-              <p className="text-xs text-slate-400 mt-0.5">
-                {selected.code} · {selected.commodityName} · {new Date(selected.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
-              </p>
+      {/* Cash In drawer */}
+      <Drawer open={showFundForm} title={t("recordCashInTitle")} onClose={() => setShowFundForm(false)}>
+        <form onSubmit={handleFundSource} className="space-y-4">
+          {fundError && <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{fundError}</div>}
+          <div>
+            <label className={labelCls}>{t("date")}</label>
+            <input type="date" required value={fundDate} max={todayLocal()} onChange={(e) => setFundDate(e.target.value || todayLocal())} className={inputCls} />
+          </div>
+          <div>
+            <label className={labelCls}>{t("commodity")}</label>
+            <input type="text" required value={commodityName} onChange={(e) => setCommodityName(e.target.value)} className={inputCls} />
+          </div>
+          <div>
+            <label className={labelCls}>{t("cashValue")}</label>
+            <input type="number" required min="0.01" step="0.01" value={cashValue} onChange={(e) => setCashValue(e.target.value)} placeholder="0.00" className={inputCls} />
+          </div>
+          <div>
+            <label className={labelCls}>{t("descriptionOptional")}</label>
+            <input type="text" value={fundDescription} onChange={(e) => setFundDescription(e.target.value)} className={inputCls} />
+          </div>
+          <div className="flex items-center gap-3 pt-2">
+            <button type="submit" disabled={fundSubmitting} className="flex-1 bg-green-600 text-white text-sm font-medium rounded-xl py-2.5 hover:opacity-90 transition-opacity disabled:opacity-50">
+              {fundSubmitting ? t("saving") : t("recordCashIn")}
+            </button>
+            <button type="button" onClick={() => setShowFundForm(false)} className="text-sm font-medium text-slate-500 dark:text-slate-400 px-3 hover:text-slate-700 dark:hover:text-slate-200">
+              {t("cancel")}
+            </button>
+          </div>
+        </form>
+      </Drawer>
+
+      {/* Cash Out drawer */}
+      <Drawer open={showDistForm} title={t("recordCashOutTitle")} onClose={() => setShowDistForm(false)}>
+        <form onSubmit={handleDistribution} className="space-y-4">
+          {distError && <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{distError}</div>}
+          <div>
+            <label className={labelCls}>{t("cashInSource")}</label>
+            <select required value={fundSourceId} onChange={(e) => setFundSourceId(e.target.value)} className={inputCls}>
+              <option value="">{t("selectCashIn")}</option>
+              {data.availableSources.map((s) => (
+                <option key={s.id} value={s.id}>{s.code} · {s.commodityName} · {fmt(s.remaining)}</option>
+              ))}
+            </select>
+            {selectedSource && (
+              <p className="text-xs text-slate-400 mt-1">{t("remainingLabel")} {fmt(selectedSource.remaining)}</p>
             )}
           </div>
-
-          {!selected ? (
-            <p className="text-sm text-slate-400 p-4">{t("selectCashInRow")}</p>
-          ) : !selected.allocations || selected.allocations.length === 0 ? (
-            <p className="text-sm text-slate-400 p-4">{t("noneDistributedYet")}: {fmt(selected.remainingBalance ?? 0)}</p>
-          ) : (
-            <div className="divide-y divide-slate-50 dark:divide-slate-700/50">
-              {selected.allocations.map((a, i) => (
-                <div key={i} className="flex items-center justify-between px-4 py-3">
-                  <div>
-                    <p className="text-sm font-medium text-slate-900 dark:text-white">{a.branchName}</p>
-                    <p className="text-xs text-slate-400">
-                      {a.note || new Date(a.distributedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
-                    </p>
-                  </div>
-                  <p className="text-sm font-semibold text-rose-600 dark:text-rose-400">-{fmt(a.amount)}</p>
-                </div>
-              ))}
-              {(selected.remainingBalance ?? 0) > 0 && (
-                <div className="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-900/30">
-                  <p className="text-sm text-slate-500 dark:text-slate-400">{t("undistributed")}</p>
-                  <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">{fmt(selected.remainingBalance ?? 0)}</p>
-                </div>
-              )}
+          <div>
+            <label className={labelCls}>{t("branch")}</label>
+            <select required value={branchId} onChange={(e) => setBranchId(e.target.value)} className={inputCls}>
+              <option value="">{t("selectBranch")}</option>
+              {branches.map((b) => (<option key={b.id} value={b.id}>{b.name}</option>))}
+            </select>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className={labelCls}>{t("amountDollar")}</label>
+              <input type="number" required min="0.01" step="0.01" max={selectedSource?.remaining} value={distAmount} onChange={(e) => setDistAmount(e.target.value)} placeholder="0.00" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>{t("date")}</label>
+              <input type="date" required value={distDate} max={todayLocal()} onChange={(e) => setDistDate(e.target.value || todayLocal())} className={inputCls} />
+            </div>
+          </div>
+          <div>
+            <label className={labelCls}>{t("noteOptionalShort")}</label>
+            <input type="text" value={distNote} onChange={(e) => setDistNote(e.target.value)} className={inputCls} />
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className={labelCls}>{tr("charge", "Charge")}</label>
+              <select value={chargeType} onChange={(e) => setChargeType(e.target.value as "NONE" | "PERCENTAGE" | "FLAT")} className={inputCls}>
+                <option value="NONE">{tr("noCharge", "No charge")}</option>
+                <option value="PERCENTAGE">{tr("chargePercentOfAmount", "Percentage of amount")}</option>
+                <option value="FLAT">{tr("chargeFlat", "Flat amount")}</option>
+              </select>
+            </div>
+            {chargeType !== "NONE" && (
+              <div>
+                <label className={labelCls}>
+                  {chargeType === "PERCENTAGE" ? tr("chargePercentLabel", "Charge (%)") : tr("chargeDollarLabel", "Charge ($)")}
+                </label>
+                <input
+                  type="number"
+                  required
+                  min="0"
+                  max={chargeType === "PERCENTAGE" ? 100 : undefined}
+                  step="0.01"
+                  value={chargeValue}
+                  onChange={(e) => setChargeValue(e.target.value)}
+                  placeholder="0.00"
+                  className={inputCls}
+                />
+              </div>
+            )}
+          </div>
+          {chargeType !== "NONE" && Number(distAmount) > 0 && (
+            <div className="grid grid-cols-3 gap-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 p-3">
+              <div>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{tr("charge", "Charge")}</p>
+                <p className="text-sm font-semibold text-slate-900 dark:text-white">{fmt(chargeFor(Number(distAmount)))}</p>
+              </div>
+              <div>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{tr("branchReceives", "Branch receives")}</p>
+                <p className="text-sm font-semibold text-green-600 dark:text-green-400">{fmt(Number(distAmount))}</p>
+              </div>
+              <div>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{tr("takenFromPartner", "Taken from partner")}</p>
+                <p className="text-sm font-semibold text-slate-900 dark:text-white">{fmt(Number(distAmount) + chargeFor(Number(distAmount)))}</p>
+              </div>
             </div>
           )}
-        </div>
-      </div>
+          <div className="flex items-center gap-3 pt-2">
+            <button type="submit" disabled={distSubmitting} className="flex-1 bg-rose-600 text-white text-sm font-medium rounded-xl py-2.5 hover:opacity-90 transition-opacity disabled:opacity-50">
+              {distSubmitting ? t("saving") : t("distributeCash")}
+            </button>
+            <button type="button" onClick={() => setShowDistForm(false)} className="text-sm font-medium text-slate-500 dark:text-slate-400 px-3 hover:text-slate-700 dark:hover:text-slate-200">
+              {t("cancel")}
+            </button>
+          </div>
+        </form>
+      </Drawer>
 
-      {/* NEW: Edit modal */}
+      {/* Edit modal */}
       {editRow && (
         <EditRecordModal
           title={isFund(editRow) ? "Edit Cash-In" : "Edit Cash-Out"}
+          subtitle={isFund(editRow) ? editRow.code : editRow.branchName}
           url={isFund(editRow)
             ? `/api/fund-sources/${editRow.id}`
             : `/api/partner-distributions/${editRow.id}`}
@@ -775,7 +832,7 @@ export default function PartnerDetailPage() {
                   chargeType: editRow.chargeType ?? "NONE",
                   chargeValue: editRow.chargeValue ?? undefined,
                 }),
-            recordedAt: toDateInput(editRow.date),
+            entryDate: toDateInput(editRow.date),
           }}
           onClose={() => setEditRow(null)}
           onSaved={async () => {
@@ -785,7 +842,7 @@ export default function PartnerDetailPage() {
         />
       )}
 
-      {/* NEW: History modal */}
+      {/* History modal */}
       {historyRow && (
         <HistoryModal
           title="Edit History"
@@ -795,7 +852,8 @@ export default function PartnerDetailPage() {
           labels={{
             commodityName: "Commodity", cashValue: "Cash value", amount: "Amount",
             branchId: "Branch", fundSourceId: "Cash-in source", partnerId: "Partner",
-            notes: "Notes", recordedAt: "Date",
+            notes: "Notes", note: "Notes", entryDate: "Date", recordedAt: "Date",
+            chargeType: "Charge type", chargeValue: "Charge value", chargeAmount: "Charge",
           }}
           onClose={() => setHistoryRow(null)}
         />

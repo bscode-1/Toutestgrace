@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { apiFetch, getUser } from "@/lib/client-auth";
 import { useLanguage } from "@/context/LanguageContext";
+import { buildTransferMessage } from "@/lib/whatsapp-message";
 
 type BranchOption = { id: string; name: string; location: string | null };
 
@@ -99,6 +100,18 @@ useEffect(() => {
   }, 350);
   return () => clearTimeout(timeout);
 }, [amountSent, commissionMode, receiverBranchId]);
+
+const whatsappLabels = {
+  receipt: t("moneyTransferReceipt"),
+  tagline: t("whatsappTagline"),
+  sender: t("senderLabel"),
+  receiver: t("receiverLabel"),
+  amountSent: t("amountSentLabel"),
+  receiverGets: t("receiverGetsAmount"),
+  totalCharged: t("collectedFromSender"),
+  pickupCode: t("pickupCodeLabel"),
+  thanks: t("whatsappThanks"),
+};
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -204,13 +217,15 @@ useEffect(() => {
 
             <a                          
               href={`https://wa.me/?text=${encodeURIComponent(
-  `${t("moneyTransferReceipt")}\n\n${t("senderLabel")}: ${result.senderName}\n${t("receiverLabel")}: ${result.receiverName}\n${t("amountSentLabel")}: $${Number(
-    result.amountSent
-  ).toLocaleString("en-US", { minimumFractionDigits: 2 })}\n${t("receiverGetsAmount")}: $${Number(
-    result.amountPayable
-  ).toLocaleString("en-US", { minimumFractionDigits: 2 })}\n${t("collectedFromSender")}: $${Number(
-    result.totalCharged
-  ).toLocaleString("en-US", { minimumFractionDigits: 2 })}\n${t("pickupCodeLabel")}: ${result.pickupCode}`
+  buildTransferMessage({
+    senderName: result.senderName,
+    receiverName: result.receiverName,
+    amountSent: result.amountSent,
+    amountPayable: result.amountPayable,
+    totalCharged: result.totalCharged,
+    pickupCode: result.pickupCode,
+    labels: whatsappLabels,
+  })
 )}`}
               target="_blank"
               rel="noopener noreferrer"

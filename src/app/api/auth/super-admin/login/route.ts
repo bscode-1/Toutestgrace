@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { verifyPassword, signToken } from "@/lib/auth";
+import { twoFactorGate } from "@/lib/two-factor";
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -30,11 +31,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
   }
 
+  // password is right: if two-step is on (or required for this role), send the code instead of a session
+  const gate = await twoFactorGate(
+    { type: "admin", id: superAdmin.id },
+    "SUPER_ADMIN",
+    superAdmin.twoFactorEnabled
+  );
+  if (gate) return NextResponse.json(gate.body, { status: gate.status });
+
   const token = signToken({ id: superAdmin.id, role: "SUPER_ADMIN" });
 
   return NextResponse.json({
     token,
-    user: { id: superAdmin.id, name: superAdmin.name, email: superAdmin.email },
+    user: { id: superAdmin.id, name: superAdmin.name, email: superAdmin.email, role: "SUPER_ADMIN" },
   });
-  
 }

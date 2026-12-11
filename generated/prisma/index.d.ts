@@ -49,6 +49,11 @@ export type AppUser = $Result.DefaultSelection<Prisma.$AppUserPayload>
  */
 export type Partner = $Result.DefaultSelection<Prisma.$PartnerPayload>
 /**
+ * Model EmailCode
+ * 
+ */
+export type EmailCode = $Result.DefaultSelection<Prisma.$EmailCodePayload>
+/**
  * Model CommissionTier
  * 
  */
@@ -365,6 +370,16 @@ export class PrismaClient<
     * ```
     */
   get partner(): Prisma.PartnerDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.emailCode`: Exposes CRUD operations for the **EmailCode** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EmailCodes
+    * const emailCodes = await prisma.emailCode.findMany()
+    * ```
+    */
+  get emailCode(): Prisma.EmailCodeDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.commissionTier`: Exposes CRUD operations for the **CommissionTier** model.
@@ -979,6 +994,7 @@ export namespace Prisma {
     Branch: 'Branch',
     AppUser: 'AppUser',
     Partner: 'Partner',
+    EmailCode: 'EmailCode',
     CommissionTier: 'CommissionTier',
     Transaction: 'Transaction',
     SubLedgerEntry: 'SubLedgerEntry',
@@ -1010,7 +1026,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "systemConfig" | "currency" | "exchangeRate" | "superAdmin" | "branch" | "appUser" | "partner" | "commissionTier" | "transaction" | "subLedgerEntry" | "generalLedgerEntry" | "topup" | "auditLog" | "rolePermission" | "role" | "pickupEvent" | "expense" | "salaryPayment" | "expenseCategory" | "fundSource" | "partnerDistribution" | "tellerLedgerEntry" | "branchCapitalReturn"
+      modelProps: "systemConfig" | "currency" | "exchangeRate" | "superAdmin" | "branch" | "appUser" | "partner" | "emailCode" | "commissionTier" | "transaction" | "subLedgerEntry" | "generalLedgerEntry" | "topup" | "auditLog" | "rolePermission" | "role" | "pickupEvent" | "expense" | "salaryPayment" | "expenseCategory" | "fundSource" | "partnerDistribution" | "tellerLedgerEntry" | "branchCapitalReturn"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1529,6 +1545,80 @@ export namespace Prisma {
           count: {
             args: Prisma.PartnerCountArgs<ExtArgs>
             result: $Utils.Optional<PartnerCountAggregateOutputType> | number
+          }
+        }
+      }
+      EmailCode: {
+        payload: Prisma.$EmailCodePayload<ExtArgs>
+        fields: Prisma.EmailCodeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EmailCodeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailCodePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EmailCodeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailCodePayload>
+          }
+          findFirst: {
+            args: Prisma.EmailCodeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailCodePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EmailCodeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailCodePayload>
+          }
+          findMany: {
+            args: Prisma.EmailCodeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailCodePayload>[]
+          }
+          create: {
+            args: Prisma.EmailCodeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailCodePayload>
+          }
+          createMany: {
+            args: Prisma.EmailCodeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EmailCodeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailCodePayload>[]
+          }
+          delete: {
+            args: Prisma.EmailCodeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailCodePayload>
+          }
+          update: {
+            args: Prisma.EmailCodeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailCodePayload>
+          }
+          deleteMany: {
+            args: Prisma.EmailCodeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EmailCodeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EmailCodeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailCodePayload>[]
+          }
+          upsert: {
+            args: Prisma.EmailCodeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmailCodePayload>
+          }
+          aggregate: {
+            args: Prisma.EmailCodeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEmailCode>
+          }
+          groupBy: {
+            args: Prisma.EmailCodeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EmailCodeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EmailCodeCountArgs<ExtArgs>
+            result: $Utils.Optional<EmailCodeCountAggregateOutputType> | number
           }
         }
       }
@@ -2846,6 +2936,7 @@ export namespace Prisma {
     branch?: BranchOmit
     appUser?: AppUserOmit
     partner?: PartnerOmit
+    emailCode?: EmailCodeOmit
     commissionTier?: CommissionTierOmit
     transaction?: TransactionOmit
     subLedgerEntry?: SubLedgerEntryOmit
@@ -3026,6 +3117,7 @@ export namespace Prisma {
     auditLogs: number
     expensesPaid: number
     salariesPaid: number
+    emailCodes: number
   }
 
   export type SuperAdminCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3037,6 +3129,7 @@ export namespace Prisma {
     auditLogs?: boolean | SuperAdminCountOutputTypeCountAuditLogsArgs
     expensesPaid?: boolean | SuperAdminCountOutputTypeCountExpensesPaidArgs
     salariesPaid?: boolean | SuperAdminCountOutputTypeCountSalariesPaidArgs
+    emailCodes?: boolean | SuperAdminCountOutputTypeCountEmailCodesArgs
   }
 
   // Custom InputTypes
@@ -3104,6 +3197,13 @@ export namespace Prisma {
    */
   export type SuperAdminCountOutputTypeCountSalariesPaidArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SalaryPaymentWhereInput
+  }
+
+  /**
+   * SuperAdminCountOutputType without action
+   */
+  export type SuperAdminCountOutputTypeCountEmailCodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmailCodeWhereInput
   }
 
 
@@ -3248,6 +3348,7 @@ export namespace Prisma {
     fundSourcesRecorded: number
     distributionsRecorded: number
     partnersCreated: number
+    emailCodes: number
   }
 
   export type AppUserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3266,6 +3367,7 @@ export namespace Prisma {
     fundSourcesRecorded?: boolean | AppUserCountOutputTypeCountFundSourcesRecordedArgs
     distributionsRecorded?: boolean | AppUserCountOutputTypeCountDistributionsRecordedArgs
     partnersCreated?: boolean | AppUserCountOutputTypeCountPartnersCreatedArgs
+    emailCodes?: boolean | AppUserCountOutputTypeCountEmailCodesArgs
   }
 
   // Custom InputTypes
@@ -3382,6 +3484,13 @@ export namespace Prisma {
    */
   export type AppUserCountOutputTypeCountPartnersCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PartnerWhereInput
+  }
+
+  /**
+   * AppUserCountOutputType without action
+   */
+  export type AppUserCountOutputTypeCountEmailCodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmailCodeWhereInput
   }
 
 
@@ -7047,6 +7156,7 @@ export namespace Prisma {
     preferredLanguage: string | null
     isActive: boolean | null
     createdAt: Date | null
+    twoFactorEnabled: boolean | null
   }
 
   export type SuperAdminMaxAggregateOutputType = {
@@ -7057,6 +7167,7 @@ export namespace Prisma {
     preferredLanguage: string | null
     isActive: boolean | null
     createdAt: Date | null
+    twoFactorEnabled: boolean | null
   }
 
   export type SuperAdminCountAggregateOutputType = {
@@ -7067,6 +7178,7 @@ export namespace Prisma {
     preferredLanguage: number
     isActive: number
     createdAt: number
+    twoFactorEnabled: number
     _all: number
   }
 
@@ -7079,6 +7191,7 @@ export namespace Prisma {
     preferredLanguage?: true
     isActive?: true
     createdAt?: true
+    twoFactorEnabled?: true
   }
 
   export type SuperAdminMaxAggregateInputType = {
@@ -7089,6 +7202,7 @@ export namespace Prisma {
     preferredLanguage?: true
     isActive?: true
     createdAt?: true
+    twoFactorEnabled?: true
   }
 
   export type SuperAdminCountAggregateInputType = {
@@ -7099,6 +7213,7 @@ export namespace Prisma {
     preferredLanguage?: true
     isActive?: true
     createdAt?: true
+    twoFactorEnabled?: true
     _all?: true
   }
 
@@ -7182,6 +7297,7 @@ export namespace Prisma {
     preferredLanguage: string
     isActive: boolean
     createdAt: Date
+    twoFactorEnabled: boolean
     _count: SuperAdminCountAggregateOutputType | null
     _min: SuperAdminMinAggregateOutputType | null
     _max: SuperAdminMaxAggregateOutputType | null
@@ -7209,6 +7325,7 @@ export namespace Prisma {
     preferredLanguage?: boolean
     isActive?: boolean
     createdAt?: boolean
+    twoFactorEnabled?: boolean
     partnersCreated?: boolean | SuperAdmin$partnersCreatedArgs<ExtArgs>
     fundSourcesRecorded?: boolean | SuperAdmin$fundSourcesRecordedArgs<ExtArgs>
     distributionsRecorded?: boolean | SuperAdmin$distributionsRecordedArgs<ExtArgs>
@@ -7217,6 +7334,7 @@ export namespace Prisma {
     auditLogs?: boolean | SuperAdmin$auditLogsArgs<ExtArgs>
     expensesPaid?: boolean | SuperAdmin$expensesPaidArgs<ExtArgs>
     salariesPaid?: boolean | SuperAdmin$salariesPaidArgs<ExtArgs>
+    emailCodes?: boolean | SuperAdmin$emailCodesArgs<ExtArgs>
     _count?: boolean | SuperAdminCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["superAdmin"]>
 
@@ -7228,6 +7346,7 @@ export namespace Prisma {
     preferredLanguage?: boolean
     isActive?: boolean
     createdAt?: boolean
+    twoFactorEnabled?: boolean
   }, ExtArgs["result"]["superAdmin"]>
 
   export type SuperAdminSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -7238,6 +7357,7 @@ export namespace Prisma {
     preferredLanguage?: boolean
     isActive?: boolean
     createdAt?: boolean
+    twoFactorEnabled?: boolean
   }, ExtArgs["result"]["superAdmin"]>
 
   export type SuperAdminSelectScalar = {
@@ -7248,9 +7368,10 @@ export namespace Prisma {
     preferredLanguage?: boolean
     isActive?: boolean
     createdAt?: boolean
+    twoFactorEnabled?: boolean
   }
 
-  export type SuperAdminOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "preferredLanguage" | "isActive" | "createdAt", ExtArgs["result"]["superAdmin"]>
+  export type SuperAdminOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "preferredLanguage" | "isActive" | "createdAt" | "twoFactorEnabled", ExtArgs["result"]["superAdmin"]>
   export type SuperAdminInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     partnersCreated?: boolean | SuperAdmin$partnersCreatedArgs<ExtArgs>
     fundSourcesRecorded?: boolean | SuperAdmin$fundSourcesRecordedArgs<ExtArgs>
@@ -7260,6 +7381,7 @@ export namespace Prisma {
     auditLogs?: boolean | SuperAdmin$auditLogsArgs<ExtArgs>
     expensesPaid?: boolean | SuperAdmin$expensesPaidArgs<ExtArgs>
     salariesPaid?: boolean | SuperAdmin$salariesPaidArgs<ExtArgs>
+    emailCodes?: boolean | SuperAdmin$emailCodesArgs<ExtArgs>
     _count?: boolean | SuperAdminCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SuperAdminIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -7276,6 +7398,7 @@ export namespace Prisma {
       auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
       expensesPaid: Prisma.$ExpensePayload<ExtArgs>[]
       salariesPaid: Prisma.$SalaryPaymentPayload<ExtArgs>[]
+      emailCodes: Prisma.$EmailCodePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7285,6 +7408,7 @@ export namespace Prisma {
       preferredLanguage: string
       isActive: boolean
       createdAt: Date
+      twoFactorEnabled: boolean
     }, ExtArgs["result"]["superAdmin"]>
     composites: {}
   }
@@ -7687,6 +7811,7 @@ export namespace Prisma {
     auditLogs<T extends SuperAdmin$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     expensesPaid<T extends SuperAdmin$expensesPaidArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$expensesPaidArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     salariesPaid<T extends SuperAdmin$salariesPaidArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$salariesPaidArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalaryPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    emailCodes<T extends SuperAdmin$emailCodesArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$emailCodesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7723,6 +7848,7 @@ export namespace Prisma {
     readonly preferredLanguage: FieldRef<"SuperAdmin", 'String'>
     readonly isActive: FieldRef<"SuperAdmin", 'Boolean'>
     readonly createdAt: FieldRef<"SuperAdmin", 'DateTime'>
+    readonly twoFactorEnabled: FieldRef<"SuperAdmin", 'Boolean'>
   }
     
 
@@ -8305,6 +8431,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SalaryPaymentScalarFieldEnum | SalaryPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * SuperAdmin.emailCodes
+   */
+  export type SuperAdmin$emailCodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeInclude<ExtArgs> | null
+    where?: EmailCodeWhereInput
+    orderBy?: EmailCodeOrderByWithRelationInput | EmailCodeOrderByWithRelationInput[]
+    cursor?: EmailCodeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EmailCodeScalarFieldEnum | EmailCodeScalarFieldEnum[]
   }
 
   /**
@@ -9938,6 +10088,7 @@ export namespace Prisma {
     isActive: boolean | null
     createdAt: Date | null
     mustChangePassword: boolean | null
+    twoFactorEnabled: boolean | null
   }
 
   export type AppUserMaxAggregateOutputType = {
@@ -9952,6 +10103,7 @@ export namespace Prisma {
     isActive: boolean | null
     createdAt: Date | null
     mustChangePassword: boolean | null
+    twoFactorEnabled: boolean | null
   }
 
   export type AppUserCountAggregateOutputType = {
@@ -9966,6 +10118,7 @@ export namespace Prisma {
     isActive: number
     createdAt: number
     mustChangePassword: number
+    twoFactorEnabled: number
     _all: number
   }
 
@@ -9982,6 +10135,7 @@ export namespace Prisma {
     isActive?: true
     createdAt?: true
     mustChangePassword?: true
+    twoFactorEnabled?: true
   }
 
   export type AppUserMaxAggregateInputType = {
@@ -9996,6 +10150,7 @@ export namespace Prisma {
     isActive?: true
     createdAt?: true
     mustChangePassword?: true
+    twoFactorEnabled?: true
   }
 
   export type AppUserCountAggregateInputType = {
@@ -10010,6 +10165,7 @@ export namespace Prisma {
     isActive?: true
     createdAt?: true
     mustChangePassword?: true
+    twoFactorEnabled?: true
     _all?: true
   }
 
@@ -10097,6 +10253,7 @@ export namespace Prisma {
     isActive: boolean
     createdAt: Date
     mustChangePassword: boolean
+    twoFactorEnabled: boolean
     _count: AppUserCountAggregateOutputType | null
     _min: AppUserMinAggregateOutputType | null
     _max: AppUserMaxAggregateOutputType | null
@@ -10128,6 +10285,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: boolean
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch?: boolean | BranchDefaultArgs<ExtArgs>
     managesBranch?: boolean | AppUser$managesBranchArgs<ExtArgs>
     createdTransactions?: boolean | AppUser$createdTransactionsArgs<ExtArgs>
@@ -10145,6 +10303,7 @@ export namespace Prisma {
     fundSourcesRecorded?: boolean | AppUser$fundSourcesRecordedArgs<ExtArgs>
     distributionsRecorded?: boolean | AppUser$distributionsRecordedArgs<ExtArgs>
     partnersCreated?: boolean | AppUser$partnersCreatedArgs<ExtArgs>
+    emailCodes?: boolean | AppUser$emailCodesArgs<ExtArgs>
     _count?: boolean | AppUserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["appUser"]>
 
@@ -10160,6 +10319,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: boolean
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch?: boolean | BranchDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["appUser"]>
 
@@ -10175,6 +10335,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: boolean
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch?: boolean | BranchDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["appUser"]>
 
@@ -10190,9 +10351,10 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: boolean
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
   }
 
-  export type AppUserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "phone" | "email" | "passwordHash" | "role" | "branchId" | "preferredLanguage" | "isActive" | "createdAt" | "mustChangePassword", ExtArgs["result"]["appUser"]>
+  export type AppUserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "phone" | "email" | "passwordHash" | "role" | "branchId" | "preferredLanguage" | "isActive" | "createdAt" | "mustChangePassword" | "twoFactorEnabled", ExtArgs["result"]["appUser"]>
   export type AppUserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     branch?: boolean | BranchDefaultArgs<ExtArgs>
     managesBranch?: boolean | AppUser$managesBranchArgs<ExtArgs>
@@ -10211,6 +10373,7 @@ export namespace Prisma {
     fundSourcesRecorded?: boolean | AppUser$fundSourcesRecordedArgs<ExtArgs>
     distributionsRecorded?: boolean | AppUser$distributionsRecordedArgs<ExtArgs>
     partnersCreated?: boolean | AppUser$partnersCreatedArgs<ExtArgs>
+    emailCodes?: boolean | AppUser$emailCodesArgs<ExtArgs>
     _count?: boolean | AppUserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AppUserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10240,6 +10403,7 @@ export namespace Prisma {
       fundSourcesRecorded: Prisma.$FundSourcePayload<ExtArgs>[]
       distributionsRecorded: Prisma.$PartnerDistributionPayload<ExtArgs>[]
       partnersCreated: Prisma.$PartnerPayload<ExtArgs>[]
+      emailCodes: Prisma.$EmailCodePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -10253,6 +10417,7 @@ export namespace Prisma {
       isActive: boolean
       createdAt: Date
       mustChangePassword: boolean
+      twoFactorEnabled: boolean
     }, ExtArgs["result"]["appUser"]>
     composites: {}
   }
@@ -10664,6 +10829,7 @@ export namespace Prisma {
     fundSourcesRecorded<T extends AppUser$fundSourcesRecordedArgs<ExtArgs> = {}>(args?: Subset<T, AppUser$fundSourcesRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FundSourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     distributionsRecorded<T extends AppUser$distributionsRecordedArgs<ExtArgs> = {}>(args?: Subset<T, AppUser$distributionsRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PartnerDistributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     partnersCreated<T extends AppUser$partnersCreatedArgs<ExtArgs> = {}>(args?: Subset<T, AppUser$partnersCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PartnerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    emailCodes<T extends AppUser$emailCodesArgs<ExtArgs> = {}>(args?: Subset<T, AppUser$emailCodesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10704,6 +10870,7 @@ export namespace Prisma {
     readonly isActive: FieldRef<"AppUser", 'Boolean'>
     readonly createdAt: FieldRef<"AppUser", 'DateTime'>
     readonly mustChangePassword: FieldRef<"AppUser", 'Boolean'>
+    readonly twoFactorEnabled: FieldRef<"AppUser", 'Boolean'>
   }
     
 
@@ -11481,6 +11648,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PartnerScalarFieldEnum | PartnerScalarFieldEnum[]
+  }
+
+  /**
+   * AppUser.emailCodes
+   */
+  export type AppUser$emailCodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeInclude<ExtArgs> | null
+    where?: EmailCodeWhereInput
+    orderBy?: EmailCodeOrderByWithRelationInput | EmailCodeOrderByWithRelationInput[]
+    cursor?: EmailCodeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EmailCodeScalarFieldEnum | EmailCodeScalarFieldEnum[]
   }
 
   /**
@@ -12720,6 +12911,1201 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: PartnerInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EmailCode
+   */
+
+  export type AggregateEmailCode = {
+    _count: EmailCodeCountAggregateOutputType | null
+    _avg: EmailCodeAvgAggregateOutputType | null
+    _sum: EmailCodeSumAggregateOutputType | null
+    _min: EmailCodeMinAggregateOutputType | null
+    _max: EmailCodeMaxAggregateOutputType | null
+  }
+
+  export type EmailCodeAvgAggregateOutputType = {
+    attempts: number | null
+  }
+
+  export type EmailCodeSumAggregateOutputType = {
+    attempts: number | null
+  }
+
+  export type EmailCodeMinAggregateOutputType = {
+    id: string | null
+    adminId: string | null
+    userId: string | null
+    purpose: string | null
+    codeHash: string | null
+    expiresAt: Date | null
+    attempts: number | null
+    usedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type EmailCodeMaxAggregateOutputType = {
+    id: string | null
+    adminId: string | null
+    userId: string | null
+    purpose: string | null
+    codeHash: string | null
+    expiresAt: Date | null
+    attempts: number | null
+    usedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type EmailCodeCountAggregateOutputType = {
+    id: number
+    adminId: number
+    userId: number
+    purpose: number
+    codeHash: number
+    expiresAt: number
+    attempts: number
+    usedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type EmailCodeAvgAggregateInputType = {
+    attempts?: true
+  }
+
+  export type EmailCodeSumAggregateInputType = {
+    attempts?: true
+  }
+
+  export type EmailCodeMinAggregateInputType = {
+    id?: true
+    adminId?: true
+    userId?: true
+    purpose?: true
+    codeHash?: true
+    expiresAt?: true
+    attempts?: true
+    usedAt?: true
+    createdAt?: true
+  }
+
+  export type EmailCodeMaxAggregateInputType = {
+    id?: true
+    adminId?: true
+    userId?: true
+    purpose?: true
+    codeHash?: true
+    expiresAt?: true
+    attempts?: true
+    usedAt?: true
+    createdAt?: true
+  }
+
+  export type EmailCodeCountAggregateInputType = {
+    id?: true
+    adminId?: true
+    userId?: true
+    purpose?: true
+    codeHash?: true
+    expiresAt?: true
+    attempts?: true
+    usedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type EmailCodeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmailCode to aggregate.
+     */
+    where?: EmailCodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailCodes to fetch.
+     */
+    orderBy?: EmailCodeOrderByWithRelationInput | EmailCodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EmailCodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailCodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailCodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EmailCodes
+    **/
+    _count?: true | EmailCodeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EmailCodeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EmailCodeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EmailCodeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EmailCodeMaxAggregateInputType
+  }
+
+  export type GetEmailCodeAggregateType<T extends EmailCodeAggregateArgs> = {
+        [P in keyof T & keyof AggregateEmailCode]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEmailCode[P]>
+      : GetScalarType<T[P], AggregateEmailCode[P]>
+  }
+
+
+
+
+  export type EmailCodeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmailCodeWhereInput
+    orderBy?: EmailCodeOrderByWithAggregationInput | EmailCodeOrderByWithAggregationInput[]
+    by: EmailCodeScalarFieldEnum[] | EmailCodeScalarFieldEnum
+    having?: EmailCodeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EmailCodeCountAggregateInputType | true
+    _avg?: EmailCodeAvgAggregateInputType
+    _sum?: EmailCodeSumAggregateInputType
+    _min?: EmailCodeMinAggregateInputType
+    _max?: EmailCodeMaxAggregateInputType
+  }
+
+  export type EmailCodeGroupByOutputType = {
+    id: string
+    adminId: string | null
+    userId: string | null
+    purpose: string
+    codeHash: string
+    expiresAt: Date
+    attempts: number
+    usedAt: Date | null
+    createdAt: Date
+    _count: EmailCodeCountAggregateOutputType | null
+    _avg: EmailCodeAvgAggregateOutputType | null
+    _sum: EmailCodeSumAggregateOutputType | null
+    _min: EmailCodeMinAggregateOutputType | null
+    _max: EmailCodeMaxAggregateOutputType | null
+  }
+
+  type GetEmailCodeGroupByPayload<T extends EmailCodeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EmailCodeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EmailCodeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EmailCodeGroupByOutputType[P]>
+            : GetScalarType<T[P], EmailCodeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EmailCodeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    adminId?: boolean
+    userId?: boolean
+    purpose?: boolean
+    codeHash?: boolean
+    expiresAt?: boolean
+    attempts?: boolean
+    usedAt?: boolean
+    createdAt?: boolean
+    admin?: boolean | EmailCode$adminArgs<ExtArgs>
+    user?: boolean | EmailCode$userArgs<ExtArgs>
+  }, ExtArgs["result"]["emailCode"]>
+
+  export type EmailCodeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    adminId?: boolean
+    userId?: boolean
+    purpose?: boolean
+    codeHash?: boolean
+    expiresAt?: boolean
+    attempts?: boolean
+    usedAt?: boolean
+    createdAt?: boolean
+    admin?: boolean | EmailCode$adminArgs<ExtArgs>
+    user?: boolean | EmailCode$userArgs<ExtArgs>
+  }, ExtArgs["result"]["emailCode"]>
+
+  export type EmailCodeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    adminId?: boolean
+    userId?: boolean
+    purpose?: boolean
+    codeHash?: boolean
+    expiresAt?: boolean
+    attempts?: boolean
+    usedAt?: boolean
+    createdAt?: boolean
+    admin?: boolean | EmailCode$adminArgs<ExtArgs>
+    user?: boolean | EmailCode$userArgs<ExtArgs>
+  }, ExtArgs["result"]["emailCode"]>
+
+  export type EmailCodeSelectScalar = {
+    id?: boolean
+    adminId?: boolean
+    userId?: boolean
+    purpose?: boolean
+    codeHash?: boolean
+    expiresAt?: boolean
+    attempts?: boolean
+    usedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type EmailCodeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "adminId" | "userId" | "purpose" | "codeHash" | "expiresAt" | "attempts" | "usedAt" | "createdAt", ExtArgs["result"]["emailCode"]>
+  export type EmailCodeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | EmailCode$adminArgs<ExtArgs>
+    user?: boolean | EmailCode$userArgs<ExtArgs>
+  }
+  export type EmailCodeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | EmailCode$adminArgs<ExtArgs>
+    user?: boolean | EmailCode$userArgs<ExtArgs>
+  }
+  export type EmailCodeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | EmailCode$adminArgs<ExtArgs>
+    user?: boolean | EmailCode$userArgs<ExtArgs>
+  }
+
+  export type $EmailCodePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EmailCode"
+    objects: {
+      admin: Prisma.$SuperAdminPayload<ExtArgs> | null
+      user: Prisma.$AppUserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      adminId: string | null
+      userId: string | null
+      purpose: string
+      codeHash: string
+      expiresAt: Date
+      attempts: number
+      usedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["emailCode"]>
+    composites: {}
+  }
+
+  type EmailCodeGetPayload<S extends boolean | null | undefined | EmailCodeDefaultArgs> = $Result.GetResult<Prisma.$EmailCodePayload, S>
+
+  type EmailCodeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EmailCodeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EmailCodeCountAggregateInputType | true
+    }
+
+  export interface EmailCodeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EmailCode'], meta: { name: 'EmailCode' } }
+    /**
+     * Find zero or one EmailCode that matches the filter.
+     * @param {EmailCodeFindUniqueArgs} args - Arguments to find a EmailCode
+     * @example
+     * // Get one EmailCode
+     * const emailCode = await prisma.emailCode.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EmailCodeFindUniqueArgs>(args: SelectSubset<T, EmailCodeFindUniqueArgs<ExtArgs>>): Prisma__EmailCodeClient<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EmailCode that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EmailCodeFindUniqueOrThrowArgs} args - Arguments to find a EmailCode
+     * @example
+     * // Get one EmailCode
+     * const emailCode = await prisma.emailCode.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EmailCodeFindUniqueOrThrowArgs>(args: SelectSubset<T, EmailCodeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EmailCodeClient<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmailCode that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailCodeFindFirstArgs} args - Arguments to find a EmailCode
+     * @example
+     * // Get one EmailCode
+     * const emailCode = await prisma.emailCode.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EmailCodeFindFirstArgs>(args?: SelectSubset<T, EmailCodeFindFirstArgs<ExtArgs>>): Prisma__EmailCodeClient<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmailCode that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailCodeFindFirstOrThrowArgs} args - Arguments to find a EmailCode
+     * @example
+     * // Get one EmailCode
+     * const emailCode = await prisma.emailCode.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EmailCodeFindFirstOrThrowArgs>(args?: SelectSubset<T, EmailCodeFindFirstOrThrowArgs<ExtArgs>>): Prisma__EmailCodeClient<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EmailCodes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailCodeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EmailCodes
+     * const emailCodes = await prisma.emailCode.findMany()
+     * 
+     * // Get first 10 EmailCodes
+     * const emailCodes = await prisma.emailCode.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const emailCodeWithIdOnly = await prisma.emailCode.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EmailCodeFindManyArgs>(args?: SelectSubset<T, EmailCodeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EmailCode.
+     * @param {EmailCodeCreateArgs} args - Arguments to create a EmailCode.
+     * @example
+     * // Create one EmailCode
+     * const EmailCode = await prisma.emailCode.create({
+     *   data: {
+     *     // ... data to create a EmailCode
+     *   }
+     * })
+     * 
+     */
+    create<T extends EmailCodeCreateArgs>(args: SelectSubset<T, EmailCodeCreateArgs<ExtArgs>>): Prisma__EmailCodeClient<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EmailCodes.
+     * @param {EmailCodeCreateManyArgs} args - Arguments to create many EmailCodes.
+     * @example
+     * // Create many EmailCodes
+     * const emailCode = await prisma.emailCode.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EmailCodeCreateManyArgs>(args?: SelectSubset<T, EmailCodeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EmailCodes and returns the data saved in the database.
+     * @param {EmailCodeCreateManyAndReturnArgs} args - Arguments to create many EmailCodes.
+     * @example
+     * // Create many EmailCodes
+     * const emailCode = await prisma.emailCode.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EmailCodes and only return the `id`
+     * const emailCodeWithIdOnly = await prisma.emailCode.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EmailCodeCreateManyAndReturnArgs>(args?: SelectSubset<T, EmailCodeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EmailCode.
+     * @param {EmailCodeDeleteArgs} args - Arguments to delete one EmailCode.
+     * @example
+     * // Delete one EmailCode
+     * const EmailCode = await prisma.emailCode.delete({
+     *   where: {
+     *     // ... filter to delete one EmailCode
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EmailCodeDeleteArgs>(args: SelectSubset<T, EmailCodeDeleteArgs<ExtArgs>>): Prisma__EmailCodeClient<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EmailCode.
+     * @param {EmailCodeUpdateArgs} args - Arguments to update one EmailCode.
+     * @example
+     * // Update one EmailCode
+     * const emailCode = await prisma.emailCode.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EmailCodeUpdateArgs>(args: SelectSubset<T, EmailCodeUpdateArgs<ExtArgs>>): Prisma__EmailCodeClient<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EmailCodes.
+     * @param {EmailCodeDeleteManyArgs} args - Arguments to filter EmailCodes to delete.
+     * @example
+     * // Delete a few EmailCodes
+     * const { count } = await prisma.emailCode.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EmailCodeDeleteManyArgs>(args?: SelectSubset<T, EmailCodeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmailCodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailCodeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EmailCodes
+     * const emailCode = await prisma.emailCode.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EmailCodeUpdateManyArgs>(args: SelectSubset<T, EmailCodeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmailCodes and returns the data updated in the database.
+     * @param {EmailCodeUpdateManyAndReturnArgs} args - Arguments to update many EmailCodes.
+     * @example
+     * // Update many EmailCodes
+     * const emailCode = await prisma.emailCode.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EmailCodes and only return the `id`
+     * const emailCodeWithIdOnly = await prisma.emailCode.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EmailCodeUpdateManyAndReturnArgs>(args: SelectSubset<T, EmailCodeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EmailCode.
+     * @param {EmailCodeUpsertArgs} args - Arguments to update or create a EmailCode.
+     * @example
+     * // Update or create a EmailCode
+     * const emailCode = await prisma.emailCode.upsert({
+     *   create: {
+     *     // ... data to create a EmailCode
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EmailCode we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EmailCodeUpsertArgs>(args: SelectSubset<T, EmailCodeUpsertArgs<ExtArgs>>): Prisma__EmailCodeClient<$Result.GetResult<Prisma.$EmailCodePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EmailCodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailCodeCountArgs} args - Arguments to filter EmailCodes to count.
+     * @example
+     * // Count the number of EmailCodes
+     * const count = await prisma.emailCode.count({
+     *   where: {
+     *     // ... the filter for the EmailCodes we want to count
+     *   }
+     * })
+    **/
+    count<T extends EmailCodeCountArgs>(
+      args?: Subset<T, EmailCodeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EmailCodeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EmailCode.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailCodeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EmailCodeAggregateArgs>(args: Subset<T, EmailCodeAggregateArgs>): Prisma.PrismaPromise<GetEmailCodeAggregateType<T>>
+
+    /**
+     * Group by EmailCode.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmailCodeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EmailCodeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EmailCodeGroupByArgs['orderBy'] }
+        : { orderBy?: EmailCodeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EmailCodeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEmailCodeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EmailCode model
+   */
+  readonly fields: EmailCodeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EmailCode.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EmailCodeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    admin<T extends EmailCode$adminArgs<ExtArgs> = {}>(args?: Subset<T, EmailCode$adminArgs<ExtArgs>>): Prisma__SuperAdminClient<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    user<T extends EmailCode$userArgs<ExtArgs> = {}>(args?: Subset<T, EmailCode$userArgs<ExtArgs>>): Prisma__AppUserClient<$Result.GetResult<Prisma.$AppUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EmailCode model
+   */
+  interface EmailCodeFieldRefs {
+    readonly id: FieldRef<"EmailCode", 'String'>
+    readonly adminId: FieldRef<"EmailCode", 'String'>
+    readonly userId: FieldRef<"EmailCode", 'String'>
+    readonly purpose: FieldRef<"EmailCode", 'String'>
+    readonly codeHash: FieldRef<"EmailCode", 'String'>
+    readonly expiresAt: FieldRef<"EmailCode", 'DateTime'>
+    readonly attempts: FieldRef<"EmailCode", 'Int'>
+    readonly usedAt: FieldRef<"EmailCode", 'DateTime'>
+    readonly createdAt: FieldRef<"EmailCode", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EmailCode findUnique
+   */
+  export type EmailCodeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailCode to fetch.
+     */
+    where: EmailCodeWhereUniqueInput
+  }
+
+  /**
+   * EmailCode findUniqueOrThrow
+   */
+  export type EmailCodeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailCode to fetch.
+     */
+    where: EmailCodeWhereUniqueInput
+  }
+
+  /**
+   * EmailCode findFirst
+   */
+  export type EmailCodeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailCode to fetch.
+     */
+    where?: EmailCodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailCodes to fetch.
+     */
+    orderBy?: EmailCodeOrderByWithRelationInput | EmailCodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmailCodes.
+     */
+    cursor?: EmailCodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailCodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailCodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmailCodes.
+     */
+    distinct?: EmailCodeScalarFieldEnum | EmailCodeScalarFieldEnum[]
+  }
+
+  /**
+   * EmailCode findFirstOrThrow
+   */
+  export type EmailCodeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailCode to fetch.
+     */
+    where?: EmailCodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailCodes to fetch.
+     */
+    orderBy?: EmailCodeOrderByWithRelationInput | EmailCodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmailCodes.
+     */
+    cursor?: EmailCodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailCodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailCodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmailCodes.
+     */
+    distinct?: EmailCodeScalarFieldEnum | EmailCodeScalarFieldEnum[]
+  }
+
+  /**
+   * EmailCode findMany
+   */
+  export type EmailCodeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which EmailCodes to fetch.
+     */
+    where?: EmailCodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmailCodes to fetch.
+     */
+    orderBy?: EmailCodeOrderByWithRelationInput | EmailCodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EmailCodes.
+     */
+    cursor?: EmailCodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmailCodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmailCodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmailCodes.
+     */
+    distinct?: EmailCodeScalarFieldEnum | EmailCodeScalarFieldEnum[]
+  }
+
+  /**
+   * EmailCode create
+   */
+  export type EmailCodeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EmailCode.
+     */
+    data: XOR<EmailCodeCreateInput, EmailCodeUncheckedCreateInput>
+  }
+
+  /**
+   * EmailCode createMany
+   */
+  export type EmailCodeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EmailCodes.
+     */
+    data: EmailCodeCreateManyInput | EmailCodeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EmailCode createManyAndReturn
+   */
+  export type EmailCodeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * The data used to create many EmailCodes.
+     */
+    data: EmailCodeCreateManyInput | EmailCodeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EmailCode update
+   */
+  export type EmailCodeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EmailCode.
+     */
+    data: XOR<EmailCodeUpdateInput, EmailCodeUncheckedUpdateInput>
+    /**
+     * Choose, which EmailCode to update.
+     */
+    where: EmailCodeWhereUniqueInput
+  }
+
+  /**
+   * EmailCode updateMany
+   */
+  export type EmailCodeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EmailCodes.
+     */
+    data: XOR<EmailCodeUpdateManyMutationInput, EmailCodeUncheckedUpdateManyInput>
+    /**
+     * Filter which EmailCodes to update
+     */
+    where?: EmailCodeWhereInput
+    /**
+     * Limit how many EmailCodes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmailCode updateManyAndReturn
+   */
+  export type EmailCodeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * The data used to update EmailCodes.
+     */
+    data: XOR<EmailCodeUpdateManyMutationInput, EmailCodeUncheckedUpdateManyInput>
+    /**
+     * Filter which EmailCodes to update
+     */
+    where?: EmailCodeWhereInput
+    /**
+     * Limit how many EmailCodes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EmailCode upsert
+   */
+  export type EmailCodeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EmailCode to update in case it exists.
+     */
+    where: EmailCodeWhereUniqueInput
+    /**
+     * In case the EmailCode found by the `where` argument doesn't exist, create a new EmailCode with this data.
+     */
+    create: XOR<EmailCodeCreateInput, EmailCodeUncheckedCreateInput>
+    /**
+     * In case the EmailCode was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EmailCodeUpdateInput, EmailCodeUncheckedUpdateInput>
+  }
+
+  /**
+   * EmailCode delete
+   */
+  export type EmailCodeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeInclude<ExtArgs> | null
+    /**
+     * Filter which EmailCode to delete.
+     */
+    where: EmailCodeWhereUniqueInput
+  }
+
+  /**
+   * EmailCode deleteMany
+   */
+  export type EmailCodeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmailCodes to delete
+     */
+    where?: EmailCodeWhereInput
+    /**
+     * Limit how many EmailCodes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmailCode.admin
+   */
+  export type EmailCode$adminArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdmin
+     */
+    select?: SuperAdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SuperAdmin
+     */
+    omit?: SuperAdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminInclude<ExtArgs> | null
+    where?: SuperAdminWhereInput
+  }
+
+  /**
+   * EmailCode.user
+   */
+  export type EmailCode$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppUser
+     */
+    select?: AppUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppUser
+     */
+    omit?: AppUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppUserInclude<ExtArgs> | null
+    where?: AppUserWhereInput
+  }
+
+  /**
+   * EmailCode without action
+   */
+  export type EmailCodeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmailCode
+     */
+    select?: EmailCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmailCode
+     */
+    omit?: EmailCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmailCodeInclude<ExtArgs> | null
   }
 
 
@@ -26852,6 +28238,7 @@ export namespace Prisma {
     recordedById: string | null
     recordedByUserId: string | null
     code: string | null
+    entryDate: Date | null
     recordedAt: Date | null
     createdAt: Date | null
   }
@@ -26865,6 +28252,7 @@ export namespace Prisma {
     recordedById: string | null
     recordedByUserId: string | null
     code: string | null
+    entryDate: Date | null
     recordedAt: Date | null
     createdAt: Date | null
   }
@@ -26878,6 +28266,7 @@ export namespace Prisma {
     recordedById: number
     recordedByUserId: number
     code: number
+    entryDate: number
     recordedAt: number
     createdAt: number
     _all: number
@@ -26901,6 +28290,7 @@ export namespace Prisma {
     recordedById?: true
     recordedByUserId?: true
     code?: true
+    entryDate?: true
     recordedAt?: true
     createdAt?: true
   }
@@ -26914,6 +28304,7 @@ export namespace Prisma {
     recordedById?: true
     recordedByUserId?: true
     code?: true
+    entryDate?: true
     recordedAt?: true
     createdAt?: true
   }
@@ -26927,6 +28318,7 @@ export namespace Prisma {
     recordedById?: true
     recordedByUserId?: true
     code?: true
+    entryDate?: true
     recordedAt?: true
     createdAt?: true
     _all?: true
@@ -27027,6 +28419,7 @@ export namespace Prisma {
     recordedById: string | null
     recordedByUserId: string | null
     code: string
+    entryDate: Date
     recordedAt: Date
     createdAt: Date
     _count: FundSourceCountAggregateOutputType | null
@@ -27059,6 +28452,7 @@ export namespace Prisma {
     recordedById?: boolean
     recordedByUserId?: boolean
     code?: boolean
+    entryDate?: boolean
     recordedAt?: boolean
     createdAt?: boolean
     partner?: boolean | PartnerDefaultArgs<ExtArgs>
@@ -27077,6 +28471,7 @@ export namespace Prisma {
     recordedById?: boolean
     recordedByUserId?: boolean
     code?: boolean
+    entryDate?: boolean
     recordedAt?: boolean
     createdAt?: boolean
     partner?: boolean | PartnerDefaultArgs<ExtArgs>
@@ -27093,6 +28488,7 @@ export namespace Prisma {
     recordedById?: boolean
     recordedByUserId?: boolean
     code?: boolean
+    entryDate?: boolean
     recordedAt?: boolean
     createdAt?: boolean
     partner?: boolean | PartnerDefaultArgs<ExtArgs>
@@ -27109,11 +28505,12 @@ export namespace Prisma {
     recordedById?: boolean
     recordedByUserId?: boolean
     code?: boolean
+    entryDate?: boolean
     recordedAt?: boolean
     createdAt?: boolean
   }
 
-  export type FundSourceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "partnerId" | "commodityName" | "cashValue" | "description" | "recordedById" | "recordedByUserId" | "code" | "recordedAt" | "createdAt", ExtArgs["result"]["fundSource"]>
+  export type FundSourceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "partnerId" | "commodityName" | "cashValue" | "description" | "recordedById" | "recordedByUserId" | "code" | "entryDate" | "recordedAt" | "createdAt", ExtArgs["result"]["fundSource"]>
   export type FundSourceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     partner?: boolean | PartnerDefaultArgs<ExtArgs>
     distributions?: boolean | FundSource$distributionsArgs<ExtArgs>
@@ -27149,6 +28546,7 @@ export namespace Prisma {
       recordedById: string | null
       recordedByUserId: string | null
       code: string
+      entryDate: Date
       recordedAt: Date
       createdAt: Date
     }, ExtArgs["result"]["fundSource"]>
@@ -27586,6 +28984,7 @@ export namespace Prisma {
     readonly recordedById: FieldRef<"FundSource", 'String'>
     readonly recordedByUserId: FieldRef<"FundSource", 'String'>
     readonly code: FieldRef<"FundSource", 'String'>
+    readonly entryDate: FieldRef<"FundSource", 'DateTime'>
     readonly recordedAt: FieldRef<"FundSource", 'DateTime'>
     readonly createdAt: FieldRef<"FundSource", 'DateTime'>
   }
@@ -28104,6 +29503,7 @@ export namespace Prisma {
     recordedById: string | null
     recordedByUserId: string | null
     distributedAt: Date | null
+    entryDate: Date | null
     createdAt: Date | null
     chargeType: string | null
     chargeValue: Decimal | null
@@ -28121,6 +29521,7 @@ export namespace Prisma {
     recordedById: string | null
     recordedByUserId: string | null
     distributedAt: Date | null
+    entryDate: Date | null
     createdAt: Date | null
     chargeType: string | null
     chargeValue: Decimal | null
@@ -28138,6 +29539,7 @@ export namespace Prisma {
     recordedById: number
     recordedByUserId: number
     distributedAt: number
+    entryDate: number
     createdAt: number
     chargeType: number
     chargeValue: number
@@ -28169,6 +29571,7 @@ export namespace Prisma {
     recordedById?: true
     recordedByUserId?: true
     distributedAt?: true
+    entryDate?: true
     createdAt?: true
     chargeType?: true
     chargeValue?: true
@@ -28186,6 +29589,7 @@ export namespace Prisma {
     recordedById?: true
     recordedByUserId?: true
     distributedAt?: true
+    entryDate?: true
     createdAt?: true
     chargeType?: true
     chargeValue?: true
@@ -28203,6 +29607,7 @@ export namespace Prisma {
     recordedById?: true
     recordedByUserId?: true
     distributedAt?: true
+    entryDate?: true
     createdAt?: true
     chargeType?: true
     chargeValue?: true
@@ -28307,6 +29712,7 @@ export namespace Prisma {
     recordedById: string | null
     recordedByUserId: string | null
     distributedAt: Date
+    entryDate: Date
     createdAt: Date
     chargeType: string
     chargeValue: Decimal | null
@@ -28343,6 +29749,7 @@ export namespace Prisma {
     recordedById?: boolean
     recordedByUserId?: boolean
     distributedAt?: boolean
+    entryDate?: boolean
     createdAt?: boolean
     chargeType?: boolean
     chargeValue?: boolean
@@ -28366,6 +29773,7 @@ export namespace Prisma {
     recordedById?: boolean
     recordedByUserId?: boolean
     distributedAt?: boolean
+    entryDate?: boolean
     createdAt?: boolean
     chargeType?: boolean
     chargeValue?: boolean
@@ -28389,6 +29797,7 @@ export namespace Prisma {
     recordedById?: boolean
     recordedByUserId?: boolean
     distributedAt?: boolean
+    entryDate?: boolean
     createdAt?: boolean
     chargeType?: boolean
     chargeValue?: boolean
@@ -28412,13 +29821,14 @@ export namespace Prisma {
     recordedById?: boolean
     recordedByUserId?: boolean
     distributedAt?: boolean
+    entryDate?: boolean
     createdAt?: boolean
     chargeType?: boolean
     chargeValue?: boolean
     chargeAmount?: boolean
   }
 
-  export type PartnerDistributionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "partnerId" | "branchId" | "amount" | "note" | "topupId" | "fundSourceId" | "recordedById" | "recordedByUserId" | "distributedAt" | "createdAt" | "chargeType" | "chargeValue" | "chargeAmount", ExtArgs["result"]["partnerDistribution"]>
+  export type PartnerDistributionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "partnerId" | "branchId" | "amount" | "note" | "topupId" | "fundSourceId" | "recordedById" | "recordedByUserId" | "distributedAt" | "entryDate" | "createdAt" | "chargeType" | "chargeValue" | "chargeAmount", ExtArgs["result"]["partnerDistribution"]>
   export type PartnerDistributionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     partner?: boolean | PartnerDefaultArgs<ExtArgs>
     branch?: boolean | BranchDefaultArgs<ExtArgs>
@@ -28465,6 +29875,7 @@ export namespace Prisma {
       recordedById: string | null
       recordedByUserId: string | null
       distributedAt: Date
+      entryDate: Date
       createdAt: Date
       chargeType: string
       chargeValue: Prisma.Decimal | null
@@ -28908,6 +30319,7 @@ export namespace Prisma {
     readonly recordedById: FieldRef<"PartnerDistribution", 'String'>
     readonly recordedByUserId: FieldRef<"PartnerDistribution", 'String'>
     readonly distributedAt: FieldRef<"PartnerDistribution", 'DateTime'>
+    readonly entryDate: FieldRef<"PartnerDistribution", 'DateTime'>
     readonly createdAt: FieldRef<"PartnerDistribution", 'DateTime'>
     readonly chargeType: FieldRef<"PartnerDistribution", 'String'>
     readonly chargeValue: FieldRef<"PartnerDistribution", 'Decimal'>
@@ -31716,7 +33128,8 @@ export namespace Prisma {
     passwordHash: 'passwordHash',
     preferredLanguage: 'preferredLanguage',
     isActive: 'isActive',
-    createdAt: 'createdAt'
+    createdAt: 'createdAt',
+    twoFactorEnabled: 'twoFactorEnabled'
   };
 
   export type SuperAdminScalarFieldEnum = (typeof SuperAdminScalarFieldEnum)[keyof typeof SuperAdminScalarFieldEnum]
@@ -31753,7 +33166,8 @@ export namespace Prisma {
     preferredLanguage: 'preferredLanguage',
     isActive: 'isActive',
     createdAt: 'createdAt',
-    mustChangePassword: 'mustChangePassword'
+    mustChangePassword: 'mustChangePassword',
+    twoFactorEnabled: 'twoFactorEnabled'
   };
 
   export type AppUserScalarFieldEnum = (typeof AppUserScalarFieldEnum)[keyof typeof AppUserScalarFieldEnum]
@@ -31770,6 +33184,21 @@ export namespace Prisma {
   };
 
   export type PartnerScalarFieldEnum = (typeof PartnerScalarFieldEnum)[keyof typeof PartnerScalarFieldEnum]
+
+
+  export const EmailCodeScalarFieldEnum: {
+    id: 'id',
+    adminId: 'adminId',
+    userId: 'userId',
+    purpose: 'purpose',
+    codeHash: 'codeHash',
+    expiresAt: 'expiresAt',
+    attempts: 'attempts',
+    usedAt: 'usedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type EmailCodeScalarFieldEnum = (typeof EmailCodeScalarFieldEnum)[keyof typeof EmailCodeScalarFieldEnum]
 
 
   export const CommissionTierScalarFieldEnum: {
@@ -31958,6 +33387,7 @@ export namespace Prisma {
     recordedById: 'recordedById',
     recordedByUserId: 'recordedByUserId',
     code: 'code',
+    entryDate: 'entryDate',
     recordedAt: 'recordedAt',
     createdAt: 'createdAt'
   };
@@ -31976,6 +33406,7 @@ export namespace Prisma {
     recordedById: 'recordedById',
     recordedByUserId: 'recordedByUserId',
     distributedAt: 'distributedAt',
+    entryDate: 'entryDate',
     createdAt: 'createdAt',
     chargeType: 'chargeType',
     chargeValue: 'chargeValue',
@@ -32383,6 +33814,7 @@ export namespace Prisma {
     preferredLanguage?: StringFilter<"SuperAdmin"> | string
     isActive?: BoolFilter<"SuperAdmin"> | boolean
     createdAt?: DateTimeFilter<"SuperAdmin"> | Date | string
+    twoFactorEnabled?: BoolFilter<"SuperAdmin"> | boolean
     partnersCreated?: PartnerListRelationFilter
     fundSourcesRecorded?: FundSourceListRelationFilter
     distributionsRecorded?: PartnerDistributionListRelationFilter
@@ -32391,6 +33823,7 @@ export namespace Prisma {
     auditLogs?: AuditLogListRelationFilter
     expensesPaid?: ExpenseListRelationFilter
     salariesPaid?: SalaryPaymentListRelationFilter
+    emailCodes?: EmailCodeListRelationFilter
   }
 
   export type SuperAdminOrderByWithRelationInput = {
@@ -32401,6 +33834,7 @@ export namespace Prisma {
     preferredLanguage?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
+    twoFactorEnabled?: SortOrder
     partnersCreated?: PartnerOrderByRelationAggregateInput
     fundSourcesRecorded?: FundSourceOrderByRelationAggregateInput
     distributionsRecorded?: PartnerDistributionOrderByRelationAggregateInput
@@ -32409,6 +33843,7 @@ export namespace Prisma {
     auditLogs?: AuditLogOrderByRelationAggregateInput
     expensesPaid?: ExpenseOrderByRelationAggregateInput
     salariesPaid?: SalaryPaymentOrderByRelationAggregateInput
+    emailCodes?: EmailCodeOrderByRelationAggregateInput
   }
 
   export type SuperAdminWhereUniqueInput = Prisma.AtLeast<{
@@ -32422,6 +33857,7 @@ export namespace Prisma {
     preferredLanguage?: StringFilter<"SuperAdmin"> | string
     isActive?: BoolFilter<"SuperAdmin"> | boolean
     createdAt?: DateTimeFilter<"SuperAdmin"> | Date | string
+    twoFactorEnabled?: BoolFilter<"SuperAdmin"> | boolean
     partnersCreated?: PartnerListRelationFilter
     fundSourcesRecorded?: FundSourceListRelationFilter
     distributionsRecorded?: PartnerDistributionListRelationFilter
@@ -32430,6 +33866,7 @@ export namespace Prisma {
     auditLogs?: AuditLogListRelationFilter
     expensesPaid?: ExpenseListRelationFilter
     salariesPaid?: SalaryPaymentListRelationFilter
+    emailCodes?: EmailCodeListRelationFilter
   }, "id" | "email">
 
   export type SuperAdminOrderByWithAggregationInput = {
@@ -32440,6 +33877,7 @@ export namespace Prisma {
     preferredLanguage?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
+    twoFactorEnabled?: SortOrder
     _count?: SuperAdminCountOrderByAggregateInput
     _max?: SuperAdminMaxOrderByAggregateInput
     _min?: SuperAdminMinOrderByAggregateInput
@@ -32456,6 +33894,7 @@ export namespace Prisma {
     preferredLanguage?: StringWithAggregatesFilter<"SuperAdmin"> | string
     isActive?: BoolWithAggregatesFilter<"SuperAdmin"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"SuperAdmin"> | Date | string
+    twoFactorEnabled?: BoolWithAggregatesFilter<"SuperAdmin"> | boolean
   }
 
   export type BranchWhereInput = {
@@ -32615,6 +34054,7 @@ export namespace Prisma {
     isActive?: BoolFilter<"AppUser"> | boolean
     createdAt?: DateTimeFilter<"AppUser"> | Date | string
     mustChangePassword?: BoolFilter<"AppUser"> | boolean
+    twoFactorEnabled?: BoolFilter<"AppUser"> | boolean
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
     managesBranch?: XOR<BranchNullableScalarRelationFilter, BranchWhereInput> | null
     createdTransactions?: TransactionListRelationFilter
@@ -32632,6 +34072,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceListRelationFilter
     distributionsRecorded?: PartnerDistributionListRelationFilter
     partnersCreated?: PartnerListRelationFilter
+    emailCodes?: EmailCodeListRelationFilter
   }
 
   export type AppUserOrderByWithRelationInput = {
@@ -32646,6 +34087,7 @@ export namespace Prisma {
     isActive?: SortOrder
     createdAt?: SortOrder
     mustChangePassword?: SortOrder
+    twoFactorEnabled?: SortOrder
     branch?: BranchOrderByWithRelationInput
     managesBranch?: BranchOrderByWithRelationInput
     createdTransactions?: TransactionOrderByRelationAggregateInput
@@ -32663,6 +34105,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceOrderByRelationAggregateInput
     distributionsRecorded?: PartnerDistributionOrderByRelationAggregateInput
     partnersCreated?: PartnerOrderByRelationAggregateInput
+    emailCodes?: EmailCodeOrderByRelationAggregateInput
   }
 
   export type AppUserWhereUniqueInput = Prisma.AtLeast<{
@@ -32680,6 +34123,7 @@ export namespace Prisma {
     isActive?: BoolFilter<"AppUser"> | boolean
     createdAt?: DateTimeFilter<"AppUser"> | Date | string
     mustChangePassword?: BoolFilter<"AppUser"> | boolean
+    twoFactorEnabled?: BoolFilter<"AppUser"> | boolean
     branch?: XOR<BranchScalarRelationFilter, BranchWhereInput>
     managesBranch?: XOR<BranchNullableScalarRelationFilter, BranchWhereInput> | null
     createdTransactions?: TransactionListRelationFilter
@@ -32697,6 +34141,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceListRelationFilter
     distributionsRecorded?: PartnerDistributionListRelationFilter
     partnersCreated?: PartnerListRelationFilter
+    emailCodes?: EmailCodeListRelationFilter
   }, "id" | "email">
 
   export type AppUserOrderByWithAggregationInput = {
@@ -32711,6 +34156,7 @@ export namespace Prisma {
     isActive?: SortOrder
     createdAt?: SortOrder
     mustChangePassword?: SortOrder
+    twoFactorEnabled?: SortOrder
     _count?: AppUserCountOrderByAggregateInput
     _max?: AppUserMaxOrderByAggregateInput
     _min?: AppUserMinOrderByAggregateInput
@@ -32731,6 +34177,7 @@ export namespace Prisma {
     isActive?: BoolWithAggregatesFilter<"AppUser"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"AppUser"> | Date | string
     mustChangePassword?: BoolWithAggregatesFilter<"AppUser"> | boolean
+    twoFactorEnabled?: BoolWithAggregatesFilter<"AppUser"> | boolean
   }
 
   export type PartnerWhereInput = {
@@ -32808,6 +34255,86 @@ export namespace Prisma {
     createdById?: StringNullableWithAggregatesFilter<"Partner"> | string | null
     createdByUserId?: StringNullableWithAggregatesFilter<"Partner"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Partner"> | Date | string
+  }
+
+  export type EmailCodeWhereInput = {
+    AND?: EmailCodeWhereInput | EmailCodeWhereInput[]
+    OR?: EmailCodeWhereInput[]
+    NOT?: EmailCodeWhereInput | EmailCodeWhereInput[]
+    id?: StringFilter<"EmailCode"> | string
+    adminId?: StringNullableFilter<"EmailCode"> | string | null
+    userId?: StringNullableFilter<"EmailCode"> | string | null
+    purpose?: StringFilter<"EmailCode"> | string
+    codeHash?: StringFilter<"EmailCode"> | string
+    expiresAt?: DateTimeFilter<"EmailCode"> | Date | string
+    attempts?: IntFilter<"EmailCode"> | number
+    usedAt?: DateTimeNullableFilter<"EmailCode"> | Date | string | null
+    createdAt?: DateTimeFilter<"EmailCode"> | Date | string
+    admin?: XOR<SuperAdminNullableScalarRelationFilter, SuperAdminWhereInput> | null
+    user?: XOR<AppUserNullableScalarRelationFilter, AppUserWhereInput> | null
+  }
+
+  export type EmailCodeOrderByWithRelationInput = {
+    id?: SortOrder
+    adminId?: SortOrderInput | SortOrder
+    userId?: SortOrderInput | SortOrder
+    purpose?: SortOrder
+    codeHash?: SortOrder
+    expiresAt?: SortOrder
+    attempts?: SortOrder
+    usedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    admin?: SuperAdminOrderByWithRelationInput
+    user?: AppUserOrderByWithRelationInput
+  }
+
+  export type EmailCodeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: EmailCodeWhereInput | EmailCodeWhereInput[]
+    OR?: EmailCodeWhereInput[]
+    NOT?: EmailCodeWhereInput | EmailCodeWhereInput[]
+    adminId?: StringNullableFilter<"EmailCode"> | string | null
+    userId?: StringNullableFilter<"EmailCode"> | string | null
+    purpose?: StringFilter<"EmailCode"> | string
+    codeHash?: StringFilter<"EmailCode"> | string
+    expiresAt?: DateTimeFilter<"EmailCode"> | Date | string
+    attempts?: IntFilter<"EmailCode"> | number
+    usedAt?: DateTimeNullableFilter<"EmailCode"> | Date | string | null
+    createdAt?: DateTimeFilter<"EmailCode"> | Date | string
+    admin?: XOR<SuperAdminNullableScalarRelationFilter, SuperAdminWhereInput> | null
+    user?: XOR<AppUserNullableScalarRelationFilter, AppUserWhereInput> | null
+  }, "id">
+
+  export type EmailCodeOrderByWithAggregationInput = {
+    id?: SortOrder
+    adminId?: SortOrderInput | SortOrder
+    userId?: SortOrderInput | SortOrder
+    purpose?: SortOrder
+    codeHash?: SortOrder
+    expiresAt?: SortOrder
+    attempts?: SortOrder
+    usedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: EmailCodeCountOrderByAggregateInput
+    _avg?: EmailCodeAvgOrderByAggregateInput
+    _max?: EmailCodeMaxOrderByAggregateInput
+    _min?: EmailCodeMinOrderByAggregateInput
+    _sum?: EmailCodeSumOrderByAggregateInput
+  }
+
+  export type EmailCodeScalarWhereWithAggregatesInput = {
+    AND?: EmailCodeScalarWhereWithAggregatesInput | EmailCodeScalarWhereWithAggregatesInput[]
+    OR?: EmailCodeScalarWhereWithAggregatesInput[]
+    NOT?: EmailCodeScalarWhereWithAggregatesInput | EmailCodeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"EmailCode"> | string
+    adminId?: StringNullableWithAggregatesFilter<"EmailCode"> | string | null
+    userId?: StringNullableWithAggregatesFilter<"EmailCode"> | string | null
+    purpose?: StringWithAggregatesFilter<"EmailCode"> | string
+    codeHash?: StringWithAggregatesFilter<"EmailCode"> | string
+    expiresAt?: DateTimeWithAggregatesFilter<"EmailCode"> | Date | string
+    attempts?: IntWithAggregatesFilter<"EmailCode"> | number
+    usedAt?: DateTimeNullableWithAggregatesFilter<"EmailCode"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"EmailCode"> | Date | string
   }
 
   export type CommissionTierWhereInput = {
@@ -33793,6 +35320,7 @@ export namespace Prisma {
     recordedById?: StringNullableFilter<"FundSource"> | string | null
     recordedByUserId?: StringNullableFilter<"FundSource"> | string | null
     code?: StringFilter<"FundSource"> | string
+    entryDate?: DateTimeFilter<"FundSource"> | Date | string
     recordedAt?: DateTimeFilter<"FundSource"> | Date | string
     createdAt?: DateTimeFilter<"FundSource"> | Date | string
     partner?: XOR<PartnerScalarRelationFilter, PartnerWhereInput>
@@ -33810,6 +35338,7 @@ export namespace Prisma {
     recordedById?: SortOrderInput | SortOrder
     recordedByUserId?: SortOrderInput | SortOrder
     code?: SortOrder
+    entryDate?: SortOrder
     recordedAt?: SortOrder
     createdAt?: SortOrder
     partner?: PartnerOrderByWithRelationInput
@@ -33830,6 +35359,7 @@ export namespace Prisma {
     description?: StringNullableFilter<"FundSource"> | string | null
     recordedById?: StringNullableFilter<"FundSource"> | string | null
     recordedByUserId?: StringNullableFilter<"FundSource"> | string | null
+    entryDate?: DateTimeFilter<"FundSource"> | Date | string
     recordedAt?: DateTimeFilter<"FundSource"> | Date | string
     createdAt?: DateTimeFilter<"FundSource"> | Date | string
     partner?: XOR<PartnerScalarRelationFilter, PartnerWhereInput>
@@ -33847,6 +35377,7 @@ export namespace Prisma {
     recordedById?: SortOrderInput | SortOrder
     recordedByUserId?: SortOrderInput | SortOrder
     code?: SortOrder
+    entryDate?: SortOrder
     recordedAt?: SortOrder
     createdAt?: SortOrder
     _count?: FundSourceCountOrderByAggregateInput
@@ -33868,6 +35399,7 @@ export namespace Prisma {
     recordedById?: StringNullableWithAggregatesFilter<"FundSource"> | string | null
     recordedByUserId?: StringNullableWithAggregatesFilter<"FundSource"> | string | null
     code?: StringWithAggregatesFilter<"FundSource"> | string
+    entryDate?: DateTimeWithAggregatesFilter<"FundSource"> | Date | string
     recordedAt?: DateTimeWithAggregatesFilter<"FundSource"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"FundSource"> | Date | string
   }
@@ -33886,6 +35418,7 @@ export namespace Prisma {
     recordedById?: StringNullableFilter<"PartnerDistribution"> | string | null
     recordedByUserId?: StringNullableFilter<"PartnerDistribution"> | string | null
     distributedAt?: DateTimeFilter<"PartnerDistribution"> | Date | string
+    entryDate?: DateTimeFilter<"PartnerDistribution"> | Date | string
     createdAt?: DateTimeFilter<"PartnerDistribution"> | Date | string
     chargeType?: StringFilter<"PartnerDistribution"> | string
     chargeValue?: DecimalNullableFilter<"PartnerDistribution"> | Decimal | DecimalJsLike | number | string | null
@@ -33909,6 +35442,7 @@ export namespace Prisma {
     recordedById?: SortOrderInput | SortOrder
     recordedByUserId?: SortOrderInput | SortOrder
     distributedAt?: SortOrder
+    entryDate?: SortOrder
     createdAt?: SortOrder
     chargeType?: SortOrder
     chargeValue?: SortOrderInput | SortOrder
@@ -33935,6 +35469,7 @@ export namespace Prisma {
     recordedById?: StringNullableFilter<"PartnerDistribution"> | string | null
     recordedByUserId?: StringNullableFilter<"PartnerDistribution"> | string | null
     distributedAt?: DateTimeFilter<"PartnerDistribution"> | Date | string
+    entryDate?: DateTimeFilter<"PartnerDistribution"> | Date | string
     createdAt?: DateTimeFilter<"PartnerDistribution"> | Date | string
     chargeType?: StringFilter<"PartnerDistribution"> | string
     chargeValue?: DecimalNullableFilter<"PartnerDistribution"> | Decimal | DecimalJsLike | number | string | null
@@ -33958,6 +35493,7 @@ export namespace Prisma {
     recordedById?: SortOrderInput | SortOrder
     recordedByUserId?: SortOrderInput | SortOrder
     distributedAt?: SortOrder
+    entryDate?: SortOrder
     createdAt?: SortOrder
     chargeType?: SortOrder
     chargeValue?: SortOrderInput | SortOrder
@@ -33983,6 +35519,7 @@ export namespace Prisma {
     recordedById?: StringNullableWithAggregatesFilter<"PartnerDistribution"> | string | null
     recordedByUserId?: StringNullableWithAggregatesFilter<"PartnerDistribution"> | string | null
     distributedAt?: DateTimeWithAggregatesFilter<"PartnerDistribution"> | Date | string
+    entryDate?: DateTimeWithAggregatesFilter<"PartnerDistribution"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"PartnerDistribution"> | Date | string
     chargeType?: StringWithAggregatesFilter<"PartnerDistribution"> | string
     chargeValue?: DecimalNullableWithAggregatesFilter<"PartnerDistribution"> | Decimal | DecimalJsLike | number | string | null
@@ -34330,6 +35867,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByInput
@@ -34338,6 +35876,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminUncheckedCreateInput = {
@@ -34348,6 +35887,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByInput
@@ -34356,6 +35896,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseUncheckedCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminUpdateInput = {
@@ -34366,6 +35907,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByNestedInput
@@ -34374,6 +35916,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutAdminNestedInput
   }
 
   export type SuperAdminUncheckedUpdateInput = {
@@ -34384,6 +35927,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -34392,6 +35936,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type SuperAdminCreateManyInput = {
@@ -34402,6 +35947,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
   }
 
   export type SuperAdminUpdateManyMutationInput = {
@@ -34412,6 +35958,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type SuperAdminUncheckedUpdateManyInput = {
@@ -34422,6 +35969,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type BranchCreateInput = {
@@ -34594,6 +36142,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -34611,6 +36160,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateInput = {
@@ -34625,6 +36175,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -34641,6 +36192,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUpdateInput = {
@@ -34654,6 +36206,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -34671,6 +36224,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateInput = {
@@ -34685,6 +36239,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -34701,6 +36256,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserCreateManyInput = {
@@ -34715,6 +36271,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
   }
 
   export type AppUserUpdateManyMutationInput = {
@@ -34728,6 +36285,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type AppUserUncheckedUpdateManyInput = {
@@ -34742,6 +36300,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PartnerCreateInput = {
@@ -34821,6 +36380,88 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmailCodeCreateInput = {
+    id?: string
+    purpose: string
+    codeHash: string
+    expiresAt: Date | string
+    attempts?: number
+    usedAt?: Date | string | null
+    createdAt?: Date | string
+    admin?: SuperAdminCreateNestedOneWithoutEmailCodesInput
+    user?: AppUserCreateNestedOneWithoutEmailCodesInput
+  }
+
+  export type EmailCodeUncheckedCreateInput = {
+    id?: string
+    adminId?: string | null
+    userId?: string | null
+    purpose: string
+    codeHash: string
+    expiresAt: Date | string
+    attempts?: number
+    usedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type EmailCodeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin?: SuperAdminUpdateOneWithoutEmailCodesNestedInput
+    user?: AppUserUpdateOneWithoutEmailCodesNestedInput
+  }
+
+  export type EmailCodeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    purpose?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmailCodeCreateManyInput = {
+    id?: string
+    adminId?: string | null
+    userId?: string | null
+    purpose: string
+    codeHash: string
+    expiresAt: Date | string
+    attempts?: number
+    usedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type EmailCodeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmailCodeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    purpose?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -35812,6 +37453,7 @@ export namespace Prisma {
     cashValue: Decimal | DecimalJsLike | number | string
     description?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
     partner: PartnerCreateNestedOneWithoutFundSourcesInput
@@ -35829,6 +37471,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutFundSourceInput
@@ -35840,6 +37483,7 @@ export namespace Prisma {
     cashValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     partner?: PartnerUpdateOneRequiredWithoutFundSourcesNestedInput
@@ -35857,6 +37501,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutFundSourceNestedInput
@@ -35871,6 +37516,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
   }
@@ -35881,6 +37527,7 @@ export namespace Prisma {
     cashValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -35894,6 +37541,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -35903,6 +37551,7 @@ export namespace Prisma {
     amount: Decimal | DecimalJsLike | number | string
     note?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -35926,6 +37575,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -35937,6 +37587,7 @@ export namespace Prisma {
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -35960,6 +37611,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -35977,6 +37629,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -35988,6 +37641,7 @@ export namespace Prisma {
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -36005,6 +37659,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -36504,6 +38159,12 @@ export namespace Prisma {
     none?: SalaryPaymentWhereInput
   }
 
+  export type EmailCodeListRelationFilter = {
+    every?: EmailCodeWhereInput
+    some?: EmailCodeWhereInput
+    none?: EmailCodeWhereInput
+  }
+
   export type PartnerOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -36528,6 +38189,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type EmailCodeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type SuperAdminCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -36536,6 +38201,7 @@ export namespace Prisma {
     preferredLanguage?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
+    twoFactorEnabled?: SortOrder
   }
 
   export type SuperAdminMaxOrderByAggregateInput = {
@@ -36546,6 +38212,7 @@ export namespace Prisma {
     preferredLanguage?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
+    twoFactorEnabled?: SortOrder
   }
 
   export type SuperAdminMinOrderByAggregateInput = {
@@ -36556,6 +38223,7 @@ export namespace Prisma {
     preferredLanguage?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
+    twoFactorEnabled?: SortOrder
   }
 
   export type AppUserNullableScalarRelationFilter = {
@@ -36711,6 +38379,7 @@ export namespace Prisma {
     isActive?: SortOrder
     createdAt?: SortOrder
     mustChangePassword?: SortOrder
+    twoFactorEnabled?: SortOrder
   }
 
   export type AppUserMaxOrderByAggregateInput = {
@@ -36725,6 +38394,7 @@ export namespace Prisma {
     isActive?: SortOrder
     createdAt?: SortOrder
     mustChangePassword?: SortOrder
+    twoFactorEnabled?: SortOrder
   }
 
   export type AppUserMinOrderByAggregateInput = {
@@ -36739,6 +38409,7 @@ export namespace Prisma {
     isActive?: SortOrder
     createdAt?: SortOrder
     mustChangePassword?: SortOrder
+    twoFactorEnabled?: SortOrder
   }
 
   export type PartnerCountOrderByAggregateInput = {
@@ -36771,17 +38442,6 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
-  export type DecimalNullableFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-  }
-
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -36791,6 +38451,75 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type EmailCodeCountOrderByAggregateInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    userId?: SortOrder
+    purpose?: SortOrder
+    codeHash?: SortOrder
+    expiresAt?: SortOrder
+    attempts?: SortOrder
+    usedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EmailCodeAvgOrderByAggregateInput = {
+    attempts?: SortOrder
+  }
+
+  export type EmailCodeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    userId?: SortOrder
+    purpose?: SortOrder
+    codeHash?: SortOrder
+    expiresAt?: SortOrder
+    attempts?: SortOrder
+    usedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EmailCodeMinOrderByAggregateInput = {
+    id?: SortOrder
+    adminId?: SortOrder
+    userId?: SortOrder
+    purpose?: SortOrder
+    codeHash?: SortOrder
+    expiresAt?: SortOrder
+    attempts?: SortOrder
+    usedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EmailCodeSumOrderByAggregateInput = {
+    attempts?: SortOrder
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type DecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
   }
 
   export type CommissionTierCountOrderByAggregateInput = {
@@ -36863,20 +38592,6 @@ export namespace Prisma {
     _sum?: NestedDecimalNullableFilter<$PrismaModel>
     _min?: NestedDecimalNullableFilter<$PrismaModel>
     _max?: NestedDecimalNullableFilter<$PrismaModel>
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type EnumCommissionModeFilter<$PrismaModel = never> = {
@@ -37437,6 +39152,7 @@ export namespace Prisma {
     recordedById?: SortOrder
     recordedByUserId?: SortOrder
     code?: SortOrder
+    entryDate?: SortOrder
     recordedAt?: SortOrder
     createdAt?: SortOrder
   }
@@ -37454,6 +39170,7 @@ export namespace Prisma {
     recordedById?: SortOrder
     recordedByUserId?: SortOrder
     code?: SortOrder
+    entryDate?: SortOrder
     recordedAt?: SortOrder
     createdAt?: SortOrder
   }
@@ -37467,6 +39184,7 @@ export namespace Prisma {
     recordedById?: SortOrder
     recordedByUserId?: SortOrder
     code?: SortOrder
+    entryDate?: SortOrder
     recordedAt?: SortOrder
     createdAt?: SortOrder
   }
@@ -37491,6 +39209,7 @@ export namespace Prisma {
     recordedById?: SortOrder
     recordedByUserId?: SortOrder
     distributedAt?: SortOrder
+    entryDate?: SortOrder
     createdAt?: SortOrder
     chargeType?: SortOrder
     chargeValue?: SortOrder
@@ -37514,6 +39233,7 @@ export namespace Prisma {
     recordedById?: SortOrder
     recordedByUserId?: SortOrder
     distributedAt?: SortOrder
+    entryDate?: SortOrder
     createdAt?: SortOrder
     chargeType?: SortOrder
     chargeValue?: SortOrder
@@ -37531,6 +39251,7 @@ export namespace Prisma {
     recordedById?: SortOrder
     recordedByUserId?: SortOrder
     distributedAt?: SortOrder
+    entryDate?: SortOrder
     createdAt?: SortOrder
     chargeType?: SortOrder
     chargeValue?: SortOrder
@@ -38020,6 +39741,13 @@ export namespace Prisma {
     connect?: SalaryPaymentWhereUniqueInput | SalaryPaymentWhereUniqueInput[]
   }
 
+  export type EmailCodeCreateNestedManyWithoutAdminInput = {
+    create?: XOR<EmailCodeCreateWithoutAdminInput, EmailCodeUncheckedCreateWithoutAdminInput> | EmailCodeCreateWithoutAdminInput[] | EmailCodeUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: EmailCodeCreateOrConnectWithoutAdminInput | EmailCodeCreateOrConnectWithoutAdminInput[]
+    createMany?: EmailCodeCreateManyAdminInputEnvelope
+    connect?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+  }
+
   export type PartnerUncheckedCreateNestedManyWithoutCreatedByInput = {
     create?: XOR<PartnerCreateWithoutCreatedByInput, PartnerUncheckedCreateWithoutCreatedByInput> | PartnerCreateWithoutCreatedByInput[] | PartnerUncheckedCreateWithoutCreatedByInput[]
     connectOrCreate?: PartnerCreateOrConnectWithoutCreatedByInput | PartnerCreateOrConnectWithoutCreatedByInput[]
@@ -38074,6 +39802,13 @@ export namespace Prisma {
     connectOrCreate?: SalaryPaymentCreateOrConnectWithoutPaidByInput | SalaryPaymentCreateOrConnectWithoutPaidByInput[]
     createMany?: SalaryPaymentCreateManyPaidByInputEnvelope
     connect?: SalaryPaymentWhereUniqueInput | SalaryPaymentWhereUniqueInput[]
+  }
+
+  export type EmailCodeUncheckedCreateNestedManyWithoutAdminInput = {
+    create?: XOR<EmailCodeCreateWithoutAdminInput, EmailCodeUncheckedCreateWithoutAdminInput> | EmailCodeCreateWithoutAdminInput[] | EmailCodeUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: EmailCodeCreateOrConnectWithoutAdminInput | EmailCodeCreateOrConnectWithoutAdminInput[]
+    createMany?: EmailCodeCreateManyAdminInputEnvelope
+    connect?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
   }
 
   export type PartnerUpdateManyWithoutCreatedByNestedInput = {
@@ -38188,6 +39923,20 @@ export namespace Prisma {
     deleteMany?: SalaryPaymentScalarWhereInput | SalaryPaymentScalarWhereInput[]
   }
 
+  export type EmailCodeUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<EmailCodeCreateWithoutAdminInput, EmailCodeUncheckedCreateWithoutAdminInput> | EmailCodeCreateWithoutAdminInput[] | EmailCodeUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: EmailCodeCreateOrConnectWithoutAdminInput | EmailCodeCreateOrConnectWithoutAdminInput[]
+    upsert?: EmailCodeUpsertWithWhereUniqueWithoutAdminInput | EmailCodeUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: EmailCodeCreateManyAdminInputEnvelope
+    set?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    disconnect?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    delete?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    connect?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    update?: EmailCodeUpdateWithWhereUniqueWithoutAdminInput | EmailCodeUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: EmailCodeUpdateManyWithWhereWithoutAdminInput | EmailCodeUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: EmailCodeScalarWhereInput | EmailCodeScalarWhereInput[]
+  }
+
   export type PartnerUncheckedUpdateManyWithoutCreatedByNestedInput = {
     create?: XOR<PartnerCreateWithoutCreatedByInput, PartnerUncheckedCreateWithoutCreatedByInput> | PartnerCreateWithoutCreatedByInput[] | PartnerUncheckedCreateWithoutCreatedByInput[]
     connectOrCreate?: PartnerCreateOrConnectWithoutCreatedByInput | PartnerCreateOrConnectWithoutCreatedByInput[]
@@ -38298,6 +40047,20 @@ export namespace Prisma {
     update?: SalaryPaymentUpdateWithWhereUniqueWithoutPaidByInput | SalaryPaymentUpdateWithWhereUniqueWithoutPaidByInput[]
     updateMany?: SalaryPaymentUpdateManyWithWhereWithoutPaidByInput | SalaryPaymentUpdateManyWithWhereWithoutPaidByInput[]
     deleteMany?: SalaryPaymentScalarWhereInput | SalaryPaymentScalarWhereInput[]
+  }
+
+  export type EmailCodeUncheckedUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<EmailCodeCreateWithoutAdminInput, EmailCodeUncheckedCreateWithoutAdminInput> | EmailCodeCreateWithoutAdminInput[] | EmailCodeUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: EmailCodeCreateOrConnectWithoutAdminInput | EmailCodeCreateOrConnectWithoutAdminInput[]
+    upsert?: EmailCodeUpsertWithWhereUniqueWithoutAdminInput | EmailCodeUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: EmailCodeCreateManyAdminInputEnvelope
+    set?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    disconnect?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    delete?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    connect?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    update?: EmailCodeUpdateWithWhereUniqueWithoutAdminInput | EmailCodeUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: EmailCodeUpdateManyWithWhereWithoutAdminInput | EmailCodeUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: EmailCodeScalarWhereInput | EmailCodeScalarWhereInput[]
   }
 
   export type AppUserCreateNestedOneWithoutManagesBranchInput = {
@@ -38943,6 +40706,13 @@ export namespace Prisma {
     connect?: PartnerWhereUniqueInput | PartnerWhereUniqueInput[]
   }
 
+  export type EmailCodeCreateNestedManyWithoutUserInput = {
+    create?: XOR<EmailCodeCreateWithoutUserInput, EmailCodeUncheckedCreateWithoutUserInput> | EmailCodeCreateWithoutUserInput[] | EmailCodeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: EmailCodeCreateOrConnectWithoutUserInput | EmailCodeCreateOrConnectWithoutUserInput[]
+    createMany?: EmailCodeCreateManyUserInputEnvelope
+    connect?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+  }
+
   export type BranchUncheckedCreateNestedOneWithoutManagerInput = {
     create?: XOR<BranchCreateWithoutManagerInput, BranchUncheckedCreateWithoutManagerInput>
     connectOrCreate?: BranchCreateOrConnectWithoutManagerInput
@@ -39052,6 +40822,13 @@ export namespace Prisma {
     connectOrCreate?: PartnerCreateOrConnectWithoutCreatedByUserInput | PartnerCreateOrConnectWithoutCreatedByUserInput[]
     createMany?: PartnerCreateManyCreatedByUserInputEnvelope
     connect?: PartnerWhereUniqueInput | PartnerWhereUniqueInput[]
+  }
+
+  export type EmailCodeUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<EmailCodeCreateWithoutUserInput, EmailCodeUncheckedCreateWithoutUserInput> | EmailCodeCreateWithoutUserInput[] | EmailCodeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: EmailCodeCreateOrConnectWithoutUserInput | EmailCodeCreateOrConnectWithoutUserInput[]
+    createMany?: EmailCodeCreateManyUserInputEnvelope
+    connect?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
   }
 
   export type BranchUpdateOneRequiredWithoutUsersNestedInput = {
@@ -39282,6 +41059,20 @@ export namespace Prisma {
     deleteMany?: PartnerScalarWhereInput | PartnerScalarWhereInput[]
   }
 
+  export type EmailCodeUpdateManyWithoutUserNestedInput = {
+    create?: XOR<EmailCodeCreateWithoutUserInput, EmailCodeUncheckedCreateWithoutUserInput> | EmailCodeCreateWithoutUserInput[] | EmailCodeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: EmailCodeCreateOrConnectWithoutUserInput | EmailCodeCreateOrConnectWithoutUserInput[]
+    upsert?: EmailCodeUpsertWithWhereUniqueWithoutUserInput | EmailCodeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: EmailCodeCreateManyUserInputEnvelope
+    set?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    disconnect?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    delete?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    connect?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    update?: EmailCodeUpdateWithWhereUniqueWithoutUserInput | EmailCodeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: EmailCodeUpdateManyWithWhereWithoutUserInput | EmailCodeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: EmailCodeScalarWhereInput | EmailCodeScalarWhereInput[]
+  }
+
   export type BranchUncheckedUpdateOneWithoutManagerNestedInput = {
     create?: XOR<BranchCreateWithoutManagerInput, BranchUncheckedCreateWithoutManagerInput>
     connectOrCreate?: BranchCreateOrConnectWithoutManagerInput
@@ -39502,6 +41293,20 @@ export namespace Prisma {
     deleteMany?: PartnerScalarWhereInput | PartnerScalarWhereInput[]
   }
 
+  export type EmailCodeUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<EmailCodeCreateWithoutUserInput, EmailCodeUncheckedCreateWithoutUserInput> | EmailCodeCreateWithoutUserInput[] | EmailCodeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: EmailCodeCreateOrConnectWithoutUserInput | EmailCodeCreateOrConnectWithoutUserInput[]
+    upsert?: EmailCodeUpsertWithWhereUniqueWithoutUserInput | EmailCodeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: EmailCodeCreateManyUserInputEnvelope
+    set?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    disconnect?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    delete?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    connect?: EmailCodeWhereUniqueInput | EmailCodeWhereUniqueInput[]
+    update?: EmailCodeUpdateWithWhereUniqueWithoutUserInput | EmailCodeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: EmailCodeUpdateManyWithWhereWithoutUserInput | EmailCodeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: EmailCodeScalarWhereInput | EmailCodeScalarWhereInput[]
+  }
+
   export type SuperAdminCreateNestedOneWithoutPartnersCreatedInput = {
     create?: XOR<SuperAdminCreateWithoutPartnersCreatedInput, SuperAdminUncheckedCreateWithoutPartnersCreatedInput>
     connectOrCreate?: SuperAdminCreateOrConnectWithoutPartnersCreatedInput
@@ -39660,6 +41465,42 @@ export namespace Prisma {
     deleteMany?: BranchCapitalReturnScalarWhereInput | BranchCapitalReturnScalarWhereInput[]
   }
 
+  export type SuperAdminCreateNestedOneWithoutEmailCodesInput = {
+    create?: XOR<SuperAdminCreateWithoutEmailCodesInput, SuperAdminUncheckedCreateWithoutEmailCodesInput>
+    connectOrCreate?: SuperAdminCreateOrConnectWithoutEmailCodesInput
+    connect?: SuperAdminWhereUniqueInput
+  }
+
+  export type AppUserCreateNestedOneWithoutEmailCodesInput = {
+    create?: XOR<AppUserCreateWithoutEmailCodesInput, AppUserUncheckedCreateWithoutEmailCodesInput>
+    connectOrCreate?: AppUserCreateOrConnectWithoutEmailCodesInput
+    connect?: AppUserWhereUniqueInput
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type SuperAdminUpdateOneWithoutEmailCodesNestedInput = {
+    create?: XOR<SuperAdminCreateWithoutEmailCodesInput, SuperAdminUncheckedCreateWithoutEmailCodesInput>
+    connectOrCreate?: SuperAdminCreateOrConnectWithoutEmailCodesInput
+    upsert?: SuperAdminUpsertWithoutEmailCodesInput
+    disconnect?: SuperAdminWhereInput | boolean
+    delete?: SuperAdminWhereInput | boolean
+    connect?: SuperAdminWhereUniqueInput
+    update?: XOR<XOR<SuperAdminUpdateToOneWithWhereWithoutEmailCodesInput, SuperAdminUpdateWithoutEmailCodesInput>, SuperAdminUncheckedUpdateWithoutEmailCodesInput>
+  }
+
+  export type AppUserUpdateOneWithoutEmailCodesNestedInput = {
+    create?: XOR<AppUserCreateWithoutEmailCodesInput, AppUserUncheckedCreateWithoutEmailCodesInput>
+    connectOrCreate?: AppUserCreateOrConnectWithoutEmailCodesInput
+    upsert?: AppUserUpsertWithoutEmailCodesInput
+    disconnect?: AppUserWhereInput | boolean
+    delete?: AppUserWhereInput | boolean
+    connect?: AppUserWhereUniqueInput
+    update?: XOR<XOR<AppUserUpdateToOneWithWhereWithoutEmailCodesInput, AppUserUpdateWithoutEmailCodesInput>, AppUserUncheckedUpdateWithoutEmailCodesInput>
+  }
+
   export type BranchCreateNestedOneWithoutCommissionTiersInput = {
     create?: XOR<BranchCreateWithoutCommissionTiersInput, BranchUncheckedCreateWithoutCommissionTiersInput>
     connectOrCreate?: BranchCreateOrConnectWithoutCommissionTiersInput
@@ -39692,10 +41533,6 @@ export namespace Prisma {
     decrement?: Decimal | DecimalJsLike | number | string
     multiply?: Decimal | DecimalJsLike | number | string
     divide?: Decimal | DecimalJsLike | number | string
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
   }
 
   export type BranchUpdateOneRequiredWithoutCommissionTiersNestedInput = {
@@ -40760,17 +42597,6 @@ export namespace Prisma {
     _max?: NestedDecimalFilter<$PrismaModel>
   }
 
-  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-  }
-
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -40780,6 +42606,31 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
   }
 
   export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -40796,20 +42647,6 @@ export namespace Prisma {
     _sum?: NestedDecimalNullableFilter<$PrismaModel>
     _min?: NestedDecimalNullableFilter<$PrismaModel>
     _max?: NestedDecimalNullableFilter<$PrismaModel>
-  }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumCommissionModeFilter<$PrismaModel = never> = {
@@ -41553,6 +43390,7 @@ export namespace Prisma {
     cashValue: Decimal | DecimalJsLike | number | string
     description?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
     partner: PartnerCreateNestedOneWithoutFundSourcesInput
@@ -41568,6 +43406,7 @@ export namespace Prisma {
     description?: string | null
     recordedByUserId?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutFundSourceInput
@@ -41588,6 +43427,7 @@ export namespace Prisma {
     amount: Decimal | DecimalJsLike | number | string
     note?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -41609,6 +43449,7 @@ export namespace Prisma {
     fundSourceId?: string | null
     recordedByUserId?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -41825,6 +43666,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type EmailCodeCreateWithoutAdminInput = {
+    id?: string
+    purpose: string
+    codeHash: string
+    expiresAt: Date | string
+    attempts?: number
+    usedAt?: Date | string | null
+    createdAt?: Date | string
+    user?: AppUserCreateNestedOneWithoutEmailCodesInput
+  }
+
+  export type EmailCodeUncheckedCreateWithoutAdminInput = {
+    id?: string
+    userId?: string | null
+    purpose: string
+    codeHash: string
+    expiresAt: Date | string
+    attempts?: number
+    usedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type EmailCodeCreateOrConnectWithoutAdminInput = {
+    where: EmailCodeWhereUniqueInput
+    create: XOR<EmailCodeCreateWithoutAdminInput, EmailCodeUncheckedCreateWithoutAdminInput>
+  }
+
+  export type EmailCodeCreateManyAdminInputEnvelope = {
+    data: EmailCodeCreateManyAdminInput | EmailCodeCreateManyAdminInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PartnerUpsertWithWhereUniqueWithoutCreatedByInput = {
     where: PartnerWhereUniqueInput
     update: XOR<PartnerUpdateWithoutCreatedByInput, PartnerUncheckedUpdateWithoutCreatedByInput>
@@ -41882,6 +43755,7 @@ export namespace Prisma {
     recordedById?: StringNullableFilter<"FundSource"> | string | null
     recordedByUserId?: StringNullableFilter<"FundSource"> | string | null
     code?: StringFilter<"FundSource"> | string
+    entryDate?: DateTimeFilter<"FundSource"> | Date | string
     recordedAt?: DateTimeFilter<"FundSource"> | Date | string
     createdAt?: DateTimeFilter<"FundSource"> | Date | string
   }
@@ -41916,6 +43790,7 @@ export namespace Prisma {
     recordedById?: StringNullableFilter<"PartnerDistribution"> | string | null
     recordedByUserId?: StringNullableFilter<"PartnerDistribution"> | string | null
     distributedAt?: DateTimeFilter<"PartnerDistribution"> | Date | string
+    entryDate?: DateTimeFilter<"PartnerDistribution"> | Date | string
     createdAt?: DateTimeFilter<"PartnerDistribution"> | Date | string
     chargeType?: StringFilter<"PartnerDistribution"> | string
     chargeValue?: DecimalNullableFilter<"PartnerDistribution"> | Decimal | DecimalJsLike | number | string | null
@@ -42046,6 +43921,37 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"SalaryPayment"> | Date | string
   }
 
+  export type EmailCodeUpsertWithWhereUniqueWithoutAdminInput = {
+    where: EmailCodeWhereUniqueInput
+    update: XOR<EmailCodeUpdateWithoutAdminInput, EmailCodeUncheckedUpdateWithoutAdminInput>
+    create: XOR<EmailCodeCreateWithoutAdminInput, EmailCodeUncheckedCreateWithoutAdminInput>
+  }
+
+  export type EmailCodeUpdateWithWhereUniqueWithoutAdminInput = {
+    where: EmailCodeWhereUniqueInput
+    data: XOR<EmailCodeUpdateWithoutAdminInput, EmailCodeUncheckedUpdateWithoutAdminInput>
+  }
+
+  export type EmailCodeUpdateManyWithWhereWithoutAdminInput = {
+    where: EmailCodeScalarWhereInput
+    data: XOR<EmailCodeUpdateManyMutationInput, EmailCodeUncheckedUpdateManyWithoutAdminInput>
+  }
+
+  export type EmailCodeScalarWhereInput = {
+    AND?: EmailCodeScalarWhereInput | EmailCodeScalarWhereInput[]
+    OR?: EmailCodeScalarWhereInput[]
+    NOT?: EmailCodeScalarWhereInput | EmailCodeScalarWhereInput[]
+    id?: StringFilter<"EmailCode"> | string
+    adminId?: StringNullableFilter<"EmailCode"> | string | null
+    userId?: StringNullableFilter<"EmailCode"> | string | null
+    purpose?: StringFilter<"EmailCode"> | string
+    codeHash?: StringFilter<"EmailCode"> | string
+    expiresAt?: DateTimeFilter<"EmailCode"> | Date | string
+    attempts?: IntFilter<"EmailCode"> | number
+    usedAt?: DateTimeNullableFilter<"EmailCode"> | Date | string | null
+    createdAt?: DateTimeFilter<"EmailCode"> | Date | string
+  }
+
   export type AppUserCreateWithoutManagesBranchInput = {
     id?: string
     name: string
@@ -42057,6 +43963,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionCreateNestedManyWithoutCompletedByInput
@@ -42073,6 +43980,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutManagesBranchInput = {
@@ -42087,6 +43995,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
     refundedTransactions?: TransactionUncheckedCreateNestedManyWithoutRefundedByInput
@@ -42102,6 +44011,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutManagesBranchInput = {
@@ -42186,6 +44096,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByInput
@@ -42193,6 +44104,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminUncheckedCreateWithoutBranchesCreatedInput = {
@@ -42203,6 +44115,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByInput
@@ -42210,6 +44123,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseUncheckedCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminCreateOrConnectWithoutBranchesCreatedInput = {
@@ -42228,6 +44142,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -42244,6 +44159,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutBranchesCreatedInput = {
@@ -42258,6 +44174,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -42273,6 +44190,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutBranchesCreatedInput = {
@@ -42285,6 +44203,7 @@ export namespace Prisma {
     amount: Decimal | DecimalJsLike | number | string
     note?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -42306,6 +44225,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -42333,6 +44253,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionCreateNestedManyWithoutCompletedByInput
@@ -42349,6 +44270,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutBranchInput = {
@@ -42362,6 +44284,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -42378,6 +44301,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutBranchInput = {
@@ -42744,6 +44668,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUpdateManyWithoutCompletedByNestedInput
@@ -42760,6 +44685,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutManagesBranchInput = {
@@ -42774,6 +44700,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
     refundedTransactions?: TransactionUncheckedUpdateManyWithoutRefundedByNestedInput
@@ -42789,6 +44716,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CurrencyUpsertWithoutBranchesInput = {
@@ -42880,6 +44808,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByNestedInput
@@ -42887,6 +44816,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutAdminNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutBranchesCreatedInput = {
@@ -42897,6 +44827,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -42904,6 +44835,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type AppUserUpsertWithoutBranchesCreatedInput = {
@@ -42928,6 +44860,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -42944,6 +44877,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutBranchesCreatedInput = {
@@ -42958,6 +44892,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -42973,6 +44908,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type PartnerDistributionUpsertWithWhereUniqueWithoutBranchInput = {
@@ -43022,6 +44958,7 @@ export namespace Prisma {
     isActive?: BoolFilter<"AppUser"> | boolean
     createdAt?: DateTimeFilter<"AppUser"> | Date | string
     mustChangePassword?: BoolFilter<"AppUser"> | boolean
+    twoFactorEnabled?: BoolFilter<"AppUser"> | boolean
   }
 
   export type CommissionTierUpsertWithWhereUniqueWithoutBranchInput = {
@@ -43853,6 +45790,7 @@ export namespace Prisma {
     cashValue: Decimal | DecimalJsLike | number | string
     description?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
     partner: PartnerCreateNestedOneWithoutFundSourcesInput
@@ -43868,6 +45806,7 @@ export namespace Prisma {
     description?: string | null
     recordedById?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutFundSourceInput
@@ -43888,6 +45827,7 @@ export namespace Prisma {
     amount: Decimal | DecimalJsLike | number | string
     note?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -43909,6 +45849,7 @@ export namespace Prisma {
     fundSourceId?: string | null
     recordedById?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -43956,6 +45897,38 @@ export namespace Prisma {
 
   export type PartnerCreateManyCreatedByUserInputEnvelope = {
     data: PartnerCreateManyCreatedByUserInput | PartnerCreateManyCreatedByUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EmailCodeCreateWithoutUserInput = {
+    id?: string
+    purpose: string
+    codeHash: string
+    expiresAt: Date | string
+    attempts?: number
+    usedAt?: Date | string | null
+    createdAt?: Date | string
+    admin?: SuperAdminCreateNestedOneWithoutEmailCodesInput
+  }
+
+  export type EmailCodeUncheckedCreateWithoutUserInput = {
+    id?: string
+    adminId?: string | null
+    purpose: string
+    codeHash: string
+    expiresAt: Date | string
+    attempts?: number
+    usedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type EmailCodeCreateOrConnectWithoutUserInput = {
+    where: EmailCodeWhereUniqueInput
+    create: XOR<EmailCodeCreateWithoutUserInput, EmailCodeUncheckedCreateWithoutUserInput>
+  }
+
+  export type EmailCodeCreateManyUserInputEnvelope = {
+    data: EmailCodeCreateManyUserInput | EmailCodeCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -44355,6 +46328,22 @@ export namespace Prisma {
     data: XOR<PartnerUpdateManyMutationInput, PartnerUncheckedUpdateManyWithoutCreatedByUserInput>
   }
 
+  export type EmailCodeUpsertWithWhereUniqueWithoutUserInput = {
+    where: EmailCodeWhereUniqueInput
+    update: XOR<EmailCodeUpdateWithoutUserInput, EmailCodeUncheckedUpdateWithoutUserInput>
+    create: XOR<EmailCodeCreateWithoutUserInput, EmailCodeUncheckedCreateWithoutUserInput>
+  }
+
+  export type EmailCodeUpdateWithWhereUniqueWithoutUserInput = {
+    where: EmailCodeWhereUniqueInput
+    data: XOR<EmailCodeUpdateWithoutUserInput, EmailCodeUncheckedUpdateWithoutUserInput>
+  }
+
+  export type EmailCodeUpdateManyWithWhereWithoutUserInput = {
+    where: EmailCodeScalarWhereInput
+    data: XOR<EmailCodeUpdateManyMutationInput, EmailCodeUncheckedUpdateManyWithoutUserInput>
+  }
+
   export type SuperAdminCreateWithoutPartnersCreatedInput = {
     id?: string
     name: string
@@ -44363,6 +46352,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByInput
     branchesCreated?: BranchCreateNestedManyWithoutCreatedBySuperAdminInput
@@ -44370,6 +46360,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminUncheckedCreateWithoutPartnersCreatedInput = {
@@ -44380,6 +46371,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByInput
     branchesCreated?: BranchUncheckedCreateNestedManyWithoutCreatedBySuperAdminInput
@@ -44387,6 +46379,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseUncheckedCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminCreateOrConnectWithoutPartnersCreatedInput = {
@@ -44405,6 +46398,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -44421,6 +46415,7 @@ export namespace Prisma {
     salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByUserInput
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutPartnersCreatedInput = {
@@ -44435,6 +46430,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -44450,6 +46446,7 @@ export namespace Prisma {
     salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByUserInput
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutPartnersCreatedInput = {
@@ -44463,6 +46460,7 @@ export namespace Prisma {
     cashValue: Decimal | DecimalJsLike | number | string
     description?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
     distributions?: PartnerDistributionCreateNestedManyWithoutFundSourceInput
@@ -44478,6 +46476,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
     distributions?: PartnerDistributionUncheckedCreateNestedManyWithoutFundSourceInput
@@ -44498,6 +46497,7 @@ export namespace Prisma {
     amount: Decimal | DecimalJsLike | number | string
     note?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -44519,6 +46519,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -44580,6 +46581,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByNestedInput
     branchesCreated?: BranchUpdateManyWithoutCreatedBySuperAdminNestedInput
@@ -44587,6 +46589,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutAdminNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutPartnersCreatedInput = {
@@ -44597,6 +46600,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByNestedInput
     branchesCreated?: BranchUncheckedUpdateManyWithoutCreatedBySuperAdminNestedInput
@@ -44604,6 +46608,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type AppUserUpsertWithoutPartnersCreatedInput = {
@@ -44628,6 +46633,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -44644,6 +46650,7 @@ export namespace Prisma {
     salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByUserNestedInput
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutPartnersCreatedInput = {
@@ -44658,6 +46665,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -44673,6 +46681,7 @@ export namespace Prisma {
     salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByUserNestedInput
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type FundSourceUpsertWithWhereUniqueWithoutPartnerInput = {
@@ -44721,6 +46730,238 @@ export namespace Prisma {
   export type BranchCapitalReturnUpdateManyWithWhereWithoutPartnerInput = {
     where: BranchCapitalReturnScalarWhereInput
     data: XOR<BranchCapitalReturnUpdateManyMutationInput, BranchCapitalReturnUncheckedUpdateManyWithoutPartnerInput>
+  }
+
+  export type SuperAdminCreateWithoutEmailCodesInput = {
+    id?: string
+    name: string
+    email: string
+    passwordHash: string
+    preferredLanguage?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    twoFactorEnabled?: boolean
+    partnersCreated?: PartnerCreateNestedManyWithoutCreatedByInput
+    fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByInput
+    distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByInput
+    branchesCreated?: BranchCreateNestedManyWithoutCreatedBySuperAdminInput
+    topupsInitiated?: TopupCreateNestedManyWithoutInitiatedByInput
+    auditLogs?: AuditLogCreateNestedManyWithoutPerformedByAdminInput
+    expensesPaid?: ExpenseCreateNestedManyWithoutPaidByInput
+    salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByInput
+  }
+
+  export type SuperAdminUncheckedCreateWithoutEmailCodesInput = {
+    id?: string
+    name: string
+    email: string
+    passwordHash: string
+    preferredLanguage?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    twoFactorEnabled?: boolean
+    partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByInput
+    fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByInput
+    distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByInput
+    branchesCreated?: BranchUncheckedCreateNestedManyWithoutCreatedBySuperAdminInput
+    topupsInitiated?: TopupUncheckedCreateNestedManyWithoutInitiatedByInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPerformedByAdminInput
+    expensesPaid?: ExpenseUncheckedCreateNestedManyWithoutPaidByInput
+    salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByInput
+  }
+
+  export type SuperAdminCreateOrConnectWithoutEmailCodesInput = {
+    where: SuperAdminWhereUniqueInput
+    create: XOR<SuperAdminCreateWithoutEmailCodesInput, SuperAdminUncheckedCreateWithoutEmailCodesInput>
+  }
+
+  export type AppUserCreateWithoutEmailCodesInput = {
+    id?: string
+    name: string
+    phone?: string | null
+    email: string
+    passwordHash: string
+    role: string
+    preferredLanguage?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
+    branch: BranchCreateNestedOneWithoutUsersInput
+    managesBranch?: BranchCreateNestedOneWithoutManagerInput
+    createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
+    completedTransactions?: TransactionCreateNestedManyWithoutCompletedByInput
+    refundedTransactions?: TransactionCreateNestedManyWithoutRefundedByInput
+    topupsReceived?: TopupCreateNestedManyWithoutBranchManagerInput
+    auditLogs?: AuditLogCreateNestedManyWithoutPerformedByUserInput
+    salaryPayments?: SalaryPaymentCreateNestedManyWithoutStaffInput
+    pickupEvents?: PickupEventCreateNestedManyWithoutCollectedByInput
+    tellerLedgerEntries?: TellerLedgerEntryCreateNestedManyWithoutTellerInput
+    branchesCreated?: BranchCreateNestedManyWithoutCreatedByUserInput
+    topupsInitiated?: TopupCreateNestedManyWithoutInitiatedByUserInput
+    expensesPaid?: ExpenseCreateNestedManyWithoutPaidByUserInput
+    salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByUserInput
+    fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
+    distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
+    partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+  }
+
+  export type AppUserUncheckedCreateWithoutEmailCodesInput = {
+    id?: string
+    name: string
+    phone?: string | null
+    email: string
+    passwordHash: string
+    role: string
+    branchId: string
+    preferredLanguage?: string
+    isActive?: boolean
+    createdAt?: Date | string
+    mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
+    managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
+    createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
+    refundedTransactions?: TransactionUncheckedCreateNestedManyWithoutRefundedByInput
+    topupsReceived?: TopupUncheckedCreateNestedManyWithoutBranchManagerInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPerformedByUserInput
+    salaryPayments?: SalaryPaymentUncheckedCreateNestedManyWithoutStaffInput
+    pickupEvents?: PickupEventUncheckedCreateNestedManyWithoutCollectedByInput
+    tellerLedgerEntries?: TellerLedgerEntryUncheckedCreateNestedManyWithoutTellerInput
+    branchesCreated?: BranchUncheckedCreateNestedManyWithoutCreatedByUserInput
+    topupsInitiated?: TopupUncheckedCreateNestedManyWithoutInitiatedByUserInput
+    expensesPaid?: ExpenseUncheckedCreateNestedManyWithoutPaidByUserInput
+    salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByUserInput
+    fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
+    distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
+    partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  }
+
+  export type AppUserCreateOrConnectWithoutEmailCodesInput = {
+    where: AppUserWhereUniqueInput
+    create: XOR<AppUserCreateWithoutEmailCodesInput, AppUserUncheckedCreateWithoutEmailCodesInput>
+  }
+
+  export type SuperAdminUpsertWithoutEmailCodesInput = {
+    update: XOR<SuperAdminUpdateWithoutEmailCodesInput, SuperAdminUncheckedUpdateWithoutEmailCodesInput>
+    create: XOR<SuperAdminCreateWithoutEmailCodesInput, SuperAdminUncheckedCreateWithoutEmailCodesInput>
+    where?: SuperAdminWhereInput
+  }
+
+  export type SuperAdminUpdateToOneWithWhereWithoutEmailCodesInput = {
+    where?: SuperAdminWhereInput
+    data: XOR<SuperAdminUpdateWithoutEmailCodesInput, SuperAdminUncheckedUpdateWithoutEmailCodesInput>
+  }
+
+  export type SuperAdminUpdateWithoutEmailCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    preferredLanguage?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    partnersCreated?: PartnerUpdateManyWithoutCreatedByNestedInput
+    fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByNestedInput
+    distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByNestedInput
+    branchesCreated?: BranchUpdateManyWithoutCreatedBySuperAdminNestedInput
+    topupsInitiated?: TopupUpdateManyWithoutInitiatedByNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutPerformedByAdminNestedInput
+    expensesPaid?: ExpenseUpdateManyWithoutPaidByNestedInput
+    salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByNestedInput
+  }
+
+  export type SuperAdminUncheckedUpdateWithoutEmailCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    preferredLanguage?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByNestedInput
+    fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByNestedInput
+    distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByNestedInput
+    branchesCreated?: BranchUncheckedUpdateManyWithoutCreatedBySuperAdminNestedInput
+    topupsInitiated?: TopupUncheckedUpdateManyWithoutInitiatedByNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutPerformedByAdminNestedInput
+    expensesPaid?: ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
+    salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByNestedInput
+  }
+
+  export type AppUserUpsertWithoutEmailCodesInput = {
+    update: XOR<AppUserUpdateWithoutEmailCodesInput, AppUserUncheckedUpdateWithoutEmailCodesInput>
+    create: XOR<AppUserCreateWithoutEmailCodesInput, AppUserUncheckedCreateWithoutEmailCodesInput>
+    where?: AppUserWhereInput
+  }
+
+  export type AppUserUpdateToOneWithWhereWithoutEmailCodesInput = {
+    where?: AppUserWhereInput
+    data: XOR<AppUserUpdateWithoutEmailCodesInput, AppUserUncheckedUpdateWithoutEmailCodesInput>
+  }
+
+  export type AppUserUpdateWithoutEmailCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    preferredLanguage?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
+    managesBranch?: BranchUpdateOneWithoutManagerNestedInput
+    createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
+    completedTransactions?: TransactionUpdateManyWithoutCompletedByNestedInput
+    refundedTransactions?: TransactionUpdateManyWithoutRefundedByNestedInput
+    topupsReceived?: TopupUpdateManyWithoutBranchManagerNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutPerformedByUserNestedInput
+    salaryPayments?: SalaryPaymentUpdateManyWithoutStaffNestedInput
+    pickupEvents?: PickupEventUpdateManyWithoutCollectedByNestedInput
+    tellerLedgerEntries?: TellerLedgerEntryUpdateManyWithoutTellerNestedInput
+    branchesCreated?: BranchUpdateManyWithoutCreatedByUserNestedInput
+    topupsInitiated?: TopupUpdateManyWithoutInitiatedByUserNestedInput
+    expensesPaid?: ExpenseUpdateManyWithoutPaidByUserNestedInput
+    salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByUserNestedInput
+    fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
+    distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
+    partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+  }
+
+  export type AppUserUncheckedUpdateWithoutEmailCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    branchId?: StringFieldUpdateOperationsInput | string
+    preferredLanguage?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
+    managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
+    createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
+    refundedTransactions?: TransactionUncheckedUpdateManyWithoutRefundedByNestedInput
+    topupsReceived?: TopupUncheckedUpdateManyWithoutBranchManagerNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutPerformedByUserNestedInput
+    salaryPayments?: SalaryPaymentUncheckedUpdateManyWithoutStaffNestedInput
+    pickupEvents?: PickupEventUncheckedUpdateManyWithoutCollectedByNestedInput
+    tellerLedgerEntries?: TellerLedgerEntryUncheckedUpdateManyWithoutTellerNestedInput
+    branchesCreated?: BranchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    topupsInitiated?: TopupUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+    expensesPaid?: ExpenseUncheckedUpdateManyWithoutPaidByUserNestedInput
+    salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByUserNestedInput
+    fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
+    distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
+    partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
   }
 
   export type BranchCreateWithoutCommissionTiersInput = {
@@ -45250,6 +47491,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     completedTransactions?: TransactionCreateNestedManyWithoutCompletedByInput
@@ -45266,6 +47508,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutCreatedTransactionsInput = {
@@ -45280,6 +47523,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
     refundedTransactions?: TransactionUncheckedCreateNestedManyWithoutRefundedByInput
@@ -45295,6 +47539,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutCreatedTransactionsInput = {
@@ -45313,6 +47558,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -45329,6 +47575,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutCompletedTransactionsInput = {
@@ -45343,6 +47590,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     refundedTransactions?: TransactionUncheckedCreateNestedManyWithoutRefundedByInput
@@ -45358,6 +47606,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutCompletedTransactionsInput = {
@@ -45376,6 +47625,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -45392,6 +47642,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutRefundedTransactionsInput = {
@@ -45406,6 +47657,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -45421,6 +47673,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutRefundedTransactionsInput = {
@@ -45736,6 +47989,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     completedTransactions?: TransactionUpdateManyWithoutCompletedByNestedInput
@@ -45752,6 +48006,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutCreatedTransactionsInput = {
@@ -45766,6 +48021,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
     refundedTransactions?: TransactionUncheckedUpdateManyWithoutRefundedByNestedInput
@@ -45781,6 +48037,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUpsertWithoutCompletedTransactionsInput = {
@@ -45805,6 +48062,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -45821,6 +48079,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutCompletedTransactionsInput = {
@@ -45835,6 +48094,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     refundedTransactions?: TransactionUncheckedUpdateManyWithoutRefundedByNestedInput
@@ -45850,6 +48110,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUpsertWithoutRefundedTransactionsInput = {
@@ -45874,6 +48135,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -45890,6 +48152,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutRefundedTransactionsInput = {
@@ -45904,6 +48167,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -45919,6 +48183,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SubLedgerEntryUpsertWithWhereUniqueWithoutTransactionInput = {
@@ -46667,6 +48932,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByInput
@@ -46674,6 +48940,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminUncheckedCreateWithoutTopupsInitiatedInput = {
@@ -46684,6 +48951,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByInput
@@ -46691,6 +48959,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseUncheckedCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminCreateOrConnectWithoutTopupsInitiatedInput = {
@@ -46709,6 +48978,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -46725,6 +48995,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutTopupsInitiatedInput = {
@@ -46739,6 +49010,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -46754,6 +49026,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutTopupsInitiatedInput = {
@@ -46772,6 +49045,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -46788,6 +49062,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutTopupsReceivedInput = {
@@ -46802,6 +49077,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -46817,6 +49093,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutTopupsReceivedInput = {
@@ -46829,6 +49106,7 @@ export namespace Prisma {
     amount: Decimal | DecimalJsLike | number | string
     note?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -46850,6 +49128,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -47010,6 +49289,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByNestedInput
@@ -47017,6 +49297,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutAdminNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutTopupsInitiatedInput = {
@@ -47027,6 +49308,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -47034,6 +49316,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type AppUserUpsertWithoutTopupsInitiatedInput = {
@@ -47058,6 +49341,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -47074,6 +49358,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutTopupsInitiatedInput = {
@@ -47088,6 +49373,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -47103,6 +49389,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUpsertWithoutTopupsReceivedInput = {
@@ -47127,6 +49414,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -47143,6 +49431,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutTopupsReceivedInput = {
@@ -47157,6 +49446,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -47172,6 +49462,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type PartnerDistributionUpsertWithoutTopupInput = {
@@ -47190,6 +49481,7 @@ export namespace Prisma {
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -47211,6 +49503,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -47244,6 +49537,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -47260,6 +49554,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutAuditLogsInput = {
@@ -47274,6 +49569,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -47289,6 +49585,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutAuditLogsInput = {
@@ -47304,6 +49601,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByInput
@@ -47311,6 +49609,7 @@ export namespace Prisma {
     topupsInitiated?: TopupCreateNestedManyWithoutInitiatedByInput
     expensesPaid?: ExpenseCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminUncheckedCreateWithoutAuditLogsInput = {
@@ -47321,6 +49620,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByInput
@@ -47328,6 +49628,7 @@ export namespace Prisma {
     topupsInitiated?: TopupUncheckedCreateNestedManyWithoutInitiatedByInput
     expensesPaid?: ExpenseUncheckedCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminCreateOrConnectWithoutAuditLogsInput = {
@@ -47357,6 +49658,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -47373,6 +49675,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutAuditLogsInput = {
@@ -47387,6 +49690,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -47402,6 +49706,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminUpsertWithoutAuditLogsInput = {
@@ -47423,6 +49728,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByNestedInput
@@ -47430,6 +49736,7 @@ export namespace Prisma {
     topupsInitiated?: TopupUpdateManyWithoutInitiatedByNestedInput
     expensesPaid?: ExpenseUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutAdminNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutAuditLogsInput = {
@@ -47440,6 +49747,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -47447,6 +49755,7 @@ export namespace Prisma {
     topupsInitiated?: TopupUncheckedUpdateManyWithoutInitiatedByNestedInput
     expensesPaid?: ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type TransactionCreateWithoutPickupEventsInput = {
@@ -47525,6 +49834,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -47541,6 +49851,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutPickupEventsInput = {
@@ -47555,6 +49866,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -47570,6 +49882,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutPickupEventsInput = {
@@ -47670,6 +49983,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -47686,6 +50000,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutPickupEventsInput = {
@@ -47700,6 +50015,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -47715,6 +50031,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BranchCreateWithoutExpensesInput = {
@@ -47784,6 +50101,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByInput
@@ -47791,6 +50109,7 @@ export namespace Prisma {
     topupsInitiated?: TopupCreateNestedManyWithoutInitiatedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutPerformedByAdminInput
     salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminUncheckedCreateWithoutExpensesPaidInput = {
@@ -47801,6 +50120,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByInput
@@ -47808,6 +50128,7 @@ export namespace Prisma {
     topupsInitiated?: TopupUncheckedCreateNestedManyWithoutInitiatedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPerformedByAdminInput
     salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminCreateOrConnectWithoutExpensesPaidInput = {
@@ -47826,6 +50147,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -47842,6 +50164,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutExpensesPaidInput = {
@@ -47856,6 +50179,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -47871,6 +50195,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutExpensesPaidInput = {
@@ -47962,6 +50287,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByNestedInput
@@ -47969,6 +50295,7 @@ export namespace Prisma {
     topupsInitiated?: TopupUpdateManyWithoutInitiatedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutPerformedByAdminNestedInput
     salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutAdminNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutExpensesPaidInput = {
@@ -47979,6 +50306,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -47986,6 +50314,7 @@ export namespace Prisma {
     topupsInitiated?: TopupUncheckedUpdateManyWithoutInitiatedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutPerformedByAdminNestedInput
     salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type AppUserUpsertWithoutExpensesPaidInput = {
@@ -48010,6 +50339,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -48026,6 +50356,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutExpensesPaidInput = {
@@ -48040,6 +50371,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -48055,6 +50387,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserCreateWithoutSalaryPaymentsInput = {
@@ -48068,6 +50401,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -48084,6 +50418,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutSalaryPaymentsInput = {
@@ -48098,6 +50433,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -48113,6 +50449,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutSalaryPaymentsInput = {
@@ -48128,6 +50465,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByInput
@@ -48135,6 +50473,7 @@ export namespace Prisma {
     topupsInitiated?: TopupCreateNestedManyWithoutInitiatedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminUncheckedCreateWithoutSalariesPaidInput = {
@@ -48145,6 +50484,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByInput
@@ -48152,6 +50492,7 @@ export namespace Prisma {
     topupsInitiated?: TopupUncheckedCreateNestedManyWithoutInitiatedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseUncheckedCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminCreateOrConnectWithoutSalariesPaidInput = {
@@ -48170,6 +50511,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -48186,6 +50528,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutSalariesPaidInput = {
@@ -48200,6 +50543,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -48215,6 +50559,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutSalariesPaidInput = {
@@ -48244,6 +50589,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -48260,6 +50606,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutSalaryPaymentsInput = {
@@ -48274,6 +50621,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -48289,6 +50637,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminUpsertWithoutSalariesPaidInput = {
@@ -48310,6 +50659,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByNestedInput
@@ -48317,6 +50667,7 @@ export namespace Prisma {
     topupsInitiated?: TopupUpdateManyWithoutInitiatedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutAdminNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutSalariesPaidInput = {
@@ -48327,6 +50678,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -48334,6 +50686,7 @@ export namespace Prisma {
     topupsInitiated?: TopupUncheckedUpdateManyWithoutInitiatedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type AppUserUpsertWithoutSalariesPaidInput = {
@@ -48358,6 +50711,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -48374,6 +50728,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutSalariesPaidInput = {
@@ -48388,6 +50743,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -48403,6 +50759,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type PartnerCreateWithoutFundSourcesInput = {
@@ -48439,6 +50796,7 @@ export namespace Prisma {
     amount: Decimal | DecimalJsLike | number | string
     note?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -48460,6 +50818,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -48484,6 +50843,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByInput
     branchesCreated?: BranchCreateNestedManyWithoutCreatedBySuperAdminInput
@@ -48491,6 +50851,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminUncheckedCreateWithoutFundSourcesRecordedInput = {
@@ -48501,6 +50862,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByInput
     branchesCreated?: BranchUncheckedCreateNestedManyWithoutCreatedBySuperAdminInput
@@ -48508,6 +50870,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseUncheckedCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminCreateOrConnectWithoutFundSourcesRecordedInput = {
@@ -48526,6 +50889,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -48542,6 +50906,7 @@ export namespace Prisma {
     salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutFundSourcesRecordedInput = {
@@ -48556,6 +50921,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -48571,6 +50937,7 @@ export namespace Prisma {
     salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutFundSourcesRecordedInput = {
@@ -48648,6 +51015,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUpdateManyWithoutCreatedByNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByNestedInput
     branchesCreated?: BranchUpdateManyWithoutCreatedBySuperAdminNestedInput
@@ -48655,6 +51023,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutAdminNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutFundSourcesRecordedInput = {
@@ -48665,6 +51034,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByNestedInput
     branchesCreated?: BranchUncheckedUpdateManyWithoutCreatedBySuperAdminNestedInput
@@ -48672,6 +51042,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type AppUserUpsertWithoutFundSourcesRecordedInput = {
@@ -48696,6 +51067,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -48712,6 +51084,7 @@ export namespace Prisma {
     salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutFundSourcesRecordedInput = {
@@ -48726,6 +51099,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -48741,6 +51115,7 @@ export namespace Prisma {
     salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type PartnerCreateWithoutDistributionsInput = {
@@ -48874,6 +51249,7 @@ export namespace Prisma {
     cashValue: Decimal | DecimalJsLike | number | string
     description?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
     partner: PartnerCreateNestedOneWithoutFundSourcesInput
@@ -48890,6 +51266,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
   }
@@ -48907,6 +51284,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByInput
     branchesCreated?: BranchCreateNestedManyWithoutCreatedBySuperAdminInput
@@ -48914,6 +51292,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminUncheckedCreateWithoutDistributionsRecordedInput = {
@@ -48924,6 +51303,7 @@ export namespace Prisma {
     preferredLanguage?: string
     isActive?: boolean
     createdAt?: Date | string
+    twoFactorEnabled?: boolean
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByInput
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByInput
     branchesCreated?: BranchUncheckedCreateNestedManyWithoutCreatedBySuperAdminInput
@@ -48931,6 +51311,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPerformedByAdminInput
     expensesPaid?: ExpenseUncheckedCreateNestedManyWithoutPaidByInput
     salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type SuperAdminCreateOrConnectWithoutDistributionsRecordedInput = {
@@ -48949,6 +51330,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -48965,6 +51347,7 @@ export namespace Prisma {
     salariesPaid?: SalaryPaymentCreateNestedManyWithoutPaidByUserInput
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutDistributionsRecordedInput = {
@@ -48979,6 +51362,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -48994,6 +51378,7 @@ export namespace Prisma {
     salariesPaid?: SalaryPaymentUncheckedCreateNestedManyWithoutPaidByUserInput
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutDistributionsRecordedInput = {
@@ -49161,6 +51546,7 @@ export namespace Prisma {
     cashValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     partner?: PartnerUpdateOneRequiredWithoutFundSourcesNestedInput
@@ -49177,6 +51563,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -49200,6 +51587,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByNestedInput
     branchesCreated?: BranchUpdateManyWithoutCreatedBySuperAdminNestedInput
@@ -49207,6 +51595,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutAdminNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutDistributionsRecordedInput = {
@@ -49217,6 +51606,7 @@ export namespace Prisma {
     preferredLanguage?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByNestedInput
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByNestedInput
     branchesCreated?: BranchUncheckedUpdateManyWithoutCreatedBySuperAdminNestedInput
@@ -49224,6 +51614,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutPerformedByAdminNestedInput
     expensesPaid?: ExpenseUncheckedUpdateManyWithoutPaidByNestedInput
     salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type AppUserUpsertWithoutDistributionsRecordedInput = {
@@ -49248,6 +51639,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -49264,6 +51656,7 @@ export namespace Prisma {
     salariesPaid?: SalaryPaymentUpdateManyWithoutPaidByUserNestedInput
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutDistributionsRecordedInput = {
@@ -49278,6 +51671,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -49293,6 +51687,7 @@ export namespace Prisma {
     salariesPaid?: SalaryPaymentUncheckedUpdateManyWithoutPaidByUserNestedInput
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserCreateWithoutTellerLedgerEntriesInput = {
@@ -49306,6 +51701,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     branch: BranchCreateNestedOneWithoutUsersInput
     managesBranch?: BranchCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionCreateNestedManyWithoutCreatedByInput
@@ -49322,6 +51718,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeCreateNestedManyWithoutUserInput
   }
 
   export type AppUserUncheckedCreateWithoutTellerLedgerEntriesInput = {
@@ -49336,6 +51733,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
     managesBranch?: BranchUncheckedCreateNestedOneWithoutManagerInput
     createdTransactions?: TransactionUncheckedCreateNestedManyWithoutCreatedByInput
     completedTransactions?: TransactionUncheckedCreateNestedManyWithoutCompletedByInput
@@ -49351,6 +51749,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedCreateNestedManyWithoutRecordedByUserInput
     distributionsRecorded?: PartnerDistributionUncheckedCreateNestedManyWithoutRecordedByUserInput
     partnersCreated?: PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+    emailCodes?: EmailCodeUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type AppUserCreateOrConnectWithoutTellerLedgerEntriesInput = {
@@ -49380,6 +51779,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     branch?: BranchUpdateOneRequiredWithoutUsersNestedInput
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
@@ -49396,6 +51796,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutTellerLedgerEntriesInput = {
@@ -49410,6 +51811,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -49425,6 +51827,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BranchCreateWithoutCapitalReturnsInput = {
@@ -49984,6 +52387,7 @@ export namespace Prisma {
     description?: string | null
     recordedByUserId?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
   }
@@ -49998,6 +52402,7 @@ export namespace Prisma {
     fundSourceId?: string | null
     recordedByUserId?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -50066,6 +52471,17 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type EmailCodeCreateManyAdminInput = {
+    id?: string
+    userId?: string | null
+    purpose: string
+    codeHash: string
+    expiresAt: Date | string
+    attempts?: number
+    usedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
   export type PartnerUpdateWithoutCreatedByInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -50105,6 +52521,7 @@ export namespace Prisma {
     cashValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     partner?: PartnerUpdateOneRequiredWithoutFundSourcesNestedInput
@@ -50120,6 +52537,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutFundSourceNestedInput
@@ -50133,6 +52551,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -50142,6 +52561,7 @@ export namespace Prisma {
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -50163,6 +52583,7 @@ export namespace Prisma {
     fundSourceId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -50179,6 +52600,7 @@ export namespace Prisma {
     fundSourceId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -50397,6 +52819,39 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type EmailCodeUpdateWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: AppUserUpdateOneWithoutEmailCodesNestedInput
+  }
+
+  export type EmailCodeUncheckedUpdateWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    purpose?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmailCodeUncheckedUpdateManyWithoutAdminInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    purpose?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type CommissionTierCreateManyReceiverBranchInput = {
     id?: string
     branchId: string
@@ -50420,6 +52875,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -50437,6 +52893,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     mustChangePassword?: boolean
+    twoFactorEnabled?: boolean
   }
 
   export type CommissionTierCreateManyBranchInput = {
@@ -50602,6 +53059,7 @@ export namespace Prisma {
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -50623,6 +53081,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -50639,6 +53098,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -50656,6 +53116,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUpdateManyWithoutCompletedByNestedInput
@@ -50672,6 +53133,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateWithoutBranchInput = {
@@ -50685,6 +53147,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
     managesBranch?: BranchUncheckedUpdateOneWithoutManagerNestedInput
     createdTransactions?: TransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     completedTransactions?: TransactionUncheckedUpdateManyWithoutCompletedByNestedInput
@@ -50701,6 +53164,7 @@ export namespace Prisma {
     fundSourcesRecorded?: FundSourceUncheckedUpdateManyWithoutRecordedByUserNestedInput
     distributionsRecorded?: PartnerDistributionUncheckedUpdateManyWithoutRecordedByUserNestedInput
     partnersCreated?: PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    emailCodes?: EmailCodeUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AppUserUncheckedUpdateManyWithoutBranchInput = {
@@ -50714,6 +53178,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    twoFactorEnabled?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type CommissionTierUpdateWithoutBranchInput = {
@@ -51279,6 +53744,7 @@ export namespace Prisma {
     description?: string | null
     recordedById?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
   }
@@ -51293,6 +53759,7 @@ export namespace Prisma {
     fundSourceId?: string | null
     recordedById?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -51305,6 +53772,17 @@ export namespace Prisma {
     email?: string | null
     phone?: string | null
     createdById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type EmailCodeCreateManyUserInput = {
+    id?: string
+    adminId?: string | null
+    purpose: string
+    codeHash: string
+    expiresAt: Date | string
+    attempts?: number
+    usedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -51920,6 +54398,7 @@ export namespace Prisma {
     cashValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     partner?: PartnerUpdateOneRequiredWithoutFundSourcesNestedInput
@@ -51935,6 +54414,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutFundSourceNestedInput
@@ -51948,6 +54428,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -51957,6 +54438,7 @@ export namespace Prisma {
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -51978,6 +54460,7 @@ export namespace Prisma {
     fundSourceId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -51994,6 +54477,7 @@ export namespace Prisma {
     fundSourceId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -52033,6 +54517,39 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type EmailCodeUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin?: SuperAdminUpdateOneWithoutEmailCodesNestedInput
+  }
+
+  export type EmailCodeUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: NullableStringFieldUpdateOperationsInput | string | null
+    purpose?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmailCodeUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    adminId?: NullableStringFieldUpdateOperationsInput | string | null
+    purpose?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type FundSourceCreateManyPartnerInput = {
     id?: string
     commodityName: string
@@ -52041,6 +54558,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     code: string
+    entryDate?: Date | string
     recordedAt?: Date | string
     createdAt?: Date | string
   }
@@ -52055,6 +54573,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -52075,6 +54594,7 @@ export namespace Prisma {
     cashValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     distributions?: PartnerDistributionUpdateManyWithoutFundSourceNestedInput
@@ -52090,6 +54610,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     distributions?: PartnerDistributionUncheckedUpdateManyWithoutFundSourceNestedInput
@@ -52103,6 +54624,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     code?: StringFieldUpdateOperationsInput | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -52112,6 +54634,7 @@ export namespace Prisma {
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -52133,6 +54656,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -52149,6 +54673,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -52439,6 +54964,7 @@ export namespace Prisma {
     recordedById?: string | null
     recordedByUserId?: string | null
     distributedAt?: Date | string
+    entryDate?: Date | string
     createdAt?: Date | string
     chargeType?: string
     chargeValue?: Decimal | DecimalJsLike | number | string | null
@@ -52450,6 +54976,7 @@ export namespace Prisma {
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -52471,6 +54998,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -52487,6 +55015,7 @@ export namespace Prisma {
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
     recordedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chargeType?: StringFieldUpdateOperationsInput | string
     chargeValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null

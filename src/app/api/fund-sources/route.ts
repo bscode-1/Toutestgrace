@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { parseEntryDate } from "@/lib/entry-date";
 import { requirePermission } from "@/lib/require-permission";
 
 // Unambiguous character set (no 0/O, 1/I/L confusion)
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await req.json();
-    const { partnerId, commodityName, cashValue, description } = body;
+    const { partnerId, commodityName, cashValue, description, entryDate } = body;
 
     if (!partnerId || !commodityName || cashValue === undefined || cashValue === null) {
       return NextResponse.json(
@@ -48,6 +49,13 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+    let entryDateValue: Date;
+    try {
+      entryDateValue = parseEntryDate(entryDate);
+    } catch (e) {
+      return NextResponse.json({ error: (e as Error).message }, { status: 400 });
+    }
+
 
     const code = await generateFundSourceCode();
 
@@ -59,6 +67,7 @@ export async function POST(req: NextRequest) {
         description: description || null,
         recordedById: auth.id,
         code,
+        entryDate: entryDateValue,
       },
     });
 

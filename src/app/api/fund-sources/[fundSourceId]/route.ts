@@ -3,13 +3,16 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/require-permission";
 import { auditActor } from "@/lib/audit-actor";
+import { parseEntryDate } from "@/lib/entry-date";
 
 const schema = z.object({
   partnerId: z.string().min(1).optional(),          // cuid, NOT .uuid()
   commodityName: z.string().min(1).optional(),
   cashValue: z.number().positive().optional(),
-  recordedAt: z.string().datetime().optional(),
+  entryDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
 });
+
+
 
 export async function PATCH(
   req: NextRequest,
@@ -24,6 +27,13 @@ export async function PATCH(
     return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
   }
   const input = parsed.data;
+  let newEntryDate: Date | undefined;
+try {
+  newEntryDate = input.entryDate ? parseEntryDate(input.entryDate) : undefined;
+} catch (e) {
+  return NextResponse.json({ error: (e as Error).message }, { status: 400 });
+}
+
 
   const existing = await prisma.fundSource.findUnique({ where: { id: fundSourceId } });
   if (!existing) return NextResponse.json({ error: "Cash-in record not found" }, { status: 404 });
@@ -63,7 +73,7 @@ export async function PATCH(
     partnerId: input.partnerId,
     commodityName: input.commodityName,
     cashValue: input.cashValue,
-    recordedAt: input.recordedAt ? new Date(input.recordedAt) : undefined,
+    entryDate: newEntryDate,
   };
   for (const [k, v] of Object.entries(candidates)) {
     if (v === undefined) continue;

@@ -152,7 +152,8 @@ exports.Prisma.SuperAdminScalarFieldEnum = {
   passwordHash: 'passwordHash',
   preferredLanguage: 'preferredLanguage',
   isActive: 'isActive',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  twoFactorEnabled: 'twoFactorEnabled'
 };
 
 exports.Prisma.BranchScalarFieldEnum = {
@@ -183,7 +184,8 @@ exports.Prisma.AppUserScalarFieldEnum = {
   preferredLanguage: 'preferredLanguage',
   isActive: 'isActive',
   createdAt: 'createdAt',
-  mustChangePassword: 'mustChangePassword'
+  mustChangePassword: 'mustChangePassword',
+  twoFactorEnabled: 'twoFactorEnabled'
 };
 
 exports.Prisma.PartnerScalarFieldEnum = {
@@ -193,6 +195,18 @@ exports.Prisma.PartnerScalarFieldEnum = {
   phone: 'phone',
   createdById: 'createdById',
   createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.EmailCodeScalarFieldEnum = {
+  id: 'id',
+  adminId: 'adminId',
+  userId: 'userId',
+  purpose: 'purpose',
+  codeHash: 'codeHash',
+  expiresAt: 'expiresAt',
+  attempts: 'attempts',
+  usedAt: 'usedAt',
   createdAt: 'createdAt'
 };
 
@@ -346,6 +360,7 @@ exports.Prisma.FundSourceScalarFieldEnum = {
   recordedById: 'recordedById',
   recordedByUserId: 'recordedByUserId',
   code: 'code',
+  entryDate: 'entryDate',
   recordedAt: 'recordedAt',
   createdAt: 'createdAt'
 };
@@ -361,6 +376,7 @@ exports.Prisma.PartnerDistributionScalarFieldEnum = {
   recordedById: 'recordedById',
   recordedByUserId: 'recordedByUserId',
   distributedAt: 'distributedAt',
+  entryDate: 'entryDate',
   createdAt: 'createdAt',
   chargeType: 'chargeType',
   chargeValue: 'chargeValue',
@@ -433,6 +449,7 @@ exports.Prisma.ModelName = {
   Branch: 'Branch',
   AppUser: 'AppUser',
   Partner: 'Partner',
+  EmailCode: 'EmailCode',
   CommissionTier: 'CommissionTier',
   Transaction: 'Transaction',
   SubLedgerEntry: 'SubLedgerEntry',

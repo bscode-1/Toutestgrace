@@ -62,6 +62,7 @@ model ExchangeRate {
   @@map("exchange_rate")
 }
 
+
 // ============================================================
 // SUPER ADMIN — root of the whole system
 // ============================================================
@@ -83,6 +84,8 @@ model SuperAdmin {
   auditLogs       AuditLog[]
   expensesPaid    Expense[]
   salariesPaid    SalaryPayment[]
+  twoFactorEnabled Boolean     @default(false) @map("two_factor_enabled")
+  emailCodes       EmailCode[]
 
   @@map("super_admin")
 }
@@ -163,6 +166,8 @@ model AppUser {
   partnersCreated       Partner[]             @relation("PartnerCreatedByUser")
 
   mustChangePassword Boolean @default(false)
+  twoFactorEnabled Boolean     @default(false) @map("two_factor_enabled")
+  emailCodes       EmailCode[]
 
   @@map("app_user")
 }
@@ -184,6 +189,25 @@ model Partner {
   createdAt      DateTime              @default(now())
 
   @@map("partner")
+}
+
+model EmailCode {
+  id        String      @id @default(uuid())
+  adminId   String?     @map("admin_id")
+  admin     SuperAdmin? @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  userId    String?     @map("user_id")
+  user      AppUser?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  purpose   String      // LOGIN | ENABLE
+  codeHash  String      @map("code_hash")
+  expiresAt DateTime    @map("expires_at")
+  attempts  Int         @default(0)
+  usedAt    DateTime?   @map("used_at")
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  @@index([adminId, purpose])
+  @@index([userId, purpose])
+  @@map("email_code")
 }
 
 // ============================================================
@@ -446,6 +470,7 @@ model FundSource {
   recordedByUser   AppUser?    @relation("FundSourceRecordedByUser", fields: [recordedByUserId], references: [id])
 
   code String @unique // Human-readable cash-in code, e.g. CI-7K2M9P
+  entryDate DateTime @default(now()) @map("entry_date")
 
   recordedAt DateTime @default(now()) @map("recorded_at")
   createdAt  DateTime @default(now()) @map("created_at")
@@ -478,6 +503,7 @@ model PartnerDistribution {
   recordedByUser   AppUser?    @relation("DistributionRecordedByUser", fields: [recordedByUserId], references: [id])
 
   distributedAt DateTime @default(now()) @map("distributed_at")
+  entryDate DateTime @default(now()) @map("entry_date")
   createdAt     DateTime @default(now()) @map("created_at")
 
   chargeType   String   @default("NONE") @map("charge_type")   // NONE | PERCENTAGE | FLAT

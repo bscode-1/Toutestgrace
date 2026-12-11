@@ -66,7 +66,7 @@ export async function GET(
   const [fundSources, distributions, capitalReturns] = await Promise.all([
     prisma.fundSource.findMany({
       where: { partnerId },
-      orderBy: { recordedAt: "asc" },
+      orderBy: [{ entryDate: "asc" }, { createdAt: "asc" }],
       include: {
         recordedBy: { select: { name: true } },
         recordedByUser: { select: { name: true } },
@@ -74,7 +74,7 @@ export async function GET(
     }),
     prisma.partnerDistribution.findMany({
       where: { partnerId },
-      orderBy: { distributedAt: "asc" },
+      orderBy: [{ entryDate: "asc" }, { createdAt: "asc" }],
       include: {
         branch: { select: { name: true } },
         recordedBy: { select: { name: true } },
@@ -126,7 +126,7 @@ export async function GET(
       branchName: d.branch.name,
       amount: Number(d.amount),
       charge: Number(d.chargeAmount),
-      distributedAt: d.distributedAt.toISOString(),
+      distributedAt: d.entryDate.toISOString(),
       note: d.note,
     });
     bucket.remaining -= Number(d.amount) + Number(d.chargeAmount);
@@ -171,7 +171,7 @@ export async function GET(
     ...fundSources.map(
       (fs): RawEvent => ({
         kind: "IN",
-        date: fs.recordedAt,
+        date: fs.entryDate,
         id: fs.id,
         amount: Number(fs.cashValue),
         code: fs.code,
@@ -193,7 +193,7 @@ export async function GET(
     ...distributions.map(
       (d): RawEvent => ({
         kind: "OUT",
-        date: d.distributedAt,
+        date: d.entryDate,
         id: d.id,
         amount: Number(d.amount),
         charge: Number(d.chargeAmount),

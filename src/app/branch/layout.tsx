@@ -245,6 +245,16 @@ export default function BranchLayout({ children }: { children: React.ReactNode }
                     <i className="fa-solid fa-key w-4 text-center" />
                     {t("topChangePassword")}
                   </Link>
+
+                  <Link
+                    href="/account/security"
+                    onClick={() => setShowProfileMenu(false)}
+                    className="flex items-center gap-2 px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700"
+                  >
+                    <i className="fa-solid fa-shield-halved w-4 text-center" />
+                    {t("tfSecurity")}
+                  </Link>
+                  
                   <button
                     onClick={logout}
                     className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-slate-50 dark:hover:bg-slate-700"

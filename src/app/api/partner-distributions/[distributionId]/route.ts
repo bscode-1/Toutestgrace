@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/require-permission";
 import { auditActor } from "@/lib/audit-actor";
+import { parseEntryDate } from "@/lib/entry-date";
 import { calculateDistributionCharge, type ChargeType } from "@/lib/distribution-charge";
 
 const schema = z.object({
@@ -10,8 +11,8 @@ const schema = z.object({
   branchId: z.string().uuid().optional(),
   fundSourceId: z.union([z.string().uuid(), z.literal("RETURNED")]).optional(),
   amount: z.number().positive().optional(),
-  notes: z.string().nullable().optional(),
-  recordedAt: z.string().datetime().optional(),
+  notes: z.string().nullable().optional(),  
+  entryDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   chargeType: z.enum(["NONE", "PERCENTAGE", "FLAT"]).optional(),
   chargeValue: z.number().min(0).nullable().optional(),
 });
@@ -31,6 +32,13 @@ export async function PATCH(
     return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
   }
   const input = parsed.data;
+
+  let newEntryDate: Date | undefined;
+  try {
+    newEntryDate = input.entryDate ? parseEntryDate(input.entryDate) : undefined;
+  } catch (e) {
+    return NextResponse.json({ error: (e as Error).message }, { status: 400 });
+  }
 
   const existing = await prisma.partnerDistribution.findUnique({ where: { id: distributionId } });
   if (!existing) return NextResponse.json({ error: "Cash-out record not found" }, { status: 404 });
@@ -129,7 +137,7 @@ export async function PATCH(
     fundSourceId: input.fundSourceId === undefined ? undefined : newFundSourceId,
     amount: input.amount,
     note: input.notes,
-    recordedAt: input.recordedAt ? new Date(input.recordedAt) : undefined,
+    entryDate: newEntryDate,
     chargeType: newChargeType,
     chargeValue: newChargeValue,
     chargeAmount: newChargeAmount,

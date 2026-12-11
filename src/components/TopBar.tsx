@@ -128,6 +128,13 @@ export default function TopBar({ onMenuToggle }: { onMenuToggle: () => void }) {
               >
                 {t("topChangePassword")}
               </a>
+              <a
+                href="/account/security"
+                onClick={() => setShowProfileMenu(false)}
+                className="block px-4 py-3 text-sm text-slate-700 transition-colors hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700"
+              >
+                {t("tfSecurity")}
+              </a>
             </div>
           )}
         </div>

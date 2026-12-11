@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { apiFetch } from "@/lib/client-auth";
 import { QRCodeSVG } from "qrcode.react";
 import { useLanguage } from "@/context/LanguageContext";
+import { buildTransferMessage } from "@/lib/whatsapp-message";
 
 type CommissionMode = "DEDUCTED" | "PAID_BY_SENDER";
 
@@ -60,6 +61,17 @@ export default function ReceiptPage() {
   if (!tx) return <p className="p-8 text-sm text-slate-500">Loading receipt...</p>;
 
   const isPaidBySender = tx.commissionMode === "PAID_BY_SENDER";
+  const whatsappLabels = {
+  receipt: t("moneyTransferReceipt"),
+  tagline: t("whatsappTagline"),
+  sender: t("senderLabel"),
+  receiver: t("receiverLabel"),
+  amountSent: t("amountSentLabel"),
+  receiverGets: t("receiverGetsAmount"),
+  totalCharged: t("collectedFromSender"),
+  pickupCode: t("pickupCodeLabel"),
+  thanks: t("whatsappThanks"),
+};
 
   return (
     <div className="min-h-screen bg-slate-100 py-8 print:bg-white print:py-0">
@@ -169,17 +181,15 @@ export default function ReceiptPage() {
 
           <a
             href={`https://wa.me/?text=${encodeURIComponent(
-  `Money transfer receipt\n\nSender: ${tx.senderName}\nReceiver: ${tx.receiverName}\nAmount Sent: $${Number(
-    tx.amountSent
-  ).toLocaleString("en-US", { minimumFractionDigits: 2 })}\nAmount Receiver Gets: $${Number(
-    tx.amountPayable
-  ).toLocaleString("en-US", { minimumFractionDigits: 2 })}${
-    isPaidBySender
-      ? `\nTotal Charged to Sender: $${Number(tx.totalCharged).toLocaleString("en-US", {
-          minimumFractionDigits: 2,
-        })}`
-      : ""
-  }\nPickup Code: ${tx.pickupCode}`
+  buildTransferMessage({
+    senderName: tx.senderName,
+    receiverName: tx.receiverName,
+    amountSent: tx.amountSent,
+    amountPayable: tx.amountPayable,
+    totalCharged: isPaidBySender ? tx.totalCharged : undefined,
+    pickupCode: tx.pickupCode,
+    labels: whatsappLabels,
+  })
 )}`}
             target="_blank"
             rel="noopener noreferrer"

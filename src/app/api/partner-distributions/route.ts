@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/require-permission";
 import { calculateDistributionCharge } from "@/lib/distribution-charge";
+import { parseEntryDate } from "@/lib/entry-date";
 
 const createSchema = z.object({
   partnerId: z.string().min(1),
@@ -12,6 +13,7 @@ const createSchema = z.object({
   note: z.string().optional(),
   chargeType: z.enum(["NONE", "PERCENTAGE", "FLAT"]).default("NONE"),
   chargeValue: z.number().min(0).optional(),
+  entryDate: z.string().optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -24,8 +26,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
   }
 
-  const { partnerId, branchId, fundSourceId, amount, note, chargeType, chargeValue } = parsed.data;
+  const { partnerId, branchId, fundSourceId, amount, note, chargeType, chargeValue, entryDate } = parsed.data;
   const fromReturned = fundSourceId === "RETURNED";
+
+  let entryDateValue: Date;
+try {
+  entryDateValue = parseEntryDate(entryDate);
+} catch (e) {
+  return NextResponse.json({ error: (e as Error).message }, { status: 400 });
+}
 
   const partner = await prisma.partner.findUnique({ where: { id: partnerId } });
   if (!partner) {
@@ -157,6 +166,7 @@ export async function POST(req: NextRequest) {
         chargeType,
         chargeValue: chargeType === "NONE" ? null : chargeValue,
         chargeAmount,
+        entryDate: entryDateValue,
       },
     });
 
