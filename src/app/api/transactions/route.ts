@@ -5,6 +5,7 @@ import { requireStaff } from "@/lib/require-staff";
 import { calculateCommission } from "@/lib/commission";
 import { generatePickupCode, buildQrPayload } from "@/lib/pickup-code";
 import { recordTellerLedgerEntry } from "@/lib/teller-ledger";
+import { resolveWhen, backdateTellerEntry } from "@/lib/entry-date";
 
 const createTransactionSchema = z.object({
   receiverBranchId: z.string().uuid(),
@@ -14,6 +15,7 @@ const createTransactionSchema = z.object({
   amountSent: z.number().positive(),
   currencyId: z.string().uuid().optional(),
   commissionMode: z.enum(["DEDUCTED", "PAID_BY_SENDER"]).default("DEDUCTED"),
+  entryDate: z.string().optional(),
 });
 
 // POST /api/transactions — create a new send (staff only, from their own branch)
@@ -33,8 +35,15 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
   }
-  const { receiverBranchId, senderName, senderIdNumber, receiverName, amountSent, currencyId, commissionMode } =
+  const { receiverBranchId, senderName, senderIdNumber, receiverName, amountSent, currencyId, commissionMode, entryDate } =
     parsed.data;
+
+      let when: Date;
+  try {
+    when = resolveWhen(entryDate);
+  } catch (e) {
+    return NextResponse.json({ error: (e as Error).message }, { status: 400 });
+  }
 
   
 
@@ -86,6 +95,7 @@ export async function POST(req: NextRequest) {
         pickupCode,
         status: "PENDING",
         createdById: auth.id,
+        createdAt: when,
       },
     });
 
@@ -100,7 +110,8 @@ export async function POST(req: NextRequest) {
         branchId: senderBranchId,
         transactionId: transaction.id,
         entryType: "PENDING_IN",
-        amount: totalCharged,   // was amountSent
+        amount: totalCharged,
+        createdAt: when,
       },
     });
 
@@ -115,13 +126,24 @@ export async function POST(req: NextRequest) {
       tx
     );
 
+    if (entryDate) {
+      await backdateTellerEntry(
+        tx,
+        { tellerId: auth.id, type: "DEPOSIT_COLLECTED", refType: "TRANSACTION", refId: transaction.id },
+        when
+      );
+    }
+
     await tx.auditLog.create({
       data: {
         entityType: "TRANSACTION",
         entityId: transaction.id,
         action: "CREATED",
         performedByUserId: auth.id,
-        metadata: { amountSent, commissionAmount, totalCharged, commissionMode, pickupCode, receiverBranchId },
+        metadata: {
+          amountSent, commissionAmount, totalCharged, commissionMode, pickupCode, receiverBranchId,
+          ...(entryDate ? { entryDate, backdated: true } : {}),
+        },
       },
     });
 

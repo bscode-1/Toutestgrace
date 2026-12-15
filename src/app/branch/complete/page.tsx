@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { apiFetch } from "@/lib/client-auth";
 import { useLanguage } from "@/context/LanguageContext";
+import { todayLocal } from "@/lib/entry-date";
 
 type LookupResult = {
   transaction: {
@@ -63,6 +64,8 @@ export default function CompletePickupPage() {
   const [fullResult, setFullResult] = useState<CompletedFull | null>(null);
   const [partialResult, setPartialResult] = useState<PartialResult | null>(null);
 
+  const [entryDate, setEntryDate] = useState(todayLocal());
+
   async function handleLookup(e: React.FormEvent) {
     e.preventDefault();
     setLookupError(null);
@@ -90,6 +93,7 @@ export default function CompletePickupPage() {
         body: JSON.stringify({
           pickupCode: lookup.transaction.pickupCode,
           receiverName: receiverName.trim() || undefined,
+          entryDate: entryDate === todayLocal() ? undefined : entryDate,
         }),
       });
       const data = await res.json();
@@ -112,6 +116,7 @@ export default function CompletePickupPage() {
           body: JSON.stringify({
             pickupCode: lookup.transaction.pickupCode,
             amount: Number(withdrawAmount),
+            entryDate: entryDate === todayLocal() ? undefined : entryDate,
           }),
       });
       const data = await res.json();
@@ -133,6 +138,7 @@ export default function CompletePickupPage() {
     setPickupCode("");
     setReceiverName("");
     setWithdrawAmount("");
+    setEntryDate(todayLocal());
   }
 
   if (fullResult) {
@@ -327,6 +333,22 @@ export default function CompletePickupPage() {
               placeholder="Confirm the name on the receipt"
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
+          </div>
+
+                    <div>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{t("date")}</label>
+            <input
+              type="date"
+              required
+              value={entryDate}
+              min={lookup.transaction.createdAt.slice(0, 10)}
+              max={todayLocal()}
+              onChange={(e) => setEntryDate(e.target.value || todayLocal())}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 dark:bg-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            {entryDate !== todayLocal() && (
+              <p className="text-xs text-amber-600 dark:text-amber-400 mt-1.5">{t("backdatedNote")}</p>
+            )}
           </div>
 
           {mode === "partial" && (

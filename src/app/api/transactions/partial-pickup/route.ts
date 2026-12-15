@@ -4,10 +4,12 @@ import { prisma } from "@/lib/prisma";
 import { requireStaff } from "@/lib/require-staff";
 import { hasPermission } from "@/lib/permissions";
 import { assertTellerCanPay, recordTellerLedgerEntry } from "@/lib/teller-ledger";
+import { resolveWhen, backdateTellerEntry } from "@/lib/entry-date";
 
 const withdrawSchema = z.object({
   amount: z.number().positive(),
   pickupCode: z.string().min(1),
+  entryDate: z.string().optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -24,7 +26,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
   }
 
-  const { amount: withdrawAmount, pickupCode: code } = parsed.data;
+  const { amount: withdrawAmount, pickupCode: code, entryDate } = parsed.data;
 
   const transaction = await prisma.transaction.findFirst({
     where: { pickupCode: code, status: { in: ["PENDING", "PARTIAL"] } },
@@ -42,6 +44,13 @@ export async function POST(req: NextRequest) {
       { error: "This pickup code is not assigned to your branch" },
       { status: 403 }
     );
+  }
+
+  let when: Date;
+  try {
+    when = resolveWhen(entryDate, transaction.createdAt);
+  } catch (e) {
+    return NextResponse.json({ error: (e as Error).message }, { status: 400 });
   }
 
   const collected = Number(transaction.amountCollected);
@@ -77,10 +86,11 @@ export async function POST(req: NextRequest) {
         amount: withdrawAmount,
         collectedById: auth.id,
         receiptNumber,
+        createdAt: when,
       },
     });
 
-   await recordTellerLedgerEntry(
+    await recordTellerLedgerEntry(
       {
         tellerId: auth.id,
         type: "WITHDRAWAL_PAID",
@@ -90,6 +100,13 @@ export async function POST(req: NextRequest) {
       },
       tx
     );
+    if (entryDate) {
+      await backdateTellerEntry(
+        tx,
+        { tellerId: auth.id, type: "WITHDRAWAL_PAID", refType: "PICKUP_EVENT", refId: event.id },
+        when
+      );
+    }
 
     await tx.generalLedgerEntry.create({
       data: {
@@ -97,6 +114,7 @@ export async function POST(req: NextRequest) {
         amount: -withdrawAmount,
         transactionId: transaction.id,
         sourceType: "TRANSACTION",
+        postedAt: when,
       },
     });
 
@@ -105,9 +123,7 @@ export async function POST(req: NextRequest) {
       data: {
         amountCollected: newCollected,
         status: newStatus,
-        ...(isFullyCollected
-          ? { completedById: auth.id, completedAt: new Date() }
-          : {}),
+        ...(isFullyCollected ? { completedById: auth.id, completedAt: when } : {}),
       },
     });
 
@@ -125,6 +141,7 @@ export async function POST(req: NextRequest) {
         newCollected,
         newStatus,
         pickupEventId: pickupEvent.id,
+        ...(entryDate ? { entryDate, backdated: true } : {}),
       },
     },
   });

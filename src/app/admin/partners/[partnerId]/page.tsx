@@ -107,6 +107,57 @@ function Drawer({
   );
 }
 
+type SortDir = "asc" | "desc";
+type CycleSortKey = "code" | "date" | "description" | "cashIn" | "cashOut" | "charge" | "balance" | "cycle";
+type TxSortKey = "date" | "branch" | "issuedBy" | "amount" | "charge";
+
+function sortRows<T>(rows: T[], get: (r: T) => string | number, dir: SortDir): T[] {
+  return [...rows].sort((a, b) => {
+    const x = get(a);
+    const y = get(b);
+    const c =
+      typeof x === "number" && typeof y === "number"
+        ? x - y
+        : String(x).localeCompare(String(y), undefined, { numeric: true, sensitivity: "base" });
+    return dir === "asc" ? c : -c;
+  });
+}
+
+// column header: click to sort, click again to flip the direction
+function SortTh<K extends string>({
+  label, k, sort, onSort, align = "left",
+}: {
+  label: string;
+  k: K;
+  sort: { key: K; dir: SortDir };
+  onSort: (k: K) => void;
+  align?: "left" | "right" | "center";
+}) {
+  const active = sort.key === k;
+  const alignCls = align === "right" ? "text-right" : align === "center" ? "text-center" : "text-left";
+  return (
+    <th
+      className={`px-4 py-2.5 font-medium ${alignCls}`}
+      aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}
+    >
+      <button
+        type="button"
+        onClick={() => onSort(k)}
+        className={`inline-flex items-center gap-1.5 uppercase tracking-wide transition-colors hover:text-slate-600 dark:hover:text-slate-200 ${
+          active ? "text-slate-700 dark:text-slate-100" : ""
+        }`}
+      >
+        {label}
+        <i
+          className={`fa-solid ${
+            active ? (sort.dir === "asc" ? "fa-sort-up" : "fa-sort-down") : "fa-sort opacity-40"
+          } text-[10px]`}
+        />
+      </button>
+    </th>
+  );
+}
+
 export default function PartnerDetailPage() {
   const { partnerId } = useParams() as { partnerId: string };
   const [data, setData] = useState<PartnerBalance | null>(null);
@@ -140,6 +191,13 @@ export default function PartnerDetailPage() {
   const [historyRow, setHistoryRow] = useState<LedgerEntry | null>(null);
   const [canManage, setCanManage] = useState(false);
 
+    const [cycleSort, setCycleSort] = useState<{ key: CycleSortKey; dir: SortDir }>({ key: "date", dir: "desc" });
+  const [txSort, setTxSort] = useState<{ key: TxSortKey; dir: SortDir }>({ key: "date", dir: "desc" });
+
+  const toggleCycleSort = (key: CycleSortKey) =>
+    setCycleSort((s) => (s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" }));
+  const toggleTxSort = (key: TxSortKey) =>
+    setTxSort((s) => (s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" }));
   // false = Cash-in history tab, true = Branch transactions tab
   const [showAllTx, setShowAllTx] = useState(false);
   const [txBranchFilter, setTxBranchFilter] = useState("");
@@ -147,6 +205,7 @@ export default function PartnerDetailPage() {
   const [txTo, setTxTo] = useState("");
 
   const { t } = useLanguage();
+
 
   // translation with a fallback, so new keys don't break before they're added to translations.ts
   const tr = (key: string, fallback: string) => {
@@ -291,9 +350,11 @@ export default function PartnerDetailPage() {
       .filter((e) => e.type === "CASH_IN")
       .map((e) => {
         const remaining = e.remainingBalance ?? e.cashIn;
-        const distributed = e.cashIn - remaining;
+        const charge = (e.allocations ?? []).reduce((sum, a) => sum + (a.charge ?? 0), 0);
+        // Cash Out = what the branches received; the charge gets its own column
+        const distributed = Math.max(0, e.cashIn - remaining - charge);
         const complete = remaining === 0;
-        return { ...e, remaining, distributed, complete };
+        return { ...e, remaining, charge, distributed, complete };
       });
   }, [data]);
 
@@ -322,16 +383,41 @@ export default function PartnerDetailPage() {
     [filteredCashOut]
   );
 
+    const sortedCycles = useMemo(() => {
+    const get: Record<CycleSortKey, (r: (typeof cycles)[number]) => string | number> = {
+      code: (r) => r.code ?? "",
+      date: (r) => new Date(r.date).getTime(),
+      description: (r) => r.commodityName ?? "",
+      cashIn: (r) => r.cashIn,
+      cashOut: (r) => r.distributed,
+      charge: (r) => r.charge,
+      balance: (r) => r.remaining,
+      cycle: (r) => (r.complete ? 1 : 0),
+    };
+    return sortRows(cycles, get[cycleSort.key], cycleSort.dir);
+  }, [cycles, cycleSort]);
+
+  const sortedCashOut = useMemo(() => {
+    const get: Record<TxSortKey, (r: LedgerEntry) => string | number> = {
+      date: (r) => new Date(r.date).getTime(),
+      branch: (r) => r.branchName ?? "",
+      issuedBy: (r) => r.recordedByName ?? "",
+      amount: (r) => r.cashOut,
+      charge: (r) => r.charge ?? 0,
+    };
+    return sortRows(filteredCashOut, get[txSort.key], txSort.dir);
+  }, [filteredCashOut, txSort]);
+
   function exportExcel() {
     if (!data) return;
-    const rows = cycles.map((e) => ({
+    const rows = sortedCycles.map((e) => ({
       Code: e.code,
       Date: fmtDate(e.date),
+      Description: [e.commodityName, e.description].filter(Boolean).join(" - "),
       "Cash In": e.cashIn || "",
       "Cash Out": e.distributed || "",
-      Charge: e.charge ?? 0,
+      Charge: e.charge || "",
       Balance: e.remaining,
-      Detail: e.commodityName,
       Status: e.complete ? "Completed" : "Pending",
     }));
     const ws = XLSX.utils.json_to_sheet(rows);
@@ -348,16 +434,17 @@ export default function PartnerDetailPage() {
     doc.setFontSize(10);
     doc.text(`Balance: ${fmt(data.balance)}  |  Total In: ${fmt(data.totalCashIn)}  |  Total Out: ${fmt(data.totalCashOut)}`, 14, 23);
 
-    autoTable(doc, {
+        autoTable(doc, {
       startY: 28,
-      head: [["Code", "Date", "Cash In", "Cash Out", "Balance", "Detail", "Status"]],
-      body: cycles.map((e) => [
+      head: [["Code", "Date", "Description", "Cash In", "Cash Out", "Charge", "Balance", "Status"]],
+      body: sortedCycles.map((e) => [
         e.code ?? "",
         fmtDate(e.date),
+        [e.commodityName, e.description].filter(Boolean).join(" - "),
         e.cashIn ? fmt(e.cashIn) : "—",
         e.distributed ? fmt(e.distributed) : "—",
+        e.charge ? fmt(e.charge) : "—",
         fmt(e.remaining),
-        e.commodityName ?? "",
         e.complete ? "Completed" : "Pending",
       ]),
       styles: { fontSize: 8 },
@@ -369,7 +456,7 @@ export default function PartnerDetailPage() {
 
   function exportAllTxExcel() {
     if (!data) return;
-    const rows = filteredCashOut.map((e) => ({
+    const rows = sortedCashOut.map((e) => ({
       Date: fmtDate(e.date),
       Branch: e.branchName ?? "",
       "Issued By": e.recordedByName ?? "",
@@ -392,7 +479,7 @@ export default function PartnerDetailPage() {
       startY: 22,
       head: [["Date", "Branch", "Issued By", "Amount"]],
       body: [
-        ...filteredCashOut.map((e) => [
+        ...sortedCashOut.map((e) => [
           fmtDate(e.date),
           e.branchName ?? "—",
           e.recordedByName ?? "—",
@@ -568,37 +655,90 @@ const distFields: FieldConfig[] = [
             <p className="text-sm text-slate-400 p-4">No transactions match this filter.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+                           <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-slate-100 dark:border-slate-700 text-left text-xs text-slate-400 uppercase tracking-wide">
-                    <th className="px-4 py-2.5 font-medium">{t("date")}</th>
-                    <th className="px-4 py-2.5 font-medium">{t("branch")}</th>
-                    <th className="px-4 py-2.5 font-medium">{t("issuedBy")}</th>
-                    <th className="px-4 py-2.5 font-medium text-right">{t("amount")}</th>
-                    <th className="px-4 py-2.5 font-medium text-right">{tr("charge", "Charge")}</th>
+                    <SortTh label={t("code")} k="code" sort={cycleSort} onSort={toggleCycleSort} />
+                    <SortTh label={t("date")} k="date" sort={cycleSort} onSort={toggleCycleSort} />
+                    <SortTh label={tr("description", "Description")} k="description" sort={cycleSort} onSort={toggleCycleSort} />
+                    <SortTh label={t("cashInCol")} k="cashIn" sort={cycleSort} onSort={toggleCycleSort} align="right" />
+                    <SortTh label={t("cashOutCol")} k="cashOut" sort={cycleSort} onSort={toggleCycleSort} align="right" />
+                    <SortTh label={tr("charge", "Charge")} k="charge" sort={cycleSort} onSort={toggleCycleSort} align="right" />
+                    <SortTh label={t("balance")} k="balance" sort={cycleSort} onSort={toggleCycleSort} align="right" />
+                    <SortTh label={t("cycle")} k="cycle" sort={cycleSort} onSort={toggleCycleSort} align="center" />
                     <th className="px-4 py-2.5 font-medium text-center">{t("actions")}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredCashOut.map((e) => (
-                    <tr key={e.id} className="border-b border-slate-50 dark:border-slate-700/50 last:border-0">
-                      <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{fmtDate(e.date)}</td>
-                      <td className="px-4 py-3 font-medium text-slate-700 dark:text-slate-200">{e.branchName ?? "—"}</td>
-                      <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{e.recordedByName ?? "—"}</td>
-                      <td className="px-4 py-3 text-right font-semibold text-rose-600 dark:text-rose-400 tabular-nums">{fmt(e.cashOut)}</td>
-                      <td className="px-4 py-3 text-right text-slate-500 dark:text-slate-400 tabular-nums">{e.charge ? fmt(e.charge) : "—"}</td>
-                      <td className="px-4 py-3">{renderActions(e)}</td>
-                    </tr>
-                  ))}
+                  {sortedCycles.map((e) => {
+                    const isSelected = e.id === selectedId;
+                    return (
+                      <Fragment key={e.id}>
+                        <tr
+                          onClick={() => setSelectedId(isSelected ? null : e.id)}
+                          className={`border-b border-slate-50 dark:border-slate-700/50 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/40 ${isSelected ? "bg-blue-50 dark:bg-blue-900/20" : ""}`}
+                        >
+                          <td className="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">{e.code}</td>
+                          <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{fmtDate(e.date)}</td>
+                          <td className="px-4 py-3">
+                            <div className="max-w-[240px]">
+                              <p className="truncate text-slate-700 dark:text-slate-200">{e.commodityName ?? "—"}</p>
+                              {e.description && <p className="truncate text-xs text-slate-400">{e.description}</p>}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3 text-right font-medium text-green-600 dark:text-green-400 tabular-nums">
+                            {e.cashIn ? `+${fmt(e.cashIn)}` : "—"}
+                          </td>
+                          <td className="px-4 py-3 text-right font-medium text-rose-600 dark:text-rose-400 tabular-nums">
+                            {e.distributed ? `-${fmt(e.distributed)}` : "—"}
+                          </td>
+                          <td className="px-4 py-3 text-right text-slate-500 dark:text-slate-400 tabular-nums">
+                            {e.charge ? fmt(e.charge) : "—"}
+                          </td>
+                          <td className="px-4 py-3 text-right font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                            {fmt(e.remaining)}
+                          </td>
+                          <td className="px-4 py-3 text-center">
+                            {e.complete ? (
+                              <i className="fa-solid fa-circle-check text-green-500" title={t("cycleComplete")} />
+                            ) : (
+                              <i className="fa-regular fa-clock text-slate-300 dark:text-slate-500" title={t("cycleInProgress")} />
+                            )}
+                          </td>
+                          <td className="px-4 py-3">{renderActions(e)}</td>
+                        </tr>
+
+                        {isSelected && (
+                          <tr className="bg-slate-50 dark:bg-slate-900/30 border-b border-slate-50 dark:border-slate-700/50">
+                            <td colSpan={9} className="px-4 py-3">
+                              {e.allocations && e.allocations.length > 0 ? (
+                                <div className="max-w-xl divide-y divide-slate-100 dark:divide-slate-700/50">
+                                  {e.allocations.map((a, i) => (
+                                    <div key={i} className="flex items-center justify-between py-2">
+                                      <div>
+                                        <p className="text-sm font-medium text-slate-900 dark:text-white">{a.branchName}</p>
+                                        <p className="text-xs text-slate-400">{a.note || fmtDate(a.distributedAt)}</p>
+                                      </div>
+                                      <p className="text-sm font-semibold text-rose-600 dark:text-rose-400 tabular-nums">-{fmt(a.amount)}</p>
+                                    </div>
+                                  ))}
+                                  {e.remaining > 0 && (
+                                    <div className="flex items-center justify-between py-2">
+                                      <p className="text-sm text-slate-500 dark:text-slate-400">{t("undistributed")}</p>
+                                      <p className="text-sm font-semibold text-slate-500 dark:text-slate-400 tabular-nums">{fmt(e.remaining)}</p>
+                                    </div>
+                                  )}
+                                </div>
+                              ) : (
+                                <p className="text-sm text-slate-400">{t("noneDistributedYet")} {fmt(e.remaining)}</p>
+                              )}
+                            </td>
+                          </tr>
+                        )}
+                      </Fragment>
+                    );
+                  })}
                 </tbody>
-                <tfoot>
-                  <tr className="bg-slate-50 dark:bg-slate-900/30">
-                    <td className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200" colSpan={3}>{t("total")}</td>
-                    <td className="px-4 py-3 text-right font-bold text-slate-900 dark:text-white tabular-nums">{fmt(filteredTotal)}</td>
-                    <td className="px-4 py-3 text-right font-bold text-slate-900 dark:text-white tabular-nums">{fmt(filteredCharges)}</td>
-                    <td />
-                  </tr>
-                </tfoot>
               </table>
             </div>
           )}
@@ -611,14 +751,13 @@ const distFields: FieldConfig[] = [
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead>
+                 <thead>
                   <tr className="border-b border-slate-100 dark:border-slate-700 text-left text-xs text-slate-400 uppercase tracking-wide">
-                    <th className="px-4 py-2.5 font-medium">{t("code")}</th>
-                    <th className="px-4 py-2.5 font-medium">{t("date")}</th>
-                    <th className="px-4 py-2.5 font-medium text-right">{t("cashInCol")}</th>
-                    <th className="px-4 py-2.5 font-medium text-right">{t("cashOutCol")}</th>
-                    <th className="px-4 py-2.5 font-medium text-right">{t("balance")}</th>
-                    <th className="px-4 py-2.5 font-medium text-center">{t("cycle")}</th>
+                    <SortTh label={t("date")} k="date" sort={txSort} onSort={toggleTxSort} />
+                    <SortTh label={t("branch")} k="branch" sort={txSort} onSort={toggleTxSort} />
+                    <SortTh label={t("issuedBy")} k="issuedBy" sort={txSort} onSort={toggleTxSort} />
+                    <SortTh label={t("amount")} k="amount" sort={txSort} onSort={toggleTxSort} align="right" />
+                    <SortTh label={tr("charge", "Charge")} k="charge" sort={txSort} onSort={toggleTxSort} align="right" />
                     <th className="px-4 py-2.5 font-medium text-center">{t("actions")}</th>
                   </tr>
                 </thead>

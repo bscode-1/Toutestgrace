@@ -1,14 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { assertTellerCanPay } from "@/lib/teller-ledger";
+import { assertTellerCanPay, recordTellerLedgerEntry } from "@/lib/teller-ledger";
 import { requireStaff } from "@/lib/require-staff";
 import { hasPermission } from "@/lib/permissions";
-import { recordTellerLedgerEntry } from "@/lib/teller-ledger";
+import { resolveWhen, backdateTellerEntry } from "@/lib/entry-date";
 
 const completeSchema = z.object({
   pickupCode: z.string().length(16),
   receiverName: z.string().min(2).optional(),
+  entryDate: z.string().optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -25,7 +26,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
   }
 
-  const { pickupCode, receiverName } = parsed.data;
+  const { pickupCode, receiverName, entryDate } = parsed.data;
 
   const transaction = await prisma.transaction.findFirst({
     where: { pickupCode, status: { in: ["PENDING", "PARTIAL"] } },
@@ -52,6 +53,13 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  let when: Date;
+  try {
+    when = resolveWhen(entryDate, transaction.createdAt);
+  } catch (e) {
+    return NextResponse.json({ error: (e as Error).message }, { status: 400 });
+  }
+
   const remaining = Number(transaction.amountPayable) - Number(transaction.amountCollected);
   if (remaining <= 0) {
     return NextResponse.json({ error: "Nothing left to collect on this transaction" }, { status: 400 });
@@ -74,7 +82,7 @@ export async function POST(req: NextRequest) {
         amountCollected: Number(transaction.amountPayable),
         status: "COMPLETED",
         completedById: auth.id,
-        completedAt: new Date(),
+        completedAt: when,
       },
     });
 
@@ -85,6 +93,7 @@ export async function POST(req: NextRequest) {
         amount: remaining,
         collectedById: auth.id,
         receiptNumber: `PKP-${Date.now()}`,
+        createdAt: when,
       },
     });
 
@@ -98,6 +107,13 @@ export async function POST(req: NextRequest) {
       },
       tx
     );
+    if (entryDate) {
+      await backdateTellerEntry(
+        tx,
+        { tellerId: auth.id, type: "WITHDRAWAL_PAID", refType: "PICKUP_EVENT", refId: event.id },
+        when
+      );
+    }
 
     await tx.generalLedgerEntry.create({
       data: {
@@ -105,6 +121,7 @@ export async function POST(req: NextRequest) {
         amount: -remaining,
         transactionId: transaction.id,
         sourceType: "TRANSACTION",
+        postedAt: when,
       },
     });
 
@@ -114,7 +131,7 @@ export async function POST(req: NextRequest) {
         entityId: transaction.id,
         action: "COMPLETED",
         performedByUserId: auth.id,
-        metadata: { collected: remaining },
+        metadata: { collected: remaining, ...(entryDate ? { entryDate, backdated: true } : {}) },
       },
     });
 

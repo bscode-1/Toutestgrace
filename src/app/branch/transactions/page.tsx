@@ -5,6 +5,7 @@ import { apiFetch } from "@/lib/client-auth";
 import * as XLSX from "xlsx";
 import Pagination from "@/components/Pagination";
 import { sheetWithHeader } from "@/lib/excel-header";
+import { todayLocal } from "@/lib/entry-date";
 
 type Tx = {
   id: string;

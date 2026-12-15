@@ -3,11 +3,12 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireStaff } from "@/lib/require-staff";
 import { assertTellerCanPay, recordTellerLedgerEntry } from "@/lib/teller-ledger";
-
+import { resolveWhen, backdateTellerEntry } from "@/lib/entry-date";
 
 const refundSchema = z.object({
   pickupCode: z.string().length(16),
   senderName: z.string().min(2).optional(),
+  entryDate: z.string().optional(),
 });
 
 // POST /api/transactions/refund — sender branch reverses a pending send (staff only)
@@ -16,9 +17,9 @@ export async function POST(req: NextRequest) {
   if (auth instanceof NextResponse) return auth;
 
   const { hasPermission } = await import("@/lib/permissions");
-if (!(await hasPermission(auth.role, "PROCESS_REFUND"))) {
-  return NextResponse.json({ error: "You don't have permission to process refunds" }, { status: 403 });
-}
+  if (!(await hasPermission(auth.role, "PROCESS_REFUND"))) {
+    return NextResponse.json({ error: "You don't have permission to process refunds" }, { status: 403 });
+  }
 
   const body = await req.json();
   const parsed = refundSchema.safeParse(body);
@@ -27,7 +28,7 @@ if (!(await hasPermission(auth.role, "PROCESS_REFUND"))) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
   }
 
-  const { pickupCode, senderName } = parsed.data;
+  const { pickupCode, senderName, entryDate } = parsed.data;
   const staffBranchId = auth.branchId as string;
 
   const transaction = await prisma.transaction.findUnique({ where: { pickupCode } });
@@ -57,7 +58,14 @@ if (!(await hasPermission(auth.role, "PROCESS_REFUND"))) {
     );
   }
 
-    const refundAmount = Number(transaction.totalCharged);
+  let when: Date;
+  try {
+    when = resolveWhen(entryDate, transaction.createdAt);
+  } catch (e) {
+    return NextResponse.json({ error: (e as Error).message }, { status: 400 });
+  }
+
+  const refundAmount = Number(transaction.totalCharged);
 
   // Teller must have enough cash to pay the refund out
   try {
@@ -75,16 +83,17 @@ if (!(await hasPermission(auth.role, "PROCESS_REFUND"))) {
       data: {
         status: "REFUNDED",
         refundedById: auth.id,
-        refundedAt: new Date(),
+        refundedAt: when,
       },
     });
 
-        await tx.subLedgerEntry.create({
+    await tx.subLedgerEntry.create({
       data: {
         branchId: staffBranchId,
         transactionId: transaction.id,
         entryType: "REFUNDED_OUT",
         amount: refundAmount,
+        createdAt: when,
       },
     });
 
@@ -94,6 +103,7 @@ if (!(await hasPermission(auth.role, "PROCESS_REFUND"))) {
         transactionId: transaction.id,
         sourceType: "TRANSACTION",
         amount: -refundAmount,
+        postedAt: when,
       },
     });
 
@@ -107,6 +117,13 @@ if (!(await hasPermission(auth.role, "PROCESS_REFUND"))) {
       },
       tx
     );
+    if (entryDate) {
+      await backdateTellerEntry(
+        tx,
+        { tellerId: auth.id, type: "REFUND_PAID", refType: "TRANSACTION", refId: transaction.id },
+        when
+      );
+    }
 
     await tx.auditLog.create({
       data: {
@@ -114,7 +131,7 @@ if (!(await hasPermission(auth.role, "PROCESS_REFUND"))) {
         entityId: transaction.id,
         action: "REFUNDED",
         performedByUserId: auth.id,
-        metadata: { pickupCode, amountRefunded: refundAmount },
+        metadata: { pickupCode, amountRefunded: refundAmount, ...(entryDate ? { entryDate, backdated: true } : {}) },
       },
     });
 
